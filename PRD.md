@@ -19,13 +19,16 @@ Tarnfield wants agents to prepare submissions while people retain decision autho
 
 The [editable system diagram](system.excalidraw) shows these responsibilities. The following draft specs propose how to meet them. Their acceptance criteria remain open for discussion.
 
+- [Round-robin assignment](specs/assignment/README.md)
 - [Submission intake and review readiness](specs/intake/README.md)
 - [Appetite and human decision](specs/triage/README.md)
 - [Decision evidence and policy handoff](specs/audit/README.md)
 
 ## Provisional MVP decision
 
-The project team proposes [one panel for one submission at a time](specs/intake/README.md). Assistants prepare the submission with agent support. Human underwriters decide whether to quote, decline or refer. The MVP excludes queue and assignment controls. How Tarnfield distributes and assigns submissions remains unknown.
+The project owner chose [round-robin assignment](specs/assignment/README.md) for the MVP. Each new case goes to the next underwriter in turn. This replaces the earlier plan to leave assignment outside the workbench. Tarnfield’s actual distribution method remains unknown.
+
+The workbench shows [one panel for one submission at a time](specs/intake/README.md). Assistants prepare the submission with agent support. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
 
 ## End-to-end workflow
 
@@ -33,7 +36,7 @@ The project team proposes [one panel for one submission at a time](specs/intake/
 
 Solid green shapes show confirmed practices and requirements. Dashed blue shapes show proposed steps. The sequence is a draft. In particular, the team still needs to decide which gaps should pause review and what the policy system should receive.
 
-![Broker intake, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
+![Broker intake, round-robin assignment, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
 
 ## Client discovery
 

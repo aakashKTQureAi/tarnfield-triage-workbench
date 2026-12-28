@@ -14,16 +14,16 @@ Agents prepare an application and broker schedule for review. Show the sources o
 
 ## Acceptance criteria
 
-- Show only the current submission in the panel, with no queue or assignment controls.
+- Show only the current submission in the panel, with no queue or manual assignment controls.
 - Given differing values on the application and schedule, show both with their sources and leave the discrepancy unresolved pending broker confirmation.
 - Given missing building details or claims history shorter than five years or issued over 90 days ago, identify the specific gap. Distinguish a gap from an underwriting decision.
 
 ## Verification plan
 
-Review two submissions separately. Confirm that each panel view contains only that submission’s evidence and offers no queue or assignment controls.
+Review two submissions separately. Confirm that each panel view contains only that submission’s evidence and offers no queue or manual assignment controls.
 
 Use synthetic PDFs, spreadsheets and a scan. Compare the displayed values with the originals, including conflicting values and claims issued 90 and 91 days ago. No implementation has been tested.
 
 ## System impact and open questions
 
-See the [system diagram](../../system.excalidraw). How Tarnfield distributes and assigns submissions is unknown. Which gaps block review for each line? How should unreadable scans and broker replies be handled?
+See the [system diagram](../../system.excalidraw). The MVP uses [round robin](../assignment/README.md) for new cases. Broker replies continue the existing case. Tarnfield’s actual assignment method is unknown. Which gaps block review for each line? How should unreadable scans and broker replies be handled?
