@@ -35,7 +35,7 @@ After [assignment](../assignment/README.md), show all warnings immediately to th
 2. With sufficient evidence, use the previous directional bands for fit only. The middle band adds assistant review. Both outer bands go directly to human underwriting.
 3. For unexpectedly missing, nonnumeric, nonfinite or out-of-range outputs, propose manual review without inventing values. This differs from deliberately unavailable fit due to insufficient evidence.
 
-Every path preserves warnings, ownership, [mandatory referrals and authority limits](../triage/README.md). Only a person decides to quote, decline or refer. Preserve initial values for [feedback](../scoring-feedback/README.md).
+Every path preserves warnings, ownership, [mandatory referrals and authority limits](../triage/README.md). Only an authorized [Underwriter](../access/README.md) decides to quote, decline or refer. Preserve initial values for [feedback](../scoring-feedback/README.md).
 
 ## Acceptance examples for the proposal
 

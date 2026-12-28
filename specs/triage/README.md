@@ -14,7 +14,7 @@ Uncertain guide applicability triggers [assistant review](../assistant-flags/REA
 
 Review all [outstanding warnings](../broker-template/README.md) visible to the assigned underwriter from submission. Warnings alone do not determine the outcome.
 
-Compare industry, building type and state against a quarterly guide. Explain the recommendation and show the applicable authority tier. A person selects quote, decline or refer. Use a clearly labeled demo guide for unspecified rules.
+Compare industry, building type and state against a quarterly guide. Explain the recommendation and show the applicable authority tier. An authorized human underwriter selects quote, decline or refer. Senior and CUO are [authority levels within the Underwriter role](../access/README.md). System Admin access alone cannot authorize these actions. Use a clearly labeled demo guide for unspecified rules.
 
 ## Acceptance criteria
 

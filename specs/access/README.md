@@ -1,0 +1,30 @@
+# Portal roles and access
+
+[Approved POC design](../../PRD.md#portal-roles-and-access) · Four roles. Account approval policy remains open.
+
+## User need
+
+Brokers need private access to their own cases. Insurer staff need the permissions for their work while preserving responsibility for underwriting decisions.
+
+## Agreed scope
+
+| Role | Permitted work | Boundary |
+| --- | --- | --- |
+| Broker | General user who drafts, submits, tracks and replies on their own cases | No other broker’s files or internal underwriting information |
+| Underwriting Assistant | Review [exceptions](../assistant-flags/README.md), verify evidence and request [clarification](../notifications/README.md) | Cannot finalize a quote, decline or referral as an assistant |
+| Underwriter | Review assigned or authorized escalated cases and make human decisions | Apply the guide, mandatory referrals and [authority limits](../triage/README.md) |
+| System Admin | Administer the portal across accounts, create and approve accounts, manage role permissions and authorizations | Administrative scope alone cannot authorize a quote, decline or referral |
+
+The Underwriter role includes standard, senior and Chief Underwriting Officer (CUO) authority levels. Standard quote authority extends through $10M total insured value, senior through $50M. Above $50M requires CUO review. A guide exception still requires referral.
+
+## Acceptance examples and verification plan
+
+- Use two broker profiles. Verify each can open only its own cases, including through direct links. Neither sees staff notes, scores or recommendations.
+- Have an assistant verify a flag and request evidence. Verify the assistant cannot finalize the underwriting decision.
+- Escalate a $12M risk to senior authority and a $51M risk to CUO authority within the same Underwriter role. Check both [model signals](../review-routing/README.md) remain visible through authorized escalation.
+- Have a System Admin create an account, approve a pending account and change a role permission. Verify the affected permission changes without granting the administrator underwriting authority. Attempt all three decision actions with admin access alone and expect denial.
+- Confirm [contact verification](../broker-authentication/README.md) alone confers no staff permissions. Do not require an approval step in every signup scenario while policy is undecided.
+
+## System impact and open questions
+
+See the [system diagram](../../system.excalidraw). Which signups need approval? Who can grant underwriting authority levels? Which authorizations govern [optional insurer data setup](../insurer-onboarding/README.md)? No implementation has been tested.

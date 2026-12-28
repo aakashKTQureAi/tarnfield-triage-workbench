@@ -19,6 +19,7 @@ Tarnfield wants agents to prepare submissions while people retain decision autho
 
 The [editable system diagram](system.excalidraw) shows these responsibilities. The following draft specs propose how to meet them. Their acceptance criteria remain open for discussion.
 
+- [Portal roles and access](specs/access/README.md)
 - [Broker authentication](specs/broker-authentication/README.md)
 - [Broker submission template](specs/broker-template/README.md)
 - [Broker upload and draft review](specs/broker-upload/README.md)
@@ -43,6 +44,17 @@ Final portal submission creates one case and triggers [round-robin assignment](s
 The project owner retired the [simulated email intake proposal](specs/simulated-email/README.md) because the portal already supports broker intake.
 
 The workbench shows [one panel for one submission at a time](specs/intake/README.md). Agents prepare every submission. Any confirmed category of AI flag requires assistant review. Additional score-based routing remains proposed. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
+
+### Portal roles and access
+
+The project owner approved [four portal roles](specs/access/README.md) for the POC.
+
+- **Broker** is the general portal user and can work only with their own drafts and cases.
+- **Underwriting Assistant** reviews exceptions, verifies evidence and requests clarification.
+- **Underwriter** makes human quote, decline and referral decisions within the applicable authority level. Senior and Chief Underwriting Officer (CUO) are levels within this role.
+- **System Admin** has portal-wide administrative access to create and approve accounts and manage role permissions and authorizations. Administrative access alone grants no underwriting authority.
+
+The policy for which signups need approval remains open. Contact verification and administrative approval are separate.
 
 ### Broker authentication
 
@@ -95,7 +107,7 @@ With sufficient evidence and no flags, the proposal applies the earlier bands to
 | 0.3 ≤ fit ≤ 0.8 | Middle band | Assistant then human underwriter |
 | 0.8 < fit ≤ 1 | Positive | Human underwriter directly |
 
-The assigned underwriter sees all warnings at submission. Neither signal overrides mandatory referrals or authority limits. Only a human can quote, decline or refer.
+The assigned underwriter sees all warnings at submission. Neither signal overrides mandatory referrals or authority limits. Only an authorized human underwriter can quote, decline or refer.
 
 ### Optional insurer data setup
 

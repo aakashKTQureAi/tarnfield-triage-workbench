@@ -13,6 +13,8 @@ Brokers need access to their own drafts, submission statuses and clarification r
 - Limit access to the broker’s own [drafts](../broker-upload/README.md), cases and [status updates](../broker-status/README.md), including when following an alert link.
 - Reuse verified contacts on the [submission template](../broker-template/README.md). Confirm the WhatsApp destination with country code separately. Phone verification establishes neither WhatsApp availability nor [notification consent](../notifications/README.md).
 
+A [System Admin](../access/README.md) can create and approve accounts. Which signups require approval remains open. Verifying contacts does not grant internal roles or underwriting authority.
+
 ## Proposed email verification
 
 At signup, send a one-time verification link to the supplied email. Following it verifies that address only. Track email and phone verification separately. The link is a proposed mechanism for the agreed email verification requirement.
