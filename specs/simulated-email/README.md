@@ -8,7 +8,7 @@ Demonstrate automatic arrival and assignment without access to a real inbox. Kee
 
 ## Scope and behavior
 
-A sample broker email representing a new submission automatically creates one case containing all attachments. The case enters the [shared rotation](../assignment/README.md) and follows the same preparation and human review steps as an uploaded case. A simulated broker reply adds evidence to the existing case for renewed review. No live mailbox or external email delivery is involved.
+A sample broker email representing a new submission automatically creates one case containing all attachments. The case enters the [shared rotation](../assignment/README.md) and follows the same preparation and human review steps as an uploaded case. An underwriting assistant can ask the simulated broker to clarify [conflicting building values](../building-value-conflicts/README.md). A simulated broker reply adds evidence to the existing case for renewed review. No live mailbox or external email delivery is involved.
 
 ## Acceptance criteria
 

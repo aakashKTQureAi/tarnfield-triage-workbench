@@ -12,7 +12,7 @@ An assistant can upload PDFs, Excel files and scans together for hands-on testin
 
 Under the [provisional MVP decision](../../PRD.md#provisional-mvp-decision), one panel shows one submission at a time. Assistants prepare the file with agent support. Human underwriters retain the decision to quote, decline or refer.
 
-Agents prepare an application and broker schedule for review. Show the sources of building values and flag disagreements for staff to clarify with the broker. Check the requested claims period and issue date. No automatic broker contact is assumed.
+Agents prepare an application and broker schedule for review. Flag [building value conflicts](../building-value-conflicts/README.md) side by side with both sources so the underwriting assistant can request clarification. Check the requested claims period and issue date. No automatic broker contact is assumed.
 
 ## Acceptance criteria
 

@@ -22,6 +22,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Simulated broker email](specs/simulated-email/README.md)
 - [Round-robin assignment](specs/assignment/README.md)
 - [Submission intake and review readiness](specs/intake/README.md)
+- [Building value conflicts](specs/building-value-conflicts/README.md)
 - [Appetite and human decision](specs/triage/README.md)
 - [Decision evidence and policy handoff](specs/audit/README.md)
 
@@ -37,6 +38,10 @@ Both paths use the same preparation workflow and single-case panel. Broker repli
 The project owner chose [round-robin assignment](specs/assignment/README.md) for the MVP. Each new submission, regardless of file count, goes to the next underwriter in turn. This replaces the earlier plan to leave assignment outside the workbench. Tarnfield’s actual distribution method remains unknown.
 
 The workbench shows [one panel for one submission at a time](specs/intake/README.md). Assistants prepare the submission with agent support. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
+
+### Building value conflicts
+
+The project owner chose a side-by-side comparison in the single-case panel. For example, if the application lists $2M and the spreadsheet lists $3M for the same building, flag the mismatch and label each value with its source. Neither value becomes authoritative by default. The underwriting assistant can ask the broker which is correct through simulated email only. Drafting and approval steps remain open.
 
 ## End-to-end workflow
 
