@@ -23,9 +23,13 @@ Show separate, clearly labeled values for both signals in the same case panel to
 - Repeat with unavailable fit and with valid fit 0. Only the latter shows a low numeric value. No missing result renders as zero or as a negative label.
 - Check broker pages, returned data and alerts for both signals. Neither values nor labels may be exposed. Verify unauthorized reviewers cannot access the case.
 
-## Proposed routing
+## Required review before any bypass
 
-After [assignment](../assignment/README.md), show all warnings immediately to the assigned underwriter. A warning alone does not establish material insufficiency.
+Any [post-submission flag](../assistant-flags/README.md) requires assistant review, even at either extreme of guideline fit. This includes claims-history warnings that allowed submission. The assistant can verify evidence internally or request clarification. Flagged cases still proceed to human underwriting.
+
+## Proposed routing for unflagged cases
+
+After [assignment](../assignment/README.md), show all warnings immediately to the assigned underwriter. Keep review flags separate from both model signals.
 
 1. Assess evidence first. If material evidence is insufficient, send the case to the assistant for review and [clarification](../notifications/README.md), then human underwriting. Mark fit unavailable when the risk cannot be assessed. An apparent extreme fit cannot bypass this check.
 2. With sufficient evidence, use the previous directional bands for fit only. The middle band adds assistant review. Both outer bands go directly to human underwriting.
@@ -34,6 +38,8 @@ After [assignment](../assignment/README.md), show all warnings immediately to th
 Every path preserves warnings, ownership, [mandatory referrals and authority limits](../triage/README.md). Only a person decides to quote, decline or refer. Preserve initial values for [feedback](../scoring-feedback/README.md).
 
 ## Acceptance examples for the proposal
+
+Assume no flags in this table. Repeat the outer bands with any confirmed flag and expect assistant review before the underwriter.
 
 | Evidence | Fit | Expected path |
 | --- | --- | --- |
@@ -47,7 +53,7 @@ Every path preserves warnings, ownership, [mandatory referrals and authority lim
 
 ## Verification plan
 
-Use explicit evidence conditions until a cutoff is agreed. Compare unrounded fit at both boundaries. With sufficient evidence, a fit of 0.1 and confidence of 1 must stay negative. A fit of 0.95 with a guide exception still requires human referral. A $12M risk still exceeds standard quote authority. Verify warnings remain visible on all paths. No implementation has been tested.
+For unflagged examples, use explicit evidence conditions until a cutoff is agreed. Compare unrounded fit at both boundaries. With sufficient evidence, a fit of 0.1 and confidence of 1 must stay negative. A fit of 0.95 with a guide exception still requires human referral. A $12M risk still exceeds standard quote authority. Verify warnings remain visible on all paths. No implementation has been tested.
 
 ## System impact and open questions
 

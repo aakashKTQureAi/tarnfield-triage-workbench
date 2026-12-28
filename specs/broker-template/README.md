@@ -21,7 +21,7 @@ Brokers need to know what they can defer, what prevents submission and what staf
 
 Use the [verified profile](../broker-authentication/README.md) for email and mobile without asking the broker to retype them. Confirm the WhatsApp destination separately. During [portal review](../broker-upload/README.md), accept typed data or extracted values confirmed by the broker. An unconfirmed suggestion alone cannot satisfy a required field. Apply the selected coverage requirements and check each building separately. Show the broker only their submission data and validation feedback.
 
-Missing required fields and [unconfirmed building value conflicts](../building-value-conflicts/README.md) block final submission. Retain source evidence and the broker’s confirmation. Missing, incomplete or stale claims history produces warnings only. Display all outstanding warnings at submission to the [assigned underwriter](../assignment/README.md) and in [assistant preparation](../intake/README.md).
+Missing required fields and [unconfirmed building value conflicts](../building-value-conflicts/README.md) block final submission. Retain source evidence and the broker’s confirmation. Missing, incomplete or stale claims history produces warnings only. After submission, claims-history warnings trigger [assistant review](../assistant-flags/README.md). Display all outstanding warnings at submission to the [assigned underwriter](../assignment/README.md) and in [assistant preparation](../intake/README.md).
 
 ## Acceptance examples
 

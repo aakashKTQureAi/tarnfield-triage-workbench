@@ -28,6 +28,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Submission intake and review readiness](specs/intake/README.md)
 - [Building value conflicts](specs/building-value-conflicts/README.md)
 - [Scoring feedback](specs/scoring-feedback/README.md)
+- [AI flags for assistant review](specs/assistant-flags/README.md)
 - [AI review routing](specs/review-routing/README.md)
 - [Appetite and human decision](specs/triage/README.md)
 - [Decision evidence and policy handoff](specs/audit/README.md)
@@ -40,7 +41,7 @@ Final portal submission creates one case and triggers [round-robin assignment](s
 
 The project owner retired the [simulated email intake proposal](specs/simulated-email/README.md) because the portal already supports broker intake.
 
-The workbench shows [one panel for one submission at a time](specs/intake/README.md). Agents prepare every submission. The proposed routing sends cases with material evidence gaps or middle-band fit to assistants. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
+The workbench shows [one panel for one submission at a time](specs/intake/README.md). Agents prepare every submission. Any confirmed category of AI flag requires assistant review. Additional score-based routing remains proposed. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
 
 ### Broker authentication
 
@@ -65,15 +66,27 @@ The project owner approved these [POC template rules](specs/broker-template/READ
 
 **Warn and allow submission** when claims history is missing, covers less than five years, is otherwise incomplete or was issued more than 90 days ago. At submission, show every outstanding warning to the assigned underwriter immediately and to the assistant during preparation. A warning does not decide the case.
 
+### Post-submission AI flags
+
+The project owner approved five [assistant review flags](specs/assistant-flags/README.md). After submission, any of these requires underwriting assistant review before human underwriting, regardless of guideline fit.
+
+1. Claims history is missing, incomplete for five years or issued more than 90 days ago.
+2. A document is unreadable or an extracted value is uncertain.
+3. A discrepancy between documents remains or emerges after draft checks.
+4. An unusual detail needs clarification, such as a prior fire with no explanation of repairs.
+5. It is unclear which underwriting guideline applies.
+
+Each flag explains the issue, cites the evidence or names what is missing, and suggests a verification step or broker question. A flag alone does not contact the broker, change assignment or decide the case. Portal blockers still apply before submission. Claims warnings allow submission and then trigger assistant review.
+
 ### Review routing
 
 The project owner chose two separate internal model signals, each on a 0–1 scale. **Evidence confidence** measures how confident the model is that the material evidence is complete and reliable enough to assess. **Guideline fit** measures how closely the risk matches the underwriting guide. Higher fit is more favorable. It says nothing about certainty. Never average the signals or interpret them as calibrated probabilities. OpenAI is planned and the model remains undecided.
 
 **Case panel visibility.** Underwriting assistants, the assigned underwriter and authorized higher-level reviewers must see both signals together throughout escalation. Show unavailable fit explicitly, distinct from a valid zero. Keep both signals out of broker views and alerts.
 
-**Proposed [review order](specs/review-routing/README.md), pending confirmation.** Check evidence first. If material evidence is insufficient, send the case to an assistant before human underwriting. When assessment is impossible, mark fit unavailable. Missing evidence never counts as negative fit. The evidence cutoff remains open.
+**Proposed [review order](specs/review-routing/README.md), pending confirmation.** For cases without a review flag, check evidence first. If material evidence is insufficient, send the case to an assistant before human underwriting. When assessment is impossible, mark fit unavailable. Missing evidence never counts as negative fit. The evidence cutoff remains open.
 
-With sufficient evidence, the proposal applies the earlier bands to guideline fit alone.
+With sufficient evidence and no flags, the proposal applies the earlier bands to guideline fit alone.
 
 | Guideline fit | Direction | Review order |
 | --- | --- | --- |
@@ -109,7 +122,7 @@ The project owner chose a side-by-side comparison in the single-case panel. For 
 
 Solid green shapes show confirmed practices and requirements. Dashed blue shapes show the POC design, including outbound alerts and same-case portal replies. The sequence is a draft. In particular, the team still needs to decide which warnings need staff follow-up and what the policy system should receive.
 
-![Broker signup, login, draft checks, submission blockers, warnings, round-robin assignment, evidence confidence and guideline fit, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
+![Broker signup, login, draft checks, submission blockers, warnings, round-robin assignment, assistant flags, evidence confidence and guideline fit, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
 
 ## Client discovery
 

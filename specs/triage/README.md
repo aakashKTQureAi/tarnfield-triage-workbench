@@ -10,7 +10,7 @@ Underwriters need to see appetite issues early and know who has authority to quo
 
 [Round-robin assignment](../assignment/README.md) sets the initial owner only. Apply quote limits and referral rules regardless of who received the case.
 
-Every [proposed route](../review-routing/README.md) reaches human underwriting. Neither evidence confidence nor guideline fit can override the guide or authorize a decision.
+Uncertain guide applicability triggers [assistant review](../assistant-flags/README.md). A confirmed guide exception still requires human referral. Every [proposed route](../review-routing/README.md) reaches human underwriting. Neither evidence confidence nor guideline fit can override the guide or authorize a decision.
 
 Review all [outstanding warnings](../broker-template/README.md) visible to the assigned underwriter from submission. Warnings alone do not determine the outcome.
 

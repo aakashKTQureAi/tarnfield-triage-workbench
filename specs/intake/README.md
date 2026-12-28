@@ -10,7 +10,7 @@ Assistants need to spot missing evidence and conflicting insured values before r
 
 In the portal, a broker can [upload, correct and recheck a draft](../broker-upload/README.md) before submitting PDFs, Excel files and scans together. Apply the [broker template](../broker-template/README.md) before final submission. A successful submission creates one case for staff review.
 
-Under the [provisional MVP decision](../../PRD.md#provisional-mvp-decision), one panel shows one submission at a time. Agents prepare every file. The [proposed routing](../review-routing/README.md) adds assistant review for material evidence gaps or middle-band guideline fit. Human underwriters retain the decision to quote, decline or refer.
+Under the [provisional MVP decision](../../PRD.md#provisional-mvp-decision), one panel shows one submission at a time. Agents prepare every file. Any [AI review flag](../assistant-flags/README.md) requires assistant review after submission. For unflagged cases, the [proposed routing](../review-routing/README.md) adds assistant review for material evidence gaps or middle-band guideline fit. Human underwriters retain the decision to quote, decline or refer.
 
 Agents prepare an application and broker schedule for review. Flag [building value conflicts](../building-value-conflicts/README.md) side by side with both sources so the underwriting assistant can request clarification on flagged cases. Check the requested claims period and issue date. Only an assistant flagging a request for details triggers [broker alerts](../notifications/README.md).
 
@@ -32,4 +32,4 @@ Use synthetic PDFs, spreadsheets and a scan. Compare the displayed values with t
 
 ## System impact and open questions
 
-See the [system diagram](../../system.excalidraw). The MVP uses [round robin](../assignment/README.md) for new cases. The portal follow-up keeps replies on the existing case. Tarnfield’s actual assignment method is unknown. Which warnings need staff follow-up? How should unreadable scans be handled?
+See the [system diagram](../../system.excalidraw). The MVP uses [round robin](../assignment/README.md) for new cases. The portal follow-up keeps replies on the existing case. Tarnfield’s actual assignment method is unknown. How should assistants record the resolution of each flag?
