@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2650" viewBox="0 0 1080 2650" role="img" aria-label="Tarnfield submission workflow"><rect width="100%" height="100%" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2920" viewBox="0 0 1080 2920" role="img" aria-label="Tarnfield submission workflow"><rect width="100%" height="100%" fill="white"/>
 <text x="540" y="47.56" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#183153">Tarnfield  /  From broker submission to audit</text>
 <rect x="61.0" y="75.0" width="450" height="46" fill="#e7f7f1" stroke="#086658" stroke-width="2" />
 <text x="286" y="104.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Confirmed practice or requirement</text>
@@ -56,27 +56,46 @@
 <text x="335" y="340.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Assigned underwriter sees all warnings now</text>
 <polyline points="335,354 335,393" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 381 L335 393 L341 381" stroke="#496079" fill="none" stroke-width="2.5"/>
 <g transform="translate(0 110)">
+<rect x="50.0" y="284.0" width="570" height="82" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="335" y="318.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Evidence confidence · 0 to 1</text>
+<text x="335" y="346.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Guideline fit · 0 to 1 or unavailable</text>
+<polyline points="335,366 335,397" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 385 L335 397 L341 385" stroke="#496079" fill="none" stroke-width="2.5"/>
+<polygon points="335,399.0 610.0,459 335,519.0 60.0,459" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="335" y="452.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Material evidence</text>
+<text x="335" y="479.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">sufficient?</text>
+<polyline points="335,519 335,552" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 540 L335 552 L341 540" stroke="#496079" fill="none" stroke-width="2.5"/>
+<text x="380" y="542.46" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#183153">Yes</text>
+<polyline points="610,459 645,459 645,846 560,846 560,882" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M554 870 L560 882 L566 870" stroke="#496079" fill="none" stroke-width="2.5"/>
+<text x="676" y="495.46" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#183153">No</text>
+<text x="843" y="317.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Separate signals · Never average</text>
+<text x="843" y="350.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Staff only, including authorized</text>
+<text x="843" y="378.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">reviewers through escalation</text>
+<text x="867" y="458.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Proposed routing</text>
+<text x="867" y="490.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Evidence cutoff open</text>
+<text x="867" y="522.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Cannot assess? Fit unavailable.</text>
+<text x="867" y="552.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Zero means low fit.</text>
+<g transform="translate(0 270)">
 <rect x="50.0" y="284.0" width="570" height="84" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="335" y="319.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Agents prepare the submission</text>
-<text x="335" y="347.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Directional score · 0 to 1</text>
+<text x="335" y="319.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Use guideline fit alone for these bands</text>
+<text x="335" y="347.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Higher fit means closer alignment</text>
 <polyline points="335,368 335,402" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 390 L335 402 L341 390" stroke="#496079" fill="none" stroke-width="2.5"/>
 <polygon points="335,404.0 610.0,480 335,556.0 60.0,480" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="335" y="473.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Uncertain score?</text>
-<text x="335" y="500.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">0.3 ≤ score ≤ 0.8</text>
+<text x="335" y="473.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Middle band?</text>
+<text x="335" y="500.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">0.3 ≤ fit ≤ 0.8</text>
 <polyline points="335,556 335,612" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 600 L335 612 L341 600" stroke="#496079" fill="none" stroke-width="2.5"/>
 <text x="390" y="588.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Yes</text>
 <polyline points="60,480 22,480 22,1013 48,1013" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M36 1019 L48 1013 L36 1007" stroke="#496079" fill="none" stroke-width="2.5"/>
 <text x="139" y="542.46" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#334da2">No · Direct review</text>
 <text x="836" y="336.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Proposed fallback</text>
-<text x="836" y="366.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Missing or invalid score</text>
-<text x="836" y="396.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Manual review, no direction</text>
+<text x="836" y="366.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Unexpected invalid output</text>
+<text x="836" y="396.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Manual review proposed</text>
 <text x="836" y="470.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Direct to human underwriter</text>
-<text x="836" y="502.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Negative below 0.3</text>
-<text x="836" y="532.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Positive above 0.8</text>
+<text x="836" y="502.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Fit below 0.3 · Negative</text>
+<text x="836" y="532.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Fit above 0.8 · Positive</text>
 <text x="836" y="566.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">No automatic decisions</text>
 <g transform="translate(0 330)">
 <rect x="50.0" y="284.0" width="570" height="100" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="335" y="313.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Assistant review · Uncertain cases only</text>
+<text x="335" y="313.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Assistant review · Evidence gap or mid fit</text>
 <text x="335" y="341.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Check all warnings and compare</text>
 <text x="335" y="369.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">sourced values side by side</text>
 <polyline points="335,384 335,425" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 413 L335 425 L341 413" stroke="#496079" fill="none" stroke-width="2.5"/>
@@ -91,13 +110,13 @@
 <text x="880" y="539.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">email and WhatsApp</text>
 <polyline points="880,447 880,334 623,334" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M635 328 L623 334 L635 340" stroke="#496079" fill="none" stroke-width="2.5"/>
 <text x="755" y="317.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Portal reply · Same case</text>
-<g transform="translate(0 -330)"><text x="880" y="183.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Confirmed practice</text></g>
-<g transform="translate(0 -330)"><text x="880" y="217.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Staff ask the broker when</text></g>
-<g transform="translate(0 -330)"><text x="880" y="244.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">building values disagree.</text></g>
+<g transform="translate(0 -600)"><text x="880" y="183.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Confirmed practice</text></g>
+<g transform="translate(0 -600)"><text x="880" y="217.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Staff ask the broker when</text></g>
+<g transform="translate(0 -600)"><text x="880" y="244.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">building values disagree.</text></g>
 <polyline points="335,585 335,630" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 618 L335 630 L341 618" stroke="#496079" fill="none" stroke-width="2.5"/>
 <text x="370" y="611.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">No</text>
 <rect x="50.0" y="632.0" width="570" height="102" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="335" y="676.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Human underwriting review · All bands</text>
+<text x="335" y="676.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Human underwriting review · All routes</text>
 <text x="335" y="703.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Check guide, authority and agent advice</text>
 <text x="870" y="665.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Guide criteria</text>
 <text x="870" y="697.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Industry, building type, state</text>
@@ -132,6 +151,7 @@
 <text x="335" y="1361.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#086658">Policy system today</text>
 <text x="335" y="1399.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Free-text notes and a create/read API.</text>
 <text x="335" y="1430.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Handoff fields and override rules remain open.</text>
+</g>
 </g>
 </g>
 </g>
