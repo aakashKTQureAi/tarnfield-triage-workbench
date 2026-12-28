@@ -9,11 +9,12 @@ Brokers need access to their own drafts, submission statuses and clarification r
 ## Agreed behavior
 
 - Sign up with email and mobile number. Verify both contacts independently. Entering the identifiers alone does not sign the broker in.
-- For login, enter both registered identifiers, then supply the one-time code sent to that account’s registered mobile. A successful code verifies access to the phone only.
+- Until both checks succeed, withhold case access. As soon as the second succeeds, grant Broker access immediately without admin approval. This avoids delays that could drive time-sensitive business to competitors.
+- For subsequent login, enter both registered identifiers, then supply the one-time code sent to that account’s registered mobile. A successful code verifies access to the phone only.
 - Limit access to the broker’s own [drafts](../broker-upload/README.md), cases and [status updates](../broker-status/README.md), including when following an alert link.
 - Reuse verified contacts on the [submission template](../broker-template/README.md). Confirm the WhatsApp destination with country code separately. Phone verification establishes neither WhatsApp availability nor [notification consent](../notifications/README.md).
 
-A [System Admin](../access/README.md) can create and approve accounts. Which signups require approval remains open. Verifying contacts does not grant internal roles or underwriting authority.
+A [System Admin](../access/README.md) controls staff access. Self-registration cannot grant staff permissions or underwriting authority. Brokers cannot promote themselves.
 
 ## Proposed email verification
 
@@ -25,8 +26,9 @@ Use two synthetic profiles and test delivery channels. No real messages are requ
 
 1. Complete only the mobile code step. Email verification remains outstanding and WhatsApp availability and consent remain unknown.
 2. Under the proposed link flow, verify only email on a fresh profile. The mobile remains unverified. Reusing the link cannot verify another account.
-3. With both contacts verified, enter the matching pair and complete the mobile code challenge. An incorrect or already used code must not sign the broker in.
-4. Open a new submission and verify profile contact reuse. Follow a link to another broker’s case and confirm no case information is exposed.
+3. For each verification order, confirm the first check alone grants no case access. Complete the other check without admin intervention and immediately start a draft as Broker. Verify there is no pending approval state or self-service staff role change.
+4. Sign out. For a subsequent login, enter the matching pair and complete the mobile code challenge. An incorrect or already used code must not sign the broker in.
+5. Open a new submission and verify profile contact reuse. Follow a link to another broker’s case and confirm no case information is exposed.
 
 ## System impact and open questions
 

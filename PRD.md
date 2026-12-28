@@ -54,11 +54,11 @@ The project owner approved [four portal roles](specs/access/README.md) for the P
 - **Underwriter** makes human quote, decline and referral decisions within the applicable authority level. Senior and Chief Underwriting Officer (CUO) are levels within this role.
 - **System Admin** has portal-wide administrative access to create and approve accounts and manage role permissions and authorizations. Administrative access alone grants no underwriting authority.
 
-The policy for which signups need approval remains open. Contact verification and administrative approval are separate.
+Once both email and mobile are verified, the broker immediately receives Broker access without administrator approval. Brokers cannot grant themselves staff roles or permissions. System Admins control staff access. The project owner chose immediate access because delays on time-sensitive submissions could send brokers to competitors.
 
 ### Broker authentication
 
-The project owner approved [signup with email and mobile number](specs/broker-authentication/README.md). Verify both contacts separately. To sign in, the broker enters both identifiers and then a one-time code sent to the registered mobile. The code verifies phone access only. A separate one-time email verification link at signup is proposed.
+The project owner approved [signup with email and mobile number](specs/broker-authentication/README.md). Verify both contacts separately. For subsequent sign-ins, the broker enters both identifiers and then a one-time code sent to the registered mobile. The code verifies phone access only. A separate one-time email verification link at signup is proposed.
 
 Reuse the verified profile contacts at submission. A verified mobile number alone establishes neither WhatsApp availability nor permission to send WhatsApp alerts. Broker access remains limited to the broker’s own cases.
 

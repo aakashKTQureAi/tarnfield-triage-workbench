@@ -9,15 +9,15 @@
 <text x="285" y="209.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Verify both separately</text>
 <text x="285" y="236.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Email link proposed for signup</text>
 <rect x="55.0" y="297.0" width="460" height="90" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="285" y="335.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Login · Enter email and mobile</text>
-<text x="285" y="362.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">then the code sent to the mobile</text>
+<text x="285" y="335.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Both verified → Broker access now</text>
+<text x="285" y="362.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">No admin approval · Own cases only</text>
 <polyline points="285,257 285,295" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M279 283 L285 295 L291 283" stroke="#496079" fill="none" stroke-width="2.5"/>
 <polyline points="285,387 285,424" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M279 412 L285 424 L291 412" stroke="#496079" fill="none" stroke-width="2.5"/>
 <text x="795" y="197.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Mobile code verifies phone access only</text>
 <text x="795" y="234.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">WhatsApp availability and consent</text>
 <text x="795" y="261.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">require separate checks.</text>
-<text x="795" y="334.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Own cases only</text>
-<text x="795" y="367.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Reuse verified contacts at submission.</text>
+<text x="795" y="334.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Return login · Email and mobile</text>
+<text x="795" y="367.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Then enter the mobile code.</text>
 <g transform="translate(0 270)">
 <rect x="55.0" y="156.0" width="460" height="68" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="285" y="197.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Broker starts a portal draft</text>
