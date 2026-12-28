@@ -8,7 +8,7 @@ The client identifies an incorrect insured value as the most serious error. Unde
 
 ## Scope and behavior
 
-During [broker draft review](../broker-upload/README.md), show both sourced amounts and allow correction and recheck without disclosing underwriting information. During [staff intake](../intake/README.md), compare values for the same building. Flag disagreements explicitly in the single-case panel. Keep both source values visible side by side and unresolved pending broker confirmation. Never silently select a value or use either as confirmed in an authority check.
+During [broker draft review](../broker-upload/README.md), show both sourced amounts and allow correction and recheck without disclosing underwriting information. Block submission until the broker explicitly confirms the correct value. Retain both original values, sources and the confirmation. During [staff intake](../intake/README.md), compare values for the same building. Flag disagreements explicitly in the single-case panel. Keep both sources side by side with any prior confirmation. Treat newly discovered disagreements as unresolved until confirmed. Never silently select a value or use either as confirmed in an authority check.
 
 ## Acceptance example
 
@@ -19,7 +19,7 @@ Given two documents for the same building, the panel flags **Building value mism
 | $2,000,000 | $3,000,000 |
 
 - Neither amount is preselected or treated as confirmed.
-- After submission, the underwriting assistant can ask which amount is correct after reviewing both sources. The proposed channel is the existing portal case.
+- Confirming $3M clears the block and retains the $2M source. If new evidence later conflicts, the underwriting assistant can ask which amount is correct. The proposed channel is the existing portal case.
 - The reply stays on the existing case with both original sources and consumes no new assignment turn.
 
 ## System impact and verification plan

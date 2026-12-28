@@ -10,6 +10,8 @@ Underwriters need to see appetite issues early and know who has authority to quo
 
 [Round-robin assignment](../assignment/README.md) sets the initial owner only. Apply quote limits and referral rules regardless of who received the case.
 
+Review all [outstanding warnings](../broker-template/README.md) visible to the assigned underwriter from submission. Warnings alone do not determine the outcome.
+
 Compare industry, building type and state against a quarterly guide. Explain the recommendation and show the applicable authority tier. A person selects quote, decline or refer. Use a clearly labeled demo guide for unspecified rules.
 
 ## Acceptance criteria

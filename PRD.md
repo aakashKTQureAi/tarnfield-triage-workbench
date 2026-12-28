@@ -19,6 +19,7 @@ Tarnfield wants agents to prepare submissions while people retain decision autho
 
 The [editable system diagram](system.excalidraw) shows these responsibilities. The following draft specs propose how to meet them. Their acceptance criteria remain open for discussion.
 
+- [Broker submission template](specs/broker-template/README.md)
 - [Broker upload and draft review](specs/broker-upload/README.md)
 - [Broker case status](specs/broker-status/README.md)
 - [Round-robin assignment](specs/assignment/README.md)
@@ -29,7 +30,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 
 ## Provisional MVP decision
 
-The [broker portal](specs/broker-upload/README.md) is the only POC intake channel. Brokers upload PDFs, Excel files and scans, review missing documents and conflicting values with their sources, then correct and recheck their draft. Whether unresolved issues block submission remains open. Underwriting rules, risk assessments and recommendations stay private.
+The [broker portal](specs/broker-upload/README.md) is the only POC intake channel. Brokers upload PDFs, Excel files and scans, review missing documents and conflicting values with their sources, then correct and recheck their draft. Underwriting rules, risk assessments and recommendations stay private.
 
 Final portal submission creates one case and triggers [round-robin assignment](specs/assignment/README.md) once, regardless of file count. Drafts, rechecks and follow-ups consume no turns. Tarnfield’s actual distribution method remains unknown.
 
@@ -37,21 +38,38 @@ The project owner retired the [simulated email proposal](specs/simulated-email/R
 
 The workbench shows [one panel for one submission at a time](specs/intake/README.md). Assistants prepare the submission with agent support. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
 
+### Broker submission template
+
+The project owner approved these [POC template rules](specs/broker-template/README.md). Tarnfield supplied no fixed required-field checklist. Broker-confirmed extracted data satisfies the corresponding field without retyping.
+
+| Stage | Broker information |
+| --- | --- |
+| Start a draft | Legal business name, coverage type and requested start date |
+| Submit any coverage | Keep the draft fields and add broker name, agency, email, business address, operating locations and a description of operations |
+| Property | For each building, provide address and use. Include its insured value if covered and the contents value if contents coverage is requested. |
+| General liability | Per-occurrence limit, aggregate limit and applicable exposure such as sales, payroll or area |
+| Both lines | Complete both coverage sections |
+| Optional | Alternate contact, trading name, prior carrier, preferred deductible, notes and extra supporting files |
+
+**Block submission** if required fields are missing or building values conflict. The broker must confirm the correct value for each conflict. Retain both original values and sources with the confirmation.
+
+**Warn and allow submission** when claims history is missing, covers less than five years, is otherwise incomplete or was issued more than 90 days ago. At submission, show every outstanding warning to the assigned underwriter immediately and to the assistant during preparation. A warning does not decide the case.
+
 ### Broker case status
 
 Brokers must see when their own cases are assigned and how they progress. The [agreed POC timeline](specs/broker-status/README.md) is Submitted → Assigned → Under review → Decision made. When staff ask the broker a question, the case shows **Action needed**. The broker’s reply returns it to **Under review**. Keep staff notes, assessments, rules and recommendations private. The POC does not assume permission to disclose staff names or decision outcomes.
 
 ### Building value conflicts
 
-The project owner chose a side-by-side comparison in the single-case panel. For example, if the application lists $2M and the spreadsheet lists $3M for the same building, flag the mismatch and label each value with its source. Neither value becomes authoritative by default. After submission, the underwriting assistant reviews both sources and can ask the broker which amount is correct. The proposed follow-up would keep the request and reply on the same portal case with the original evidence and owner. Drafting and approval steps remain open.
+The project owner chose a side-by-side comparison in the single-case panel. For example, if the application lists $2M and the spreadsheet lists $3M for the same building, flag the mismatch and label each value with its source. Neither value becomes authoritative by default. If staff discover a new conflict after submission, the underwriting assistant reviews both sources and can ask the broker which amount is correct. The proposed follow-up would keep the request and reply on the same portal case with the original evidence and owner. Drafting and approval steps remain open.
 
 ## End-to-end workflow
 
 [Edit in Excalidraw](workflow.excalidraw) · [Open full-size preview](workflow.svg)
 
-Solid green shapes show confirmed practices and requirements. Dashed blue shapes show the POC design, including the proposed portal follow-up. The sequence is a draft. In particular, the team still needs to decide which gaps should pause review and what the policy system should receive.
+Solid green shapes show confirmed practices and requirements. Dashed blue shapes show the POC design, including the proposed portal follow-up. The sequence is a draft. In particular, the team still needs to decide which warnings need staff follow-up and what the policy system should receive.
 
-![Broker portal draft review and submission, round-robin assignment, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
+![Broker draft checks, submission blockers, warnings, round-robin assignment, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
 
 ## Client discovery
 

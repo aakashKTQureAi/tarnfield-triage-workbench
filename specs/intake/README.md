@@ -8,7 +8,7 @@ Assistants need to spot missing evidence and conflicting insured values before r
 
 ## Scope and proposed behavior
 
-In the portal, a broker can [upload, correct and recheck a draft](../broker-upload/README.md) before submitting PDFs, Excel files and scans together. Final submission creates one case for staff review.
+In the portal, a broker can [upload, correct and recheck a draft](../broker-upload/README.md) before submitting PDFs, Excel files and scans together. Apply the [broker template](../broker-template/README.md) before final submission. A successful submission creates one case for staff review.
 
 Under the [provisional MVP decision](../../PRD.md#provisional-mvp-decision), one panel shows one submission at a time. Assistants prepare the file with agent support. Human underwriters retain the decision to quote, decline or refer.
 
@@ -19,7 +19,8 @@ Agents prepare an application and broker schedule for review. Flag [building val
 - Staff review the submitted files together in one panel.
 - A submitted multi-file batch creates one submission with all selected files and advances the underwriter rotation exactly once.
 - Show only the current submission in the panel, with no queue or manual assignment controls.
-- Given differing values on the application and schedule, show both with their sources and leave the discrepancy unresolved pending broker confirmation.
+- At submission, show every outstanding warning to the assigned underwriter without waiting for assistant review. Surface the same warnings to the assistant for preparation.
+- Given newly discovered differing values on the application and schedule, show both with their sources and leave the discrepancy unresolved pending broker confirmation.
 - Given missing building details or claims history shorter than five years or issued over 90 days ago, identify the specific gap. Distinguish a gap from an underwriting decision.
 
 ## Verification plan
@@ -30,4 +31,4 @@ Use synthetic PDFs, spreadsheets and a scan. Compare the displayed values with t
 
 ## System impact and open questions
 
-See the [system diagram](../../system.excalidraw). The MVP uses [round robin](../assignment/README.md) for new cases. The proposed portal follow-up keeps replies on the existing case. Tarnfield’s actual assignment method is unknown. Which gaps block review for each line? How should unreadable scans be handled?
+See the [system diagram](../../system.excalidraw). The MVP uses [round robin](../assignment/README.md) for new cases. The proposed portal follow-up keeps replies on the existing case. Tarnfield’s actual assignment method is unknown. Which warnings need staff follow-up? How should unreadable scans be handled?
