@@ -1,14 +1,14 @@
 # Tarnfield Triage Workbench
 
-Draft · Client brief reviewed · Discovery in progress
+Draft · Client brief reviewed · Five client questions answered
 
-Source — Lyzr client brief, “Commercial insurance submission intake and underwriting triage,” opened December 28, 2026. The questions below are team drafts.
+Source — Lyzr client brief, “Commercial insurance submission intake and underwriting triage,” opened December 28, 2026. The discovery notes below summarize the fictional client’s replies.
 
 ## Problem statement
 
 Tarnfield Commercial Insurance is a fictional insurer selling property and general liability coverage to mid-sized US businesses through independent brokers. Its underwriting assistants and underwriters need to turn broker submissions into information an underwriter can act on. Regulators and internal auditors must be able to reconstruct each decision.
 
-Tarnfield wants agents to prepare submissions while people retain decision authority. The brief leaves the current bottlenecks, minimum information for review and measurable improvement targets open.
+Tarnfield wants agents to prepare submissions while people retain decision authority. Assistants often key submissions before discovering appetite issues. Missing claims history and building details complicate review, and conflicting building values require broker clarification. Stage timings and improvement targets remain unmeasured.
 
 ## Scope and success criteria
 
@@ -19,15 +19,39 @@ Tarnfield wants agents to prepare submissions while people retain decision autho
 
 The [editable system diagram](system.excalidraw) shows these responsibilities. Use the [feature template](specs/TEMPLATE.md) as individual features are discussed.
 
-## Draft client questions
+## Client discovery
 
-The client contact is Dana Whitfield, Head of Underwriting Operations. An AI agent answers on the fictional client’s behalf. All five questions remain available. None has been sent.
+December 28, 2026 · Dana Whitfield, Head of Underwriting Operations (simulated client). Five questions sent, zero remaining. Questions are verbatim. Answers are summarized.
 
-1. **Agreed** — Where does your team lose the most time between receiving a broker submission and making an underwriting decision?
-2. **Agreed** — For property and general liability, what information must be present before an underwriter can review a submission, and what can wait?
-3. **Proposed** — Could you walk us through a typical broker submission, ideally with a redacted example, showing the file formats and whether brokers follow a standard template or use their own layouts?
-4. Open
-5. Open
+### Q1 · Processing time
+
+Where does your team lose the most time between receiving a broker submission and making an underwriting decision?
+
+Dana estimates about 45 minutes of assistant work per average submission. Large property schedules can take half a day. Roughly 40% arrive incomplete and 30% fall outside appetite, usually identified after keying. There is no measured breakdown by stage.
+
+### Q2 · Review readiness
+
+For property and general liability, what information must be present before an underwriter can review a submission, and what can wait?
+
+Neither line has a fixed required-versus-deferrable checklist. Tarnfield requests five years of claims history issued within the last 90 days. Claims history and building details are missing most often. An incorrect insured value is the most serious error.
+
+### Q3 · Broker documents
+
+Could you walk us through a typical broker submission, ideally with a redacted example, showing the file formats and whether brokers follow a standard template or use their own layouts?
+
+No redacted sample is available. Most submissions are PDFs and Excel files, with some scans. Applications follow an industry standard, while brokers use their own schedule layouts. Building values often differ between form and schedule. Staff ask the broker which is correct.
+
+### Q4 · Appetite and authority
+
+Which underwriting guidelines and risk factors should we check early for property and general liability, and what examples or thresholds would point an underwriter toward quoting, declining or referring a submission?
+
+A 22-page PDF appetite guide updated quarterly covers accepted industries, building types, states and required referrals. Underwriters can quote up to $10M total insured value, seniors up to $50M. Above $50M goes to the Chief Underwriting Officer. Guide exceptions always require referral. Dana supplied no line-specific thresholds and asked us to draft demo rules.
+
+### Q5 · Audit and handoff
+
+If an auditor revisits a submission six months later, what evidence must they see, especially if a person overrode the recommendation, and what needs to pass into your existing policy system?
+
+Reviewers randomly sample files to reconstruct available information and decision rationale. Staff currently use free-text notes in the policy system, whose API supports creating and reading records. Dana specified neither override requirements nor handoff fields. Six months was a scenario in our question, not a retention rule.
 
 ## Delivery and assessment
 
