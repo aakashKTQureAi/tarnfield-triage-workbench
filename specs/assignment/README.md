@@ -8,7 +8,7 @@ Give each new submission an initial underwriter without requiring staff to manag
 
 ## Scope and behavior
 
-On final [broker portal submission](../broker-upload/README.md), advance the rotation exactly once regardless of attachment count. After the last underwriter, return to the first. The [single-case panel](../intake/README.md) has no queue or manual assignment controls. Assistants still prepare the file. A human decides whether to quote, decline or refer under the [authority rules](../triage/README.md).
+On final [broker portal submission](../broker-upload/README.md), advance the rotation exactly once regardless of attachment count. Reflect completed assignment in the [broker’s case status](../broker-status/README.md) without identifying the underwriter. After the last underwriter, return to the first. The [single-case panel](../intake/README.md) has no queue or manual assignment controls. Assistants still prepare the file. A human decides whether to quote, decline or refer under the [authority rules](../triage/README.md).
 
 ## Proposed acceptance criteria
 

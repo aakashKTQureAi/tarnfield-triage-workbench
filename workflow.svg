@@ -20,7 +20,7 @@
 <text x="795" y="336.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">and requests a recheck</text>
 <polyline points="515,293 558,293" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M546 299 L558 293 L546 287" stroke="#496079" fill="none" stroke-width="2.5"/>
 <polyline points="560,340 517,340" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M529 334 L517 340 L529 346" stroke="#496079" fill="none" stroke-width="2.5"/>
-<text x="795" y="171.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Broker view · Document feedback only</text>
+<text x="795" y="171.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Draft view · Document feedback only</text>
 <text x="795" y="205.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Keep rules, risk assessments and</text>
 <text x="795" y="232.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">recommendations private.</text>
 <g transform="translate(0 250)">
@@ -88,4 +88,10 @@
 <text x="335" y="1430.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Handoff fields and override rules remain open.</text>
 </g>
 </g>
+<rect x="550.0" y="380.0" width="490" height="134" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="795" y="405.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">Proposed status · Own cases only</text>
+<text x="795" y="429.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">Submitted → Assigned → Under review</text>
+<text x="795" y="453.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">→ Decision made</text>
+<text x="795" y="477.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">Question → Action needed</text>
+<text x="795" y="501.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">Reply → Under review</text>
 </svg>

@@ -20,6 +20,7 @@ Tarnfield wants agents to prepare submissions while people retain decision autho
 The [editable system diagram](system.excalidraw) shows these responsibilities. The following draft specs propose how to meet them. Their acceptance criteria remain open for discussion.
 
 - [Broker upload and draft review](specs/broker-upload/README.md)
+- [Broker case status](specs/broker-status/README.md)
 - [Round-robin assignment](specs/assignment/README.md)
 - [Submission intake and review readiness](specs/intake/README.md)
 - [Building value conflicts](specs/building-value-conflicts/README.md)
@@ -35,6 +36,10 @@ Final portal submission creates one case and triggers [round-robin assignment](s
 The project owner retired the [simulated email proposal](specs/simulated-email/README.md) because the portal already supports broker intake.
 
 The workbench shows [one panel for one submission at a time](specs/intake/README.md). Assistants prepare the submission with agent support. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
+
+### Broker case status
+
+Brokers must see when their own cases are assigned and how they progress. The [proposed timeline](specs/broker-status/README.md) is Submitted → Assigned → Under review → Decision made. A broker question would show **Action needed** until the broker replies, then return the same case to **Under review**. Keep staff notes, assessments, rules and recommendations private. The POC does not assume permission to disclose staff names or decision outcomes.
 
 ### Building value conflicts
 
