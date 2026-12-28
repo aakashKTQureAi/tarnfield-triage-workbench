@@ -8,13 +8,13 @@ Brokers need to know when staff require more information and where to respond wi
 
 ## Agreed behavior
 
-At [final submission](../broker-template/README.md), require the broker’s email address and WhatsApp number including country code. When an underwriting assistant flags a request for details, set [Action needed](../broker-status/README.md) and alert that case’s broker by both email and WhatsApp. A warning alone does not trigger a request.
+At [final submission](../broker-template/README.md), reuse the broker’s [verified profile](../broker-authentication/README.md) email and mobile. Confirm a WhatsApp number including country code. Mobile verification does not establish WhatsApp availability or consent. When an underwriting assistant flags a request for details, set [Action needed](../broker-status/README.md) and alert that case’s broker by both email and WhatsApp. A warning alone does not trigger a request.
 
 Both channels are outbound only. The broker reads the question and replies in the portal on the same case. Restore Under review and preserve the owner, original evidence and reply. No extra rotation turn is consumed. The [retired email intake](../simulated-email/README.md) remains out of scope.
 
 ## Proposed alert and preferences
 
-Use a minimal alert such as “Action needed on your submission. Sign in to the broker portal to respond.” Include a link to the case that requires authentication and an ownership check. Keep documents, disputed values, internal notes, rules, risk assessments, recommendations and outcomes out of the alert.
+Use a minimal alert such as “Action needed on your submission. Sign in to the broker portal to respond.” Include a link to the case that requires authentication and an ownership check even after login. Keep documents, disputed values, internal notes, rules, risk assessments, recommendations and outcomes out of the alert.
 
 Offer a consent and notification preferences step when collecting contact details. Decide how declined consent or channel preferences affect delivery before enabling real messages.
 

@@ -8,7 +8,7 @@ Brokers need to find omissions and reconcile discrepancies before handing a subm
 
 ## Scope and behavior
 
-The portal is the only intake channel. The broker starts a draft with the [required template fields](../broker-template/README.md) and can confirm extracted data instead of retyping it. The broker uploads PDFs, Excel files and scans for one draft. Read the files, list missing documents and show conflicting values side by side with each source. Let the broker add or replace files and rerun checks before submission. During drafting, the broker sees their own data and validation feedback. After submission, show [case status](../broker-status/README.md) for that broker’s own cases. Keep underwriting rules, risk assessments and recommendations private throughout.
+The portal is the only intake channel. After [sign-in](../broker-authentication/README.md), the broker starts a draft with the [required template fields](../broker-template/README.md) and can confirm extracted data instead of retyping it. The broker uploads PDFs, Excel files and scans for one draft. Read the files, list missing documents and show conflicting values side by side with each source. Let the broker add or replace files and rerun checks before submission. During drafting, the broker sees their own data and validation feedback. After submission, show [case status](../broker-status/README.md) for that broker’s own cases. Keep underwriting rules, risk assessments and recommendations private throughout.
 
 ## Acceptance example
 

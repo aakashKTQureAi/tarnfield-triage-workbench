@@ -19,6 +19,7 @@ Tarnfield wants agents to prepare submissions while people retain decision autho
 
 The [editable system diagram](system.excalidraw) shows these responsibilities. The following draft specs propose how to meet them. Their acceptance criteria remain open for discussion.
 
+- [Broker authentication](specs/broker-authentication/README.md)
 - [Broker submission template](specs/broker-template/README.md)
 - [Broker upload and draft review](specs/broker-upload/README.md)
 - [Broker notifications](specs/notifications/README.md)
@@ -39,6 +40,12 @@ The project owner retired the [simulated email intake proposal](specs/simulated-
 
 The workbench shows [one panel for one submission at a time](specs/intake/README.md). Assistants prepare the submission with agent support. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
 
+### Broker authentication
+
+The project owner approved [signup with email and mobile number](specs/broker-authentication/README.md). Verify both contacts separately. To sign in, the broker enters both identifiers and then a one-time code sent to the registered mobile. The code verifies phone access only. A separate one-time email verification link at signup is proposed.
+
+Reuse the verified profile contacts at submission. A verified mobile number alone establishes neither WhatsApp availability nor permission to send WhatsApp alerts. Broker access remains limited to the broker’s own cases.
+
 ### Broker submission template
 
 The project owner approved these [POC template rules](specs/broker-template/README.md). Tarnfield supplied no fixed required-field checklist. Broker-confirmed extracted data satisfies the corresponding field without retyping.
@@ -46,7 +53,7 @@ The project owner approved these [POC template rules](specs/broker-template/READ
 | Stage | Broker information |
 | --- | --- |
 | Start a draft | Legal business name, coverage type and requested start date |
-| Submit any coverage | Keep the draft fields and add broker name, agency, email address and WhatsApp number with country code, plus the business address, operating locations and a description of operations |
+| Submit any coverage | Keep the draft fields and add broker name, agency, business address, operating locations and a description of operations. Reuse the verified profile email and mobile number and confirm the WhatsApp number with country code. |
 | Property | For each building, provide address and use. Include its insured value if covered and the contents value if contents coverage is requested. |
 | General liability | Per-occurrence limit, aggregate limit and applicable exposure such as sales, payroll or area |
 | Both lines | Complete both coverage sections |
@@ -76,7 +83,7 @@ The project owner chose a side-by-side comparison in the single-case panel. For 
 
 Solid green shapes show confirmed practices and requirements. Dashed blue shapes show the POC design, including outbound alerts and same-case portal replies. The sequence is a draft. In particular, the team still needs to decide which warnings need staff follow-up and what the policy system should receive.
 
-![Broker draft checks, submission blockers, warnings, round-robin assignment, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
+![Broker signup, login, draft checks, submission blockers, warnings, round-robin assignment, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
 
 ## Client discovery
 
