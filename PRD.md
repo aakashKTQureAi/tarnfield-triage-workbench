@@ -56,6 +56,12 @@ The project owner approved [four portal roles](specs/access/README.md) for the P
 
 Once both email and mobile are verified, the broker immediately receives Broker access without administrator approval. Brokers cannot grant themselves staff roles or permissions. System Admins control staff access. The project owner chose immediate access because delays on time-sensitive submissions could send brokers to competitors.
 
+### Visual and interaction design
+
+The project owner selected the original Lyzr challenge page at `lyzr-reimagination-role.alpha.site` as the visual reference for all four portal roles. No formal style guide was supplied.
+
+Follow the page’s typography, color palette, spacing, controls and interaction patterns across broker forms, assistant review, underwriting decisions and admin settings. During design review, compare representative screens from each role against the reference and check that shared controls behave consistently, including focus, validation and confirmation states.
+
 ### Broker authentication
 
 The project owner approved [signup with email and mobile number](specs/broker-authentication/README.md). Verify both contacts separately. For subsequent sign-ins, the broker enters both identifiers and then a one-time code sent to the registered mobile. The code verifies phone access only. A separate one-time email verification link at signup is proposed.
