@@ -1,0 +1,25 @@
+# Appetite and human decision
+
+Proposed · [Client brief and discovery](../../PRD.md#client-discovery) · Q1 and Q4, December 28, 2026
+
+## User need
+
+Underwriters need to see appetite issues early and know who has authority to quote.
+
+## Scope and proposed behavior
+
+Compare industry, building type and state against a quarterly guide. Explain the recommendation and show the applicable authority tier. A person selects quote, decline or refer. Use a clearly labeled demo guide for unspecified rules.
+
+## Acceptance criteria
+
+- Given a guide exception, indicate mandatory referral even below $10M. A person must record the referral.
+- For an otherwise eligible risk, show underwriter authority through $10M total insured value, senior authority above $10M through $50M and Chief Underwriting Officer review above $50M.
+- Without a human decision, a recommendation remains pending.
+
+## Verification plan
+
+Check each limit at equality and one dollar above. Repeat with a guide exception and verify that no recommendation finalizes itself. No implementation has been tested.
+
+## System impact and open questions
+
+See the [system diagram](../../system.excalidraw). Which synthetic line-specific rules should the demo use? How should unresolved values affect authority assessment?

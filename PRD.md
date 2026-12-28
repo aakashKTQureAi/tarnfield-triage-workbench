@@ -17,7 +17,11 @@ Tarnfield wants agents to prepare submissions while people retain decision autho
 - A person makes every decision to quote, decline or refer.
 - For any submission, a reviewer can identify the information used, the recommendation, who decided and why.
 
-The [editable system diagram](system.excalidraw) shows these responsibilities. Use the [feature template](specs/TEMPLATE.md) as individual features are discussed.
+The [editable system diagram](system.excalidraw) shows these responsibilities. The following draft specs propose how to meet them. Their acceptance criteria remain open for discussion.
+
+- [Submission intake and review readiness](specs/intake/README.md)
+- [Appetite and human decision](specs/triage/README.md)
+- [Decision evidence and policy handoff](specs/audit/README.md)
 
 ## Client discovery
 
