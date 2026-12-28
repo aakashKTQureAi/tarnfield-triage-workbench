@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1510" viewBox="0 0 1080 1510" role="img" aria-label="Tarnfield submission workflow"><rect width="100%" height="100%" fill="white"/>
+<text x="540" y="47.56" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#183153">Tarnfield  /  From broker submission to audit</text>
+<rect x="61.0" y="75.0" width="450" height="46" fill="#e7f7f1" stroke="#086658" stroke-width="2" />
+<text x="286" y="104.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Confirmed practice or requirement</text>
+<rect x="569.0" y="75.0" width="450" height="46" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="794" y="104.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#334da2">Proposed workflow or integration</text>
+<rect x="50.0" y="156.0" width="570" height="84" fill="#e7f7f1" stroke="#086658" stroke-width="2" />
+<text x="335" y="191.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#086658">Receive broker application and schedule</text>
+<text x="335" y="219.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#086658">PDF, Excel or scan</text>
+<polyline points="335,240 335,283" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 271 L335 283 L341 271" stroke="#496079" fill="none" stroke-width="2.5"/>
+<rect x="50.0" y="284.0" width="570" height="100" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="335" y="327.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Agents extract and compare values,</text>
+<text x="335" y="355.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">check claims history and flag gaps</text>
+<polyline points="335,384 335,425" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 413 L335 425 L341 413" stroke="#496079" fill="none" stroke-width="2.5"/>
+<polygon points="335,425.0 610.0,505 335,585.0 60.0,505" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="335" y="498.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Missing details or</text>
+<text x="335" y="526.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">conflicting values?</text>
+<polyline points="610,505 716,505" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M704 511 L716 505 L704 499" stroke="#496079" fill="none" stroke-width="2.5"/>
+<text x="663" y="491.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Yes</text>
+<rect x="718.0" y="447.0" width="324" height="116" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="880" y="485.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Staff ask the broker</text>
+<text x="880" y="512.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">to resolve gaps or</text>
+<text x="880" y="539.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">confirm building values</text>
+<polyline points="880,447 880,334 623,334" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M635 328 L623 334 L635 340" stroke="#496079" fill="none" stroke-width="2.5"/>
+<text x="755" y="317.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Broker reply</text>
+<text x="880" y="183.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Confirmed practice</text>
+<text x="880" y="217.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Staff ask the broker when</text>
+<text x="880" y="244.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">building values disagree.</text>
+<polyline points="335,585 335,630" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 618 L335 630 L341 618" stroke="#496079" fill="none" stroke-width="2.5"/>
+<text x="370" y="611.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">No</text>
+<rect x="50.0" y="632.0" width="570" height="102" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="335" y="676.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Agents check the quarterly appetite guide</text>
+<text x="335" y="703.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">and explain their recommendation</text>
+<text x="870" y="665.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Guide criteria</text>
+<text x="870" y="697.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Industry, building type, state</text>
+<text x="870" y="724.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">and required referrals</text>
+<polyline points="335,734 335,778" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 766 L335 778 L341 766" stroke="#496079" fill="none" stroke-width="2.5"/>
+<polygon points="335,780.0 610.0,848 335,916.0 60.0,848" fill="#e7f7f1" stroke="#086658" stroke-width="2" />
+<text x="335" y="855.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#086658">Guide exception?</text>
+<polyline points="610,848 716,848" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M704 854 L716 848 L704 842" stroke="#496079" fill="none" stroke-width="2.5"/>
+<text x="663" y="832.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Yes</text>
+<rect x="718.0" y="798.0" width="324" height="100" fill="#e7f7f1" stroke="#086658" stroke-width="2" />
+<text x="880" y="841.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#086658">Human records a</text>
+<text x="880" y="869.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#086658">mandatory referral</text>
+<polyline points="335,916 335,981" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 969 L335 981 L341 969" stroke="#496079" fill="none" stroke-width="2.5"/>
+<text x="538" y="954.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">No  ·  Route by total insured value</text>
+<rect x="50.0" y="983.0" width="570" height="154" fill="#e7f7f1" stroke="#086658" stroke-width="2" />
+<text x="335" y="1040.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#086658">Up to $10M   /   Underwriter</text>
+<text x="335" y="1067.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#086658">Over $10M to $50M   /   Senior underwriter</text>
+<text x="335" y="1094.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#086658">Over $50M   /   Chief Underwriting Officer</text>
+<polyline points="335,1137 335,1180" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 1168 L335 1180 L341 1168" stroke="#496079" fill="none" stroke-width="2.5"/>
+<rect x="50.0" y="1182.0" width="570" height="82" fill="#e7f7f1" stroke="#086658" stroke-width="2" />
+<text x="335" y="1230.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#086658">Human decides to quote, decline or refer</text>
+<polyline points="880,898 880,1200" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M874 1188 L880 1200 L886 1188" stroke="#496079" fill="none" stroke-width="2.5"/>
+<rect x="718.0" y="1202.0" width="324" height="126" fill="#e7f7f1" stroke="#086658" stroke-width="2" />
+<text x="880" y="1245.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Audit record · Evidence,</text>
+<text x="880" y="1271.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">recommendation, decision,</text>
+<text x="880" y="1297.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">decision-maker and reason</text>
+<polyline points="620,1223 715,1223" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M703 1229 L715 1223 L703 1217" stroke="#496079" fill="none" stroke-width="2.5"/>
+<polyline points="880,1328 880,1377" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M874 1365 L880 1377 L886 1365" stroke="#496079" fill="none" stroke-width="2.5"/>
+<rect x="718.0" y="1380.0" width="324" height="100" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="880" y="1423.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Send decision record</text>
+<text x="880" y="1450.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">to policy system</text>
+<text x="335" y="1361.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#086658">Policy system today</text>
+<text x="335" y="1399.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Free-text notes and a create/read API.</text>
+<text x="335" y="1430.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Handoff fields and override rules remain open.</text>
+</svg>

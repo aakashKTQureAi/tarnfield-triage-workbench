@@ -23,6 +23,14 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Appetite and human decision](specs/triage/README.md)
 - [Decision evidence and policy handoff](specs/audit/README.md)
 
+## End-to-end workflow
+
+[Edit in Excalidraw](workflow.excalidraw) · [Open full-size preview](workflow.svg)
+
+Solid green shapes show confirmed practices and requirements. Dashed blue shapes show proposed steps. The sequence is a draft. In particular, the team still needs to decide which gaps should pause review and what the policy system should receive.
+
+![Broker intake, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
+
 ## Client discovery
 
 December 28, 2026 · Dana Whitfield, Head of Underwriting Operations (simulated client). Five questions sent, zero remaining. Questions are verbatim. Answers are summarized.
