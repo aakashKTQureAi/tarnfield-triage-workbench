@@ -24,8 +24,8 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. U
 The client contact is Dana Whitfield, Head of Underwriting Operations. An AI agent answers on the fictional client’s behalf. All five questions remain available. None has been sent.
 
 1. **Agreed** — Where does your team lose the most time between receiving a broker submission and making an underwriting decision?
-2. **Proposed** — For property and general liability, what information must be present before an underwriter can review a submission, and what can wait?
-3. Open
+2. **Agreed** — For property and general liability, what information must be present before an underwriter can review a submission, and what can wait?
+3. **Proposed** — Could you walk us through a typical broker submission, ideally with a redacted example, showing the file formats and whether brokers follow a standard template or use their own layouts?
 4. Open
 5. Open
 
