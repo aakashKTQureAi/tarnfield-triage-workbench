@@ -23,6 +23,10 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Appetite and human decision](specs/triage/README.md)
 - [Decision evidence and policy handoff](specs/audit/README.md)
 
+## Provisional MVP decision
+
+The project team proposes [one panel for one submission at a time](specs/intake/README.md). Assistants prepare the submission with agent support. Human underwriters decide whether to quote, decline or refer. The MVP excludes queue and assignment controls. How Tarnfield distributes and assigns submissions remains unknown.
+
 ## End-to-end workflow
 
 [Edit in Excalidraw](workflow.excalidraw) · [Open full-size preview](workflow.svg)
