@@ -8,7 +8,7 @@ Give each new submission an initial underwriter without requiring staff to manag
 
 ## Scope and behavior
 
-When an assistant uploads a new submission, assign the next underwriter once for the entire batch of files. After the last underwriter, return to the first. The [single-case panel](../intake/README.md) has no queue or manual assignment controls. Assistants still prepare the file. A human decides whether to quote, decline or refer under the [authority rules](../triage/README.md).
+For each new manual upload batch or [simulated email submission](../simulated-email/README.md), advance one shared rotation exactly once regardless of attachment count. After the last underwriter, return to the first. The [single-case panel](../intake/README.md) has no queue or manual assignment controls. Assistants still prepare the file. A human decides whether to quote, decline or refer under the [authority rules](../triage/README.md).
 
 ## Proposed acceptance criteria
 
@@ -18,7 +18,7 @@ When an assistant uploads a new submission, assign the next underwriter once for
 
 ## System impact and verification plan
 
-The [workflow](../../workflow.excalidraw) places assignment after manual upload and before preparation. Walk through four cases with three underwriters. Insert a broker reply between cases two and three and confirm case three still goes to C. Include a $12M risk assigned to a standard underwriter and a guide exception below $10M. Verify senior quote authority for the first and mandatory referral for the second. No implementation has been tested.
+The [workflow](../../workflow.excalidraw) places assignment after either intake path and before preparation. Alternate manual uploads and simulated emails across four cases with three underwriters. Insert a broker reply between cases two and three and confirm case three still goes to C. Include a $12M risk assigned to a standard underwriter and a guide exception below $10M. Verify senior quote authority for the first and mandatory referral for the second. No implementation has been tested.
 
 ## Open questions
 

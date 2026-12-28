@@ -19,6 +19,7 @@ Tarnfield wants agents to prepare submissions while people retain decision autho
 
 The [editable system diagram](system.excalidraw) shows these responsibilities. The following draft specs propose how to meet them. Their acceptance criteria remain open for discussion.
 
+- [Simulated broker email](specs/simulated-email/README.md)
 - [Round-robin assignment](specs/assignment/README.md)
 - [Submission intake and review readiness](specs/intake/README.md)
 - [Appetite and human decision](specs/triage/README.md)
@@ -26,7 +27,12 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 
 ## Provisional MVP decision
 
-The project owner chose [manual upload](specs/intake/README.md) for the proof of concept because inbox access may be unavailable. An assistant uploads all broker files for one submission together, including PDFs, Excel files and scans. The POC excludes direct email integration.
+The project owner chose two intake paths for the proof of concept, replacing the upload-only plan. Neither requires access to a real mailbox.
+
+- [Manual upload](specs/intake/README.md) lets an assistant test PDFs, Excel files and scans together as one submission.
+- [Simulated broker email](specs/simulated-email/README.md) demonstrates automatic arrival and assignment. An incoming sample email creates one case with all its attachments without staff uploading them.
+
+Both paths use the same preparation workflow and single-case panel. Broker replies add evidence to the existing case and skip assignment.
 
 The project owner chose [round-robin assignment](specs/assignment/README.md) for the MVP. Each new submission, regardless of file count, goes to the next underwriter in turn. This replaces the earlier plan to leave assignment outside the workbench. Tarnfield’s actual distribution method remains unknown.
 
@@ -38,7 +44,7 @@ The workbench shows [one panel for one submission at a time](specs/intake/README
 
 Solid green shapes show confirmed practices and requirements. Dashed blue shapes show proposed steps. The sequence is a draft. In particular, the team still needs to decide which gaps should pause review and what the policy system should receive.
 
-![Manual broker file upload, round-robin assignment, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
+![Manual upload or simulated broker email, round-robin assignment, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
 
 ## Client discovery
 
