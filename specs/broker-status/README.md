@@ -1,12 +1,12 @@
 # Broker case status
 
-[Project owner decision](../../PRD.md#broker-case-status) · Visibility confirmed for the POC. Labels and transitions proposed.
+[Project owner decision](../../PRD.md#broker-case-status) · Visibility, status labels and transitions agreed for the POC.
 
 ## User need
 
 Brokers need to know whether their submission has been assigned, how it is progressing and when they need to respond.
 
-## Scope and proposed behavior
+## Scope and agreed behavior
 
 Show progress only for the signed-in broker’s own cases. Keep underwriting rules, risk assessments, recommendations and internal notes out of broker screens and responses. Omit staff names and decision outcomes pending an explicit disclosure decision.
 

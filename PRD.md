@@ -39,7 +39,7 @@ The workbench shows [one panel for one submission at a time](specs/intake/README
 
 ### Broker case status
 
-Brokers must see when their own cases are assigned and how they progress. The [proposed timeline](specs/broker-status/README.md) is Submitted → Assigned → Under review → Decision made. A broker question would show **Action needed** until the broker replies, then return the same case to **Under review**. Keep staff notes, assessments, rules and recommendations private. The POC does not assume permission to disclose staff names or decision outcomes.
+Brokers must see when their own cases are assigned and how they progress. The [agreed POC timeline](specs/broker-status/README.md) is Submitted → Assigned → Under review → Decision made. When staff ask the broker a question, the case shows **Action needed**. The broker’s reply returns it to **Under review**. Keep staff notes, assessments, rules and recommendations private. The POC does not assume permission to disclose staff names or decision outcomes.
 
 ### Building value conflicts
 
