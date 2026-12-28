@@ -67,11 +67,26 @@ Reviewers randomly sample files to reconstruct available information and decisio
 
 ## Delivery and assessment
 
-The three-day window ends Thursday, December 31, 2026 at 5:46 PM local time, as displayed in the submission form.
+### Submission checklist
 
-- Provide a deployed product and keep the link and any test account working for 14 days.
-- Share a GitHub repository with assumptions in the README.
-- Present to the Chief Underwriting Officer, compliance lead and two underwriters in a video of up to ten minutes. Provide a link or upload an MP4, MOV or WebM up to 500 MB.
-- Include a LinkedIn profile. A résumé and portfolio are optional. The form allows one submission.
+**Due Thursday, December 31, 2026 at 5:46 PM local time.** The three-day window allows **one submission only**. Check every link before submitting.
+
+#### Required
+
+- [ ] Provide the live product URL. The form offers an option to add a test account.
+- [ ] Provide the GitHub repository URL and document assumptions in the README.
+- [ ] Present the product to the Chief Underwriting Officer, compliance lead and two underwriters in a client-facing video of up to 10 minutes. Paste a video link or upload an MP4, MOV or WebM file of up to 500 MB.
+- [ ] Provide the LinkedIn profile URL.
+
+#### Optional
+
+- [ ] Attach a résumé as a PDF.
+- [ ] Provide a portfolio URL.
+
+#### After submission
+
+- [ ] Keep the live URL and any test account working for 14 days after submission.
+
+### Assessment
 
 Tool choice is open. Be ready to explain the build. Reviewers assess understanding of users, agent behavior, build quality, presentation and the scope completed.
