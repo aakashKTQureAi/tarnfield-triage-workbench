@@ -18,8 +18,9 @@
 <polyline points="335,354 335,393" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 381 L335 393 L341 381" stroke="#496079" fill="none" stroke-width="2.5"/>
 <g transform="translate(0 110)">
 <rect x="50.0" y="284.0" width="570" height="100" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="335" y="327.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Agents extract and compare values,</text>
-<text x="335" y="355.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">check claims history and flag gaps</text>
+<text x="335" y="313.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Agents extract data and check claims history</text>
+<text x="335" y="341.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Flag gaps and show mismatched values</text>
+<text x="335" y="369.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">side by side with each source</text>
 <polyline points="335,384 335,425" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 413 L335 425 L341 413" stroke="#496079" fill="none" stroke-width="2.5"/>
 <polygon points="335,425.0 610.0,505 335,585.0 60.0,505" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="335" y="498.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Missing details or</text>
@@ -27,9 +28,9 @@
 <polyline points="610,505 716,505" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M704 511 L716 505 L704 499" stroke="#496079" fill="none" stroke-width="2.5"/>
 <text x="663" y="491.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Yes</text>
 <rect x="718.0" y="447.0" width="324" height="116" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="880" y="485.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Staff ask the broker</text>
-<text x="880" y="512.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">to resolve gaps or</text>
-<text x="880" y="539.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">confirm building values</text>
+<text x="880" y="485.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Assistant asks broker</text>
+<text x="880" y="512.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">about gaps or conflicts</text>
+<text x="880" y="539.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">via simulated email</text>
 <polyline points="880,447 880,334 623,334" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M635 328 L623 334 L635 340" stroke="#496079" fill="none" stroke-width="2.5"/>
 <text x="755" y="317.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Reply · Same case</text>
 <text x="880" y="183.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Confirmed practice</text>
