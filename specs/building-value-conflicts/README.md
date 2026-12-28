@@ -19,7 +19,7 @@ Given two documents for the same building, the panel flags **Building value mism
 | $2,000,000 | $3,000,000 |
 
 - Neither amount is preselected or treated as confirmed.
-- Confirming $3M clears the block and retains the $2M source. If new evidence conflicts during [uncertain-case review](../review-routing/README.md), the underwriting assistant can ask which amount is correct. Flagging the request triggers [both alerts](../notifications/README.md). Keep the question on the existing portal case.
+- Confirming $3M clears the block and retains the $2M source. If new evidence conflicts during [assistant review](../review-routing/README.md), the underwriting assistant can ask which amount is correct. Flagging the request triggers [both alerts](../notifications/README.md). Keep the question on the existing portal case.
 - The reply stays on the existing case with both original sources and consumes no new assignment turn.
 
 ## System impact and verification plan

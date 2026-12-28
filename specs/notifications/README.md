@@ -14,14 +14,14 @@ Both channels are outbound only. The broker reads the question and replies in th
 
 ## Proposed alert and preferences
 
-Use a minimal alert such as “Action needed on your submission. Sign in to the broker portal to respond.” Include a link to the case that requires authentication and an ownership check even after login. Keep documents, disputed values, internal notes, rules, risk assessments, recommendations and outcomes out of the alert.
+Use a minimal alert such as “Action needed on your submission. Sign in to the broker portal to respond.” Include a link to the case that requires authentication and an ownership check even after login. Keep documents, disputed values, internal notes, evidence confidence, guideline fit, rules, risk assessments, recommendations and outcomes out of the alert.
 
 Offer a consent and notification preferences step when collecting contact details. Decide how declined consent or channel preferences affect delivery before enabling real messages.
 
 ## Acceptance examples and verification plan
 
 1. Submit with a stale claims report. Both staff roles see the warning. No request or alert fires.
-2. Use an uncertain score of 0.5 and have the assistant flag a request for an updated report. Verify Action needed and an outbound alert for each channel to the submitting broker. Use test doubles for verification without contacting anyone.
+2. Use sufficient evidence and a proposed middle-band fit of 0.5 and have the assistant flag a request for an updated report. Verify Action needed and an outbound alert for each channel to the submitting broker. Use test doubles for verification without contacting anyone.
 3. Verify a different broker cannot view the request. Reply as the submitting broker in the portal. Check Under review, the original case and owner, and no new assignment.
 4. Verify incoming email or WhatsApp messages cannot create cases or advance review.
 

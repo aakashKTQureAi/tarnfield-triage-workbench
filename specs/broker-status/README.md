@@ -8,7 +8,7 @@ Brokers need to know whether their submission has been assigned, how it is progr
 
 ## Scope and agreed behavior
 
-Show progress only for the [signed-in broker](../broker-authentication/README.md)’s own cases. Keep underwriting rules, risk assessments, recommendations and internal notes out of broker screens and responses. Omit staff names and decision outcomes pending an explicit disclosure decision.
+Show progress only for the [signed-in broker](../broker-authentication/README.md)’s own cases. Keep evidence confidence, guideline fit, underwriting rules, risk assessments, recommendations and internal notes out of broker screens and responses. Omit staff names and decision outcomes pending an explicit disclosure decision.
 
 | Event | Broker status |
 | --- | --- |

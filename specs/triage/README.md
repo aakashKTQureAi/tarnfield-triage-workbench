@@ -10,7 +10,7 @@ Underwriters need to see appetite issues early and know who has authority to quo
 
 [Round-robin assignment](../assignment/README.md) sets the initial owner only. Apply quote limits and referral rules regardless of who received the case.
 
-Every [score band](../review-routing/README.md) reaches human underwriting. Only uncertain cases pass through assistant review first. Neither score direction can override the guide or authorize a decision.
+Every [proposed route](../review-routing/README.md) reaches human underwriting. Neither evidence confidence nor guideline fit can override the guide or authorize a decision.
 
 Review all [outstanding warnings](../broker-template/README.md) visible to the assigned underwriter from submission. Warnings alone do not determine the outcome.
 
@@ -18,6 +18,7 @@ Compare industry, building type and state against a quarterly guide. Explain the
 
 ## Acceptance criteria
 
+- At every referral, both signals remain visible together to authorized higher-level reviewers, the assigned underwriter and underwriting assistants. A missing fit is shown as unavailable.
 - Given a guide exception, indicate mandatory referral even below $10M. A person must record the referral.
 - For an otherwise eligible risk, show underwriter authority through $10M total insured value, senior authority above $10M through $50M and Chief Underwriting Officer review above $50M.
 - Without a human decision, a recommendation remains pending.

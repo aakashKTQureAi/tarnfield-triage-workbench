@@ -40,7 +40,7 @@ Final portal submission creates one case and triggers [round-robin assignment](s
 
 The project owner retired the [simulated email intake proposal](specs/simulated-email/README.md) because the portal already supports broker intake.
 
-The workbench shows [one panel for one submission at a time](specs/intake/README.md). Agents prepare every submission. Underwriting assistants review only cases flagged as uncertain. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
+The workbench shows [one panel for one submission at a time](specs/intake/README.md). Agents prepare every submission. The proposed routing sends cases with material evidence gaps or middle-band fit to assistants. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
 
 ### Broker authentication
 
@@ -67,19 +67,25 @@ The project owner approved these [POC template rules](specs/broker-template/READ
 
 ### Review routing
 
-The project owner approved [score-based review routing](specs/review-routing/README.md) after submission. An OpenAI model is planned. The model and the precise target of the directional score remain open. The score is not a calibrated probability.
+The project owner chose two separate internal model signals, each on a 0–1 scale. **Evidence confidence** measures how confident the model is that the material evidence is complete and reliable enough to assess. **Guideline fit** measures how closely the risk matches the underwriting guide. Higher fit is more favorable. It says nothing about certainty. Never average the signals or interpret them as calibrated probabilities. OpenAI is planned and the model remains undecided.
 
-| Valid score | Direction | Review order |
+**Case panel visibility.** Underwriting assistants, the assigned underwriter and authorized higher-level reviewers must see both signals together throughout escalation. Show unavailable fit explicitly, distinct from a valid zero. Keep both signals out of broker views and alerts.
+
+**Proposed [review order](specs/review-routing/README.md), pending confirmation.** Check evidence first. If material evidence is insufficient, send the case to an assistant before human underwriting. When assessment is impossible, mark fit unavailable. Missing evidence never counts as negative fit. The evidence cutoff remains open.
+
+With sufficient evidence, the proposal applies the earlier bands to guideline fit alone.
+
+| Guideline fit | Direction | Review order |
 | --- | --- | --- |
-| 0 ≤ score < 0.3 | Negative | Directly to a human underwriter |
-| 0.3 ≤ score ≤ 0.8 | Uncertain | Underwriting assistant, then human underwriter |
-| 0.8 < score ≤ 1 | Positive | Directly to a human underwriter |
+| 0 ≤ fit < 0.3 | Negative | Human underwriter directly |
+| 0.3 ≤ fit ≤ 0.8 | Middle band | Assistant then human underwriter |
+| 0.8 < fit ≤ 1 | Positive | Human underwriter directly |
 
-The assigned underwriter sees all warnings at submission, before scoring or assistant review. Warnings alone do not require assistant review. Every route preserves human decisions, mandatory referrals and quote authority limits. **Proposed fallback** for an absent or invalid score is manual review without assigning a direction.
+The assigned underwriter sees all warnings at submission. Neither signal overrides mandatory referrals or authority limits. Only a human can quote, decline or refer.
 
 ### Scoring feedback
 
-The project owner wants a [feedback loop](specs/scoring-feedback/README.md) to improve initial scoring over time. Preserve the initial score and separate assistant corrections to evidence from underwriter judgments. Until the score target is defined, neither a correction nor a final decision establishes the correct score.
+The [feedback loop](specs/scoring-feedback/README.md) preserves both initial signals, including unavailable fit, alongside the original evidence. Evaluate evidence quality and guideline fit separately. Assistant corrections and underwriting judgments are distinct observations. Neither alone establishes the correct values.
 
 Sampling cases that bypass assistant review, testing candidate thresholds offline and requiring human approval before adoption are proposals. There is no live learning or automatic change to routing.
 
@@ -95,7 +101,7 @@ The [notification spec](specs/notifications/README.md) proposes a short alert li
 
 ### Building value conflicts
 
-The project owner chose a side-by-side comparison in the single-case panel. For example, if the application lists $2M and the spreadsheet lists $3M for the same building, flag the mismatch and label each value with its source. Neither value becomes authoritative by default. If an uncertain case reveals a new conflict after submission, the underwriting assistant reviews both sources and can ask the broker which amount is correct. Keep the request and reply on the same portal case with the original evidence and owner. Drafting and approval steps remain open.
+The project owner chose a side-by-side comparison in the single-case panel. For example, if the application lists $2M and the spreadsheet lists $3M for the same building, flag the mismatch and label each value with its source. Neither value becomes authoritative by default. If assistant review reveals a new conflict after submission, the underwriting assistant reviews both sources and can ask the broker which amount is correct. Keep the request and reply on the same portal case with the original evidence and owner. Drafting and approval steps remain open.
 
 ## End-to-end workflow
 
@@ -103,7 +109,7 @@ The project owner chose a side-by-side comparison in the single-case panel. For 
 
 Solid green shapes show confirmed practices and requirements. Dashed blue shapes show the POC design, including outbound alerts and same-case portal replies. The sequence is a draft. In particular, the team still needs to decide which warnings need staff follow-up and what the policy system should receive.
 
-![Broker signup, login, draft checks, submission blockers, warnings, round-robin assignment, score-based review, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
+![Broker signup, login, draft checks, submission blockers, warnings, round-robin assignment, evidence confidence and guideline fit, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
 
 ## Client discovery
 

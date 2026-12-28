@@ -1,35 +1,54 @@
 # AI review routing
 
-[Project owner decision](../../PRD.md#review-routing) · Approved POC bands. OpenAI is the planned provider. No model has been selected.
+[Project owner decision](../../PRD.md#review-routing) · Two signals agreed. The routing sequence below awaits confirmation. OpenAI is planned. No model has been selected.
 
 ## User need
 
-Focus assistant effort on uncertain submissions while keeping the underwriter responsible for every decision.
+An underwriter needs to distinguish unreliable evidence from reliable evidence of a poor fit.
 
-## Scope and behavior
+## Agreed signals
 
-After [assignment](../assignment/README.md), agents prepare the case and produce a directional score from 0 to 1. The target of positive and negative remains undefined. Do not interpret the score as a calibrated probability, a recommendation to quote or decline, or a measure of decision authority.
+- **Evidence confidence (0–1)** describes confidence that material information is complete and reliable enough to assess the risk.
+- **Guideline fit (0–1)** measures alignment with the underwriting guide. Higher means more favorable. A low fit can be supported by excellent evidence.
 
-The assigned underwriter sees every outstanding warning immediately on submission. Keep warnings available for assistant preparation. Route only the inclusive middle band to an assistant. The assistant reviews the evidence, requests [clarification](../notifications/README.md) if needed and passes the case to the underwriter. Outer bands bypass that step. The score stays internal and never changes ownership.
+Keep both signals internal and separate. Never average them, interpret either as a calibrated probability or treat missing evidence as poor fit.
 
-Keep the original result available for [scoring feedback](../scoring-feedback/README.md). Later reviews do not update the live model or thresholds.
+## Agreed case panel visibility
 
-## Acceptance examples
+Show separate, clearly labeled values for both signals in the same case panel to underwriting assistants, the assigned underwriter and authorized higher-level reviewers throughout escalation. Show “Unavailable” when fit cannot be assessed. Preserve a valid 0 as numeric zero. Visibility does not require assistant review on a direct path.
 
-| Score | Direction | Next reviewer and handoff |
+## Required visibility checks
+
+- Inspect the same case as an underwriting assistant and assigned underwriter, then escalate to an authorized senior reviewer and Chief Underwriting Officer. At every step both signals remain visible together with unchanged meanings.
+- Repeat with unavailable fit and with valid fit 0. Only the latter shows a low numeric value. No missing result renders as zero or as a negative label.
+- Check broker pages, returned data and alerts for both signals. Neither values nor labels may be exposed. Verify unauthorized reviewers cannot access the case.
+
+## Proposed routing
+
+After [assignment](../assignment/README.md), show all warnings immediately to the assigned underwriter. A warning alone does not establish material insufficiency.
+
+1. Assess evidence first. If material evidence is insufficient, send the case to the assistant for review and [clarification](../notifications/README.md), then human underwriting. Mark fit unavailable when the risk cannot be assessed. An apparent extreme fit cannot bypass this check.
+2. With sufficient evidence, use the previous directional bands for fit only. The middle band adds assistant review. Both outer bands go directly to human underwriting.
+3. For unexpectedly missing, nonnumeric, nonfinite or out-of-range outputs, propose manual review without inventing values. This differs from deliberately unavailable fit due to insufficient evidence.
+
+Every path preserves warnings, ownership, [mandatory referrals and authority limits](../triage/README.md). Only a person decides to quote, decline or refer. Preserve initial values for [feedback](../scoring-feedback/README.md).
+
+## Acceptance examples for the proposal
+
+| Evidence | Fit | Expected path |
 | --- | --- | --- |
-| 0 or 0.2999 | Negative | Human underwriter directly |
-| 0.3 | Uncertain | Assistant then human underwriter |
-| 0.35 or 0.5 | Uncertain | Assistant then human underwriter |
-| 0.8 | Uncertain | Assistant then human underwriter |
-| 0.8001 or 1 | Positive | Human underwriter directly |
-
-**Proposed fallback.** For a missing, nonnumeric, nonfinite or out-of-range score, request manual review without assigning a direction or substituting a default. Examples include an empty response, −0.01 and 1.01. The fallback reviewer remains open.
+| Material facts missing, assessment impossible | Unavailable | Assistant then human underwriter. No negative label. |
+| Material evidence unreliable | Apparent 0.95 | Assistant then human underwriter despite apparent fit |
+| Sufficient | 0 or 0.2999 | Negative, direct to human underwriter |
+| Sufficient | 0.3, 0.5 or 0.8 | Assistant then human underwriter |
+| Sufficient | 0.8001 or 1 | Positive, direct to human underwriter |
+| Invalid confidence | Any | Proposed manual fallback |
+| Sufficient | Unexpectedly missing or 1.01 | Proposed manual fallback |
 
 ## Verification plan
 
-Use the cases above to check both boundaries without rounding across a threshold. Repeat with a stale claims warning. Verify immediate underwriter visibility and no additional assistant step for either outer band. For a positive guide exception, require a human referral. For a negative $12M risk, verify no automatic decline and no standard underwriter quote authority. Every path retains the [guide and authority rules](../triage/README.md) and [decision record](../audit/README.md). No implementation has been tested.
+Use explicit evidence conditions until a cutoff is agreed. Compare unrounded fit at both boundaries. With sufficient evidence, a fit of 0.1 and confidence of 1 must stay negative. A fit of 0.95 with a guide exception still requires human referral. A $12M risk still exceeds standard quote authority. Verify warnings remain visible on all paths. No implementation has been tested.
 
 ## System impact and open questions
 
-See the [workflow](../../workflow.excalidraw). What should the score measure? Which model should produce it? Who handles missing or invalid results? How should an underwriter request clarification on a direct case?
+See the [workflow](../../workflow.excalidraw). Which evidence is material, and how should the confidence cutoff and equality case work? Which model should be used? Who handles invalid results and direct-case clarification?

@@ -8,7 +8,7 @@ Give each new submission an initial underwriter without requiring staff to manag
 
 ## Scope and behavior
 
-On final [broker portal submission](../broker-upload/README.md), advance the rotation exactly once regardless of attachment count. At submission, immediately show all outstanding [template warnings](../broker-template/README.md) to the assigned underwriter and make them available for assistant preparation. Reflect completed assignment in the [broker’s case status](../broker-status/README.md) without identifying the underwriter. After the last underwriter, return to the first. The [single-case panel](../intake/README.md) has no queue or manual assignment controls. [Review routing](../review-routing/README.md) adds an assistant review only for uncertain cases and does not change ownership. A human decides whether to quote, decline or refer under the [authority rules](../triage/README.md).
+On final [broker portal submission](../broker-upload/README.md), advance the rotation exactly once regardless of attachment count. At submission, immediately show all outstanding [template warnings](../broker-template/README.md) to the assigned underwriter and make them available for assistant preparation. Reflect completed assignment in the [broker’s case status](../broker-status/README.md) without identifying the underwriter. After the last underwriter, return to the first. The [single-case panel](../intake/README.md) has no queue or manual assignment controls. The [proposed review order](../review-routing/README.md) does not change ownership. A human decides whether to quote, decline or refer under the [authority rules](../triage/README.md).
 
 ## Proposed acceptance criteria
 

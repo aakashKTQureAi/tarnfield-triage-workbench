@@ -10,7 +10,7 @@ Assistants need to spot missing evidence and conflicting insured values before r
 
 In the portal, a broker can [upload, correct and recheck a draft](../broker-upload/README.md) before submitting PDFs, Excel files and scans together. Apply the [broker template](../broker-template/README.md) before final submission. A successful submission creates one case for staff review.
 
-Under the [provisional MVP decision](../../PRD.md#provisional-mvp-decision), one panel shows one submission at a time. Agents prepare every file. Only [uncertain cases](../review-routing/README.md) go through assistant review before human underwriting. Human underwriters retain the decision to quote, decline or refer.
+Under the [provisional MVP decision](../../PRD.md#provisional-mvp-decision), one panel shows one submission at a time. Agents prepare every file. The [proposed routing](../review-routing/README.md) adds assistant review for material evidence gaps or middle-band guideline fit. Human underwriters retain the decision to quote, decline or refer.
 
 Agents prepare an application and broker schedule for review. Flag [building value conflicts](../building-value-conflicts/README.md) side by side with both sources so the underwriting assistant can request clarification on flagged cases. Check the requested claims period and issue date. Only an assistant flagging a request for details triggers [broker alerts](../notifications/README.md).
 
@@ -19,6 +19,7 @@ Agents prepare an application and broker schedule for review. Flag [building val
 - Staff review the submitted files together in one panel.
 - A submitted multi-file batch creates one submission with all selected files and advances the underwriter rotation exactly once.
 - Show only the current submission in the panel, with no queue or manual assignment controls.
+- Keep both internal signals visible to assistants, the assigned underwriter and authorized higher-level reviewers through escalation. Distinguish unavailable fit from numeric zero.
 - At submission, show every outstanding warning to the assigned underwriter without waiting for assistant review. Surface the same warnings to the assistant for preparation.
 - Given newly discovered differing values on the application and schedule, show both with their sources and leave the discrepancy unresolved pending broker confirmation.
 - Given missing building details or claims history shorter than five years or issued over 90 days ago, identify the specific gap. Distinguish a gap from an underwriting decision.
