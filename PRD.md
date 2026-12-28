@@ -1,27 +1,41 @@
 # Tarnfield Triage Workbench
 
-Draft · Awaiting the client brief
+Draft · Client brief reviewed · Discovery in progress
 
-## Confirmed context
-
-The client is **Tarnfield Commercial Insurance**. The engagement includes a three-day build and a presentation. These details come from the project owner.
+Source — Lyzr client brief, “Commercial insurance submission intake and underwriting triage,” opened December 28, 2026. The questions below are team drafts.
 
 ## Problem statement
 
-Open. The repository contains no client brief. The project name alone does not establish who needs help, what they are triaging, or what outcome matters.
+Tarnfield Commercial Insurance is a fictional insurer selling property and general liability coverage to mid-sized US businesses through independent brokers. Its underwriting assistants and underwriters need to turn broker submissions into information an underwriter can act on. Regulators and internal auditors must be able to reconstruct each decision.
 
-When the brief is available, cite it here and capture the current workflow, the obstacle, its impact and the desired outcome.
+Tarnfield wants agents to prepare submissions while people retain decision authority. The brief leaves the current bottlenecks, minimum information for review and measurable improvement targets open.
 
 ## Scope and success criteria
 
-No features have been discussed. Add each feature here with its status and a link to its [spec](specs/TEMPLATE.md). Record agreed exclusions and how the client will judge success as they become known.
+- Assistants and underwriters can use the workbench daily alongside the existing policy system. The integration method remains open.
+- Real agents prepare each submission for an underwriter and provide a recommendation. The build may use synthetic submissions and stand-ins for client systems.
+- A person makes every decision to quote, decline or refer.
+- For any submission, a reviewer can identify the information used, the recommendation, who decided and why.
 
-## Questions for the brief
+The [editable system diagram](system.excalidraw) shows these responsibilities. Use the [feature template](specs/TEMPLATE.md) as individual features are discussed.
 
-- Who will use the workbench, and what decision or task should it support?
-- What inputs, constraints and existing systems shape that task?
-- What must the presentation demonstrate, and how will it be assessed?
+## Draft client questions
 
-## System context
+The client contact is Dana Whitfield, Head of Underwriting Operations. An AI agent answers on the fictional client’s behalf. All five questions remain available. None has been sent.
 
-Open the [editable system diagram](system.excalidraw) in Excalidraw. It records the engagement context pending confirmation of the system boundary, components and data flows.
+1. **Agreed** — Where does your team lose the most time between receiving a broker submission and making an underwriting decision?
+2. **Proposed** — For property and general liability, what information must be present before an underwriter can review a submission, and what can wait?
+3. Open
+4. Open
+5. Open
+
+## Delivery and assessment
+
+The three-day window ends Thursday, December 31, 2026 at 5:46 PM local time, as displayed in the submission form.
+
+- Provide a deployed product and keep the link and any test account working for 14 days.
+- Share a GitHub repository with assumptions in the README.
+- Present to the Chief Underwriting Officer, compliance lead and two underwriters in a video of up to ten minutes. Provide a link or upload an MP4, MOV or WebM up to 500 MB.
+- Include a LinkedIn profile. A résumé and portfolio are optional. The form allows one submission.
+
+Tool choice is open. Be ready to explain the build. Reviewers assess understanding of users, agent behavior, build quality, presentation and the scope completed.
