@@ -4,9 +4,9 @@
 <text x="286" y="104.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Confirmed practice or requirement</text>
 <rect x="569.0" y="75.0" width="450" height="46" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="794" y="104.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#334da2">Proposed workflow or integration</text>
-<rect x="50.0" y="156.0" width="570" height="84" fill="#e7f7f1" stroke="#086658" stroke-width="2" />
-<text x="335" y="191.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#086658">Receive broker application and schedule</text>
-<text x="335" y="219.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#086658">PDF, Excel or scan</text>
+<rect x="50.0" y="156.0" width="570" height="84" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="335" y="191.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Assistant uploads broker files together</text>
+<text x="335" y="219.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">One submission · PDFs, Excel files and scans</text>
 <polyline points="335,240 335,283" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 271 L335 283 L341 271" stroke="#496079" fill="none" stroke-width="2.5"/>
 <rect x="50.0" y="284.0" width="570" height="70" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="335" y="312.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Round robin · Assign each new case</text>

@@ -26,7 +26,9 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 
 ## Provisional MVP decision
 
-The project owner chose [round-robin assignment](specs/assignment/README.md) for the MVP. Each new case goes to the next underwriter in turn. This replaces the earlier plan to leave assignment outside the workbench. Tarnfield’s actual distribution method remains unknown.
+The project owner chose [manual upload](specs/intake/README.md) for the proof of concept because inbox access may be unavailable. An assistant uploads all broker files for one submission together, including PDFs, Excel files and scans. The POC excludes direct email integration.
+
+The project owner chose [round-robin assignment](specs/assignment/README.md) for the MVP. Each new submission, regardless of file count, goes to the next underwriter in turn. This replaces the earlier plan to leave assignment outside the workbench. Tarnfield’s actual distribution method remains unknown.
 
 The workbench shows [one panel for one submission at a time](specs/intake/README.md). Assistants prepare the submission with agent support. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
 
@@ -36,7 +38,7 @@ The workbench shows [one panel for one submission at a time](specs/intake/README
 
 Solid green shapes show confirmed practices and requirements. Dashed blue shapes show proposed steps. The sequence is a draft. In particular, the team still needs to decide which gaps should pause review and what the policy system should receive.
 
-![Broker intake, round-robin assignment, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
+![Manual broker file upload, round-robin assignment, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
 
 ## Client discovery
 
