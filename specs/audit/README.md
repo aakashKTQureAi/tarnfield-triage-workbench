@@ -8,14 +8,14 @@ Reviewers need to reconstruct what was known and why a person made a decision.
 
 ## Scope and proposed behavior
 
-Keep the information used, agent recommendation, human decision, decision-maker and rationale together for each submission. The existing policy system uses free-text notes and supports create and read operations. Any demo handoff contract is provisional.
+Preserve the evidence used in the [decision panel](../decision-panel/README.md), including warnings and assistant findings when available. Retain the structured inputs and citations independently of the generated prose. Record the model recommendation and its reasons separately from the authorized human decision, decision-maker and rationale for each submission. The existing policy system uses free-text notes and supports create and read operations. Any demo handoff contract is provisional.
 
 For [scoring feedback](../scoring-feedback/README.md), distinguish the initial evidence confidence and guideline fit (including unavailable fit), any assistant correction and the underwriter’s decision and rationale. Preserve their order and authorship.
 
 ## Acceptance criteria
 
 - Given a sampled submission, a reviewer can reconstruct the information used, recommendation, person, outcome and reason.
-- When a person chooses a different outcome, retain the original recommendation alongside the human decision and rationale.
+- When a person chooses a different outcome, retain the original recommendation and its reasons alongside the human decision and rationale. The same evidence requirements apply when both outcomes match.
 
 ## Verification plan
 

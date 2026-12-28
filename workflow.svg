@@ -127,8 +127,10 @@
 <polyline points="335,585 335,630" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 618 L335 630 L341 618" stroke="#496079" fill="none" stroke-width="2.5"/>
 <text x="370" y="611.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">No</text>
 <rect x="50.0" y="632.0" width="570" height="102" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="335" y="676.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Human underwriting review · All routes</text>
-<text x="335" y="703.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Check guide, authority and agent advice</text>
+<text x="335" y="656.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">Underwriter · Summary, both signals and warnings</text>
+<text x="335" y="678.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">Cited evidence and available assistant findings</text>
+<text x="335" y="700.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">Structured advice · Quote, decline or refer with reasons</text>
+<text x="335" y="722.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">LLM writes summary and explanation only</text>
 <text x="870" y="665.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Guide criteria</text>
 <text x="870" y="697.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Industry, building type, state</text>
 <text x="870" y="724.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">and required referrals</text>
@@ -138,7 +140,7 @@
 <polyline points="610,848 716,848" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M704 854 L716 848 L704 842" stroke="#496079" fill="none" stroke-width="2.5"/>
 <text x="663" y="832.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Yes</text>
 <rect x="718.0" y="798.0" width="324" height="100" fill="#e7f7f1" stroke="#086658" stroke-width="2" />
-<text x="880" y="841.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#086658">Human records a</text>
+<text x="880" y="841.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#086658">Underwriter records a</text>
 <text x="880" y="869.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#086658">mandatory referral</text>
 <polyline points="335,916 335,981" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 969 L335 981 L341 969" stroke="#496079" fill="none" stroke-width="2.5"/>
 <text x="538" y="954.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">No  ·  Route by total insured value</text>
@@ -148,12 +150,12 @@
 <text x="335" y="1094.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#086658">Over $50M   /   Chief Underwriting Officer</text>
 <polyline points="335,1137 335,1180" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 1168 L335 1180 L341 1168" stroke="#496079" fill="none" stroke-width="2.5"/>
 <rect x="50.0" y="1182.0" width="570" height="82" fill="#e7f7f1" stroke="#086658" stroke-width="2" />
-<text x="335" y="1230.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#086658">Human decides to quote, decline or refer</text>
+<text x="335" y="1230.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#086658">Authorized underwriter decides and explains</text>
 <polyline points="880,898 880,1200" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M874 1188 L880 1200 L886 1188" stroke="#496079" fill="none" stroke-width="2.5"/>
 <rect x="718.0" y="1202.0" width="324" height="126" fill="#e7f7f1" stroke="#086658" stroke-width="2" />
-<text x="880" y="1245.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Audit record · Evidence,</text>
-<text x="880" y="1271.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">recommendation, decision,</text>
-<text x="880" y="1297.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">decision-maker and reason</text>
+<text x="880" y="1245.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Evidence and advice</text>
+<text x="880" y="1271.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">with reasons · Decision,</text>
+<text x="880" y="1297.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">person and rationale</text>
 <polyline points="620,1223 715,1223" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M703 1229 L715 1223 L703 1217" stroke="#496079" fill="none" stroke-width="2.5"/>
 <polyline points="880,1328 880,1377" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M874 1365 L880 1377 L886 1365" stroke="#496079" fill="none" stroke-width="2.5"/>
 <rect x="718.0" y="1380.0" width="324" height="100" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>

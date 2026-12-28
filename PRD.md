@@ -32,6 +32,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Scoring feedback](specs/scoring-feedback/README.md)
 - [AI flags for assistant review](specs/assistant-flags/README.md)
 - [AI review routing](specs/review-routing/README.md)
+- [Underwriter decision panel](specs/decision-panel/README.md)
 - [Appetite and human decision](specs/triage/README.md)
 - [Decision evidence and policy handoff](specs/audit/README.md)
 
@@ -114,6 +115,16 @@ With sufficient evidence and no flags, the proposal applies the earlier bands to
 | 0.8 < fit ≤ 1 | Positive | Human underwriter directly |
 
 The assigned underwriter sees all warnings at submission. Neither signal overrides mandatory referrals or authority limits. Only an authorized human underwriter can quote, decline or refer.
+
+### Underwriter decision panel
+
+The project owner approved a [single-case decision panel](specs/decision-panel/README.md) showing the case summary, evidence confidence, guideline fit, outstanding warnings, source evidence and assistant findings when available.
+
+A general-purpose LLM writes the summary and explanation from the structured recommendation, recorded reasons and cited evidence. It may not invent reasons or change either score, the recommendation, mandatory rules or the human decision. No text-generation model has been selected.
+
+Show the model’s **advisory recommendation** to quote, decline or refer with its reasons. Keep the **human decision** separate and pending until an authorized underwriter records the outcome and rationale. A guide exception requires referral. Quote authority limits apply regardless of the recommendation.
+
+Preserve the evidence used, model recommendation and reasons, human decision, decision-maker and rationale together in the audit record, including when the underwriter disagrees.
 
 ### Optional insurer data setup
 

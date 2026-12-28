@@ -14,14 +14,14 @@ Uncertain guide applicability triggers [assistant review](../assistant-flags/REA
 
 Review all [outstanding warnings](../broker-template/README.md) visible to the assigned underwriter from submission. Warnings alone do not determine the outcome.
 
-Compare industry, building type and state against a quarterly guide. Explain the recommendation and show the applicable authority tier. An authorized human underwriter selects quote, decline or refer. Senior and CUO are [authority levels within the Underwriter role](../access/README.md). System Admin access alone cannot authorize these actions. Use a clearly labeled demo guide for unspecified rules.
+Compare industry, building type and state against a quarterly guide. In the [decision panel](../decision-panel/README.md), explain the model’s advisory recommendation and show the applicable authority tier separately from the human decision. An authorized human underwriter selects quote, decline or refer. Senior and CUO are [authority levels within the Underwriter role](../access/README.md). System Admin access alone cannot authorize these actions. Use a clearly labeled demo guide for unspecified rules.
 
 ## Acceptance criteria
 
 - At every referral, both signals remain visible together to authorized higher-level reviewers, the assigned underwriter and underwriting assistants. A missing fit is shown as unavailable.
 - Given a guide exception, indicate mandatory referral even below $10M. A person must record the referral.
 - For an otherwise eligible risk, show underwriter authority through $10M total insured value, senior authority above $10M through $50M and Chief Underwriting Officer review above $50M.
-- Without a human decision, a recommendation remains pending.
+- A recommendation can be available while the human decision remains pending. It never authorizes an outcome.
 
 ## Verification plan
 

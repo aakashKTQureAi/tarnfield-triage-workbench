@@ -1,0 +1,39 @@
+# Underwriter decision panel
+
+[Approved POC design](../../PRD.md#underwriter-decision-panel) · Project owner decision and client brief, including discovery Q4 and Q5.
+
+## User need
+
+An authorized underwriter needs to evaluate a single submission, inspect the evidence behind the recommendation and explain their own decision.
+
+## Panel contents
+
+- Case summary and supporting source evidence, including conflicting values and broker confirmations.
+- [Evidence confidence and guideline fit](../review-routing/README.md) shown separately. Distinguish unavailable fit from zero throughout escalation.
+- All outstanding warnings from submission onward. Include [assistant findings](../assistant-flags/README.md) when available. A case that bypassed assistant review has no assistant assessment.
+- **Model recommendation** clearly labeled advisory, showing quote, decline or refer and the reasons behind it.
+- **Human decision** showing applicable [authority and referral rules](../triage/README.md), the authorized underwriter’s outcome and their own rationale. Keep the decision pending until the underwriter acts.
+
+## Summary and explanation
+
+A general-purpose LLM turns the structured recommendation, its recorded reasons and cited evidence into a case summary and an explanation of the advice. No specific model has been chosen. Keep source references available so the underwriter can check each reason.
+
+The writing step cannot change the recommendation, evidence confidence, guideline fit, mandatory referrals, authority limits or human decision. It cannot invent a fact, reason or citation. If a reason is missing, leave the gap visible. The underwriter supplies their own rationale.
+
+## Behavior and acceptance examples
+
+1. Open a direct case with no assistant findings. Show the available evidence, both signals and model advice without implying an assistant cleared the case. Model output alone cannot set the broker status to Decision made.
+2. Open a case with a stale claims report. Verify the warning is visible immediately, then verify assistant findings appear alongside the original evidence when available.
+3. For a $12M risk with a quote recommendation, prevent a standard underwriter from quoting. Senior review retains both signals, evidence and advice. Above $50M, require CUO review.
+4. For a guide exception below $10M, require a human referral even if the model recommends quoting. Do not finalize the referral automatically.
+5. Where permitted, let the underwriter choose a different outcome. Retain the original recommendation and reasons alongside the human outcome and rationale. Apply the same record requirements when the two agree.
+6. Give the writer a structured recommendation to refer for a guide exception with a cited guide entry. Check that the explanation describes that reason and cites the entry. Reject an invented claims concern or a change to decline.
+7. Remove the supporting reason and verify the writer supplies no substitute. Compare both signals, recommendation, rules and human decision before and after generation, including a case where the human disagrees.
+
+## Verification plan and system impact
+
+Use synthetic cases to exercise all three recommendations. Check exact quote limits and one dollar above each. Reconstruct the evidence, advice, decision, decision-maker and separate reasons from the [audit record](../audit/README.md). Verify broker views and alerts exclude internal recommendations, scores and notes. See the [workflow](../../workflow.excalidraw). No implementation has been tested.
+
+## Open questions
+
+Does disagreement require an additional approval beyond existing authority rules? How should a missing recommendation be presented?
