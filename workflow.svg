@@ -33,18 +33,18 @@
 <text x="795" y="512.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#334da2">or report over 90 days old</text>
 <g transform="translate(0 180)">
 <rect x="55.0" y="420.0" width="460" height="70" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="285" y="462.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Submit with any warnings</text>
+<text x="285" y="462.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Submit · Email and WhatsApp (+code)</text>
 <polyline points="285,490 285,532" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M279 520 L285 532 L291 520" stroke="#496079" fill="none" stroke-width="2.5"/>
 <g transform="translate(0 250)">
 <rect x="50.0" y="284.0" width="570" height="70" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="335" y="312.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Assign once by round robin at submission</text>
-<text x="335" y="340.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Show all warnings immediately to both roles</text>
+<text x="335" y="340.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Show all warnings to both roles immediately</text>
 <polyline points="335,354 335,393" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 381 L335 393 L341 381" stroke="#496079" fill="none" stroke-width="2.5"/>
 <g transform="translate(0 110)">
 <rect x="50.0" y="284.0" width="570" height="100" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="335" y="313.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Assigned underwriter and assistant</text>
-<text x="335" y="341.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">review warnings and sourced values</text>
-<text x="335" y="369.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">side by side during preparation</text>
+<text x="335" y="313.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Assigned underwriter sees all warnings</text>
+<text x="335" y="341.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Assistant checks warnings and compares</text>
+<text x="335" y="369.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">sourced values side by side</text>
 <polyline points="335,384 335,425" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 413 L335 425 L341 413" stroke="#496079" fill="none" stroke-width="2.5"/>
 <polygon points="335,425.0 610.0,505 335,585.0 60.0,505" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="335" y="498.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Does staff review</text>
@@ -52,11 +52,11 @@
 <polyline points="610,505 716,505" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M704 511 L716 505 L704 499" stroke="#496079" fill="none" stroke-width="2.5"/>
 <text x="663" y="491.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Yes</text>
 <rect x="718.0" y="447.0" width="324" height="116" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="880" y="485.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Assistant asks broker</text>
-<text x="880" y="512.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">about gaps or conflicts</text>
-<text x="880" y="539.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">in portal (proposed)</text>
+<text x="880" y="485.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Assistant flags request</text>
+<text x="880" y="512.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Action needed · Alert via</text>
+<text x="880" y="539.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">email and WhatsApp</text>
 <polyline points="880,447 880,334 623,334" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M635 328 L623 334 L635 340" stroke="#496079" fill="none" stroke-width="2.5"/>
-<text x="755" y="317.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Reply · Same case</text>
+<text x="755" y="317.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Portal reply · Same case</text>
 <text x="880" y="183.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Confirmed practice</text>
 <text x="880" y="217.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Staff ask the broker when</text>
 <text x="880" y="244.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">building values disagree.</text>

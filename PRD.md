@@ -21,6 +21,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 
 - [Broker submission template](specs/broker-template/README.md)
 - [Broker upload and draft review](specs/broker-upload/README.md)
+- [Broker notifications](specs/notifications/README.md)
 - [Broker case status](specs/broker-status/README.md)
 - [Round-robin assignment](specs/assignment/README.md)
 - [Submission intake and review readiness](specs/intake/README.md)
@@ -34,7 +35,7 @@ The [broker portal](specs/broker-upload/README.md) is the only POC intake channe
 
 Final portal submission creates one case and triggers [round-robin assignment](specs/assignment/README.md) once, regardless of file count. Drafts, rechecks and follow-ups consume no turns. Tarnfield’s actual distribution method remains unknown.
 
-The project owner retired the [simulated email proposal](specs/simulated-email/README.md) because the portal already supports broker intake.
+The project owner retired the [simulated email intake proposal](specs/simulated-email/README.md) because the portal already supports broker intake.
 
 The workbench shows [one panel for one submission at a time](specs/intake/README.md). Assistants prepare the submission with agent support. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
 
@@ -45,7 +46,7 @@ The project owner approved these [POC template rules](specs/broker-template/READ
 | Stage | Broker information |
 | --- | --- |
 | Start a draft | Legal business name, coverage type and requested start date |
-| Submit any coverage | Keep the draft fields and add broker name, agency, email, business address, operating locations and a description of operations |
+| Submit any coverage | Keep the draft fields and add broker name, agency, email address and WhatsApp number with country code, plus the business address, operating locations and a description of operations |
 | Property | For each building, provide address and use. Include its insured value if covered and the contents value if contents coverage is requested. |
 | General liability | Per-occurrence limit, aggregate limit and applicable exposure such as sales, payroll or area |
 | Both lines | Complete both coverage sections |
@@ -59,17 +60,23 @@ The project owner approved these [POC template rules](specs/broker-template/READ
 
 Brokers must see when their own cases are assigned and how they progress. The [agreed POC timeline](specs/broker-status/README.md) is Submitted → Assigned → Under review → Decision made. When staff ask the broker a question, the case shows **Action needed**. The broker’s reply returns it to **Under review**. Keep staff notes, assessments, rules and recommendations private. The POC does not assume permission to disclose staff names or decision outcomes.
 
+### Broker notifications
+
+The project owner approved outbound alerts on both email and WhatsApp when the underwriting assistant flags a request for more details. The portal shows **Action needed**. The broker replies on the same case, returning it to **Under review** without reassignment. Neither channel accepts submissions or replies into the workbench. An outstanding warning alone does not trigger contact.
+
+The [notification spec](specs/notifications/README.md) proposes a short alert linking to the portal and a consent and preferences step. Real versus simulated delivery and SMS fallback remain open.
+
 ### Building value conflicts
 
-The project owner chose a side-by-side comparison in the single-case panel. For example, if the application lists $2M and the spreadsheet lists $3M for the same building, flag the mismatch and label each value with its source. Neither value becomes authoritative by default. If staff discover a new conflict after submission, the underwriting assistant reviews both sources and can ask the broker which amount is correct. The proposed follow-up would keep the request and reply on the same portal case with the original evidence and owner. Drafting and approval steps remain open.
+The project owner chose a side-by-side comparison in the single-case panel. For example, if the application lists $2M and the spreadsheet lists $3M for the same building, flag the mismatch and label each value with its source. Neither value becomes authoritative by default. If staff discover a new conflict after submission, the underwriting assistant reviews both sources and can ask the broker which amount is correct. Keep the request and reply on the same portal case with the original evidence and owner. Drafting and approval steps remain open.
 
 ## End-to-end workflow
 
 [Edit in Excalidraw](workflow.excalidraw) · [Open full-size preview](workflow.svg)
 
-Solid green shapes show confirmed practices and requirements. Dashed blue shapes show the POC design, including the proposed portal follow-up. The sequence is a draft. In particular, the team still needs to decide which warnings need staff follow-up and what the policy system should receive.
+Solid green shapes show confirmed practices and requirements. Dashed blue shapes show the POC design, including outbound alerts and same-case portal replies. The sequence is a draft. In particular, the team still needs to decide which warnings need staff follow-up and what the policy system should receive.
 
-![Broker draft checks, submission blockers, warnings, round-robin assignment, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
+![Broker draft checks, submission blockers, warnings, round-robin assignment, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
 
 ## Client discovery
 

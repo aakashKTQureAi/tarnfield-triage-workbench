@@ -15,7 +15,7 @@ Show progress only for the signed-in broker’s own cases. Keep underwriting rul
 | [Portal submission](../broker-upload/README.md) accepted | Submitted |
 | [Assignment](../assignment/README.md) completed | Assigned |
 | Staff begin review | Under review |
-| Assistant requests clarification | Action needed |
+| Assistant flags a request and triggers [both alerts](../notifications/README.md) | Action needed |
 | Broker replies on the same case | Under review |
 | Human records a decision | Decision made |
 

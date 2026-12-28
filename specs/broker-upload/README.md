@@ -14,7 +14,7 @@ The portal is the only intake channel. The broker starts a draft with the [requi
 
 - Upload an application listing $2M and a schedule listing $3M for the same building. Omit the requested claims history. Show both amounts with source labels and identify the missing claims history. Do not select a winner.
 - Block submission until the broker confirms the correct building value. Retain both sources. Recheck and allow submission with the missing-history warning if all required fields are complete.
-- Submit the corrected set once. Staff review one case in the [internal panel](../intake/README.md). Show the warning immediately to the assigned underwriter and during assistant preparation. Any newly discovered [value conflict](../building-value-conflicts/README.md) can be clarified by an underwriting assistant with the broker. The proposed follow-up uses the same portal case.
+- Submit the corrected set once. Staff review one case in the [internal panel](../intake/README.md). Show the warning immediately to the assigned underwriter and during assistant preparation. Any newly discovered [value conflict](../building-value-conflicts/README.md) can be clarified by an underwriting assistant with the broker. The [alerts](../notifications/README.md) direct the broker back to the same portal case.
 
 ## System impact and verification plan
 

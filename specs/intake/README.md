@@ -12,7 +12,7 @@ In the portal, a broker can [upload, correct and recheck a draft](../broker-uplo
 
 Under the [provisional MVP decision](../../PRD.md#provisional-mvp-decision), one panel shows one submission at a time. Assistants prepare the file with agent support. Human underwriters retain the decision to quote, decline or refer.
 
-Agents prepare an application and broker schedule for review. Flag [building value conflicts](../building-value-conflicts/README.md) side by side with both sources so the underwriting assistant can request clarification. Check the requested claims period and issue date. No automatic broker contact is assumed.
+Agents prepare an application and broker schedule for review. Flag [building value conflicts](../building-value-conflicts/README.md) side by side with both sources so the underwriting assistant can request clarification. Check the requested claims period and issue date. Only an assistant flagging a request for details triggers [broker alerts](../notifications/README.md).
 
 ## Acceptance criteria
 
@@ -31,4 +31,4 @@ Use synthetic PDFs, spreadsheets and a scan. Compare the displayed values with t
 
 ## System impact and open questions
 
-See the [system diagram](../../system.excalidraw). The MVP uses [round robin](../assignment/README.md) for new cases. The proposed portal follow-up keeps replies on the existing case. Tarnfield’s actual assignment method is unknown. Which warnings need staff follow-up? How should unreadable scans be handled?
+See the [system diagram](../../system.excalidraw). The MVP uses [round robin](../assignment/README.md) for new cases. The portal follow-up keeps replies on the existing case. Tarnfield’s actual assignment method is unknown. Which warnings need staff follow-up? How should unreadable scans be handled?

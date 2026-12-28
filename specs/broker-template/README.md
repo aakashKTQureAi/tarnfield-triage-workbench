@@ -11,7 +11,7 @@ Brokers need to know what they can defer, what prevents submission and what staf
 | Stage | Broker information |
 | --- | --- |
 | Start a draft | Legal business name, coverage type and requested start date |
-| Submit any coverage | Keep the draft fields and add broker name, agency, email, business address, operating locations and a description of operations |
+| Submit any coverage | Keep the draft fields and add broker name, agency, email address and WhatsApp number with country code, plus the business address, operating locations and a description of operations |
 | Property | For each building, provide address and use. Include its insured value if covered and the contents value if contents coverage is requested. |
 | General liability | Per-occurrence limit, aggregate limit and applicable exposure such as sales, payroll or area |
 | Both lines | Complete both coverage sections |
@@ -31,6 +31,7 @@ Assume all unrelated requirements are met.
 | --- | --- |
 | Omit each draft field in turn | Cannot start a draft. With all three, drafting can begin without the remaining fields. |
 | Omit a common submission field | Keep the draft editable and prevent submission. Confirming an extracted value satisfies the field. |
+| Email missing, or WhatsApp number missing its country code | Keep the draft editable. Require both contact details before submission for [broker alerts](../notifications/README.md). |
 | Two property locations, second covered building missing its insured value | Block until supplied. Require contents value only when requested. |
 | Liability only, both limits supplied but applicable exposure absent | Block until exposure is supplied. Property fields are unnecessary. |
 | Both lines, property complete but aggregate limit missing | Block. Confirm the extracted aggregate limit and allow submission without optional fields. |

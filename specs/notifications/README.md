@@ -1,0 +1,32 @@
+# Broker notifications
+
+[Approved POC behavior](../../PRD.md#broker-notifications) · Project owner decision
+
+## User need
+
+Brokers need to know when staff require more information and where to respond without exposing private underwriting details.
+
+## Agreed behavior
+
+At [final submission](../broker-template/README.md), require the broker’s email address and WhatsApp number including country code. When an underwriting assistant flags a request for details, set [Action needed](../broker-status/README.md) and alert that case’s broker by both email and WhatsApp. A warning alone does not trigger a request.
+
+Both channels are outbound only. The broker reads the question and replies in the portal on the same case. Restore Under review and preserve the owner, original evidence and reply. No extra rotation turn is consumed. The [retired email intake](../simulated-email/README.md) remains out of scope.
+
+## Proposed alert and preferences
+
+Use a minimal alert such as “Action needed on your submission. Sign in to the broker portal to respond.” Include a link to the case that requires authentication and an ownership check. Keep documents, disputed values, internal notes, rules, risk assessments, recommendations and outcomes out of the alert.
+
+Offer a consent and notification preferences step when collecting contact details. Decide how declined consent or channel preferences affect delivery before enabling real messages.
+
+## Acceptance examples and verification plan
+
+1. Submit with a stale claims report. Both staff roles see the warning. No request or alert fires.
+2. Have the assistant flag a request for an updated report. Verify Action needed and an outbound alert for each channel to the submitting broker. Use test doubles for verification without contacting anyone.
+3. Verify a different broker cannot view the request. Reply as the submitting broker in the portal. Check Under review, the original case and owner, and no new assignment.
+4. Verify incoming email or WhatsApp messages cannot create cases or advance review.
+
+See the [workflow](../../workflow.excalidraw). No implementation has been tested.
+
+## Open questions
+
+Should delivery be simulated or live for the POC? Should SMS be a fallback? How should consent, preferences, failed delivery and request approval work?
