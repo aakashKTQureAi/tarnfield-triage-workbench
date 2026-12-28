@@ -12,6 +12,8 @@ After [assignment](../assignment/README.md), agents prepare the case and produce
 
 The assigned underwriter sees every outstanding warning immediately on submission. Keep warnings available for assistant preparation. Route only the inclusive middle band to an assistant. The assistant reviews the evidence, requests [clarification](../notifications/README.md) if needed and passes the case to the underwriter. Outer bands bypass that step. The score stays internal and never changes ownership.
 
+Keep the original result available for [scoring feedback](../scoring-feedback/README.md). Later reviews do not update the live model or thresholds.
+
 ## Acceptance examples
 
 | Score | Direction | Next reviewer and handoff |

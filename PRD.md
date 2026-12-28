@@ -27,6 +27,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Round-robin assignment](specs/assignment/README.md)
 - [Submission intake and review readiness](specs/intake/README.md)
 - [Building value conflicts](specs/building-value-conflicts/README.md)
+- [Scoring feedback](specs/scoring-feedback/README.md)
 - [AI review routing](specs/review-routing/README.md)
 - [Appetite and human decision](specs/triage/README.md)
 - [Decision evidence and policy handoff](specs/audit/README.md)
@@ -75,6 +76,12 @@ The project owner approved [score-based review routing](specs/review-routing/REA
 | 0.8 < score ≤ 1 | Positive | Directly to a human underwriter |
 
 The assigned underwriter sees all warnings at submission, before scoring or assistant review. Warnings alone do not require assistant review. Every route preserves human decisions, mandatory referrals and quote authority limits. **Proposed fallback** for an absent or invalid score is manual review without assigning a direction.
+
+### Scoring feedback
+
+The project owner wants a [feedback loop](specs/scoring-feedback/README.md) to improve initial scoring over time. Preserve the initial score and separate assistant corrections to evidence from underwriter judgments. Until the score target is defined, neither a correction nor a final decision establishes the correct score.
+
+Sampling cases that bypass assistant review, testing candidate thresholds offline and requiring human approval before adoption are proposals. There is no live learning or automatic change to routing.
 
 ### Broker case status
 

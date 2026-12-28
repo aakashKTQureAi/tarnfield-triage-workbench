@@ -10,6 +10,8 @@ Reviewers need to reconstruct what was known and why a person made a decision.
 
 Keep the information used, agent recommendation, human decision, decision-maker and rationale together for each submission. The existing policy system uses free-text notes and supports create and read operations. Any demo handoff contract is provisional.
 
+For [scoring feedback](../scoring-feedback/README.md), distinguish the initial score, any assistant correction and the underwriter’s decision and rationale. Preserve their order and authorship.
+
 ## Acceptance criteria
 
 - Given a sampled submission, a reviewer can reconstruct the information used, recommendation, person, outcome and reason.
