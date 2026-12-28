@@ -27,6 +27,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Round-robin assignment](specs/assignment/README.md)
 - [Submission intake and review readiness](specs/intake/README.md)
 - [Building value conflicts](specs/building-value-conflicts/README.md)
+- [Optional insurer data setup](specs/insurer-onboarding/README.md)
 - [Scoring feedback](specs/scoring-feedback/README.md)
 - [AI flags for assistant review](specs/assistant-flags/README.md)
 - [AI review routing](specs/review-routing/README.md)
@@ -96,11 +97,19 @@ With sufficient evidence and no flags, the proposal applies the earlier bands to
 
 The assigned underwriter sees all warnings at submission. Neither signal overrides mandatory referrals or authority limits. Only a human can quote, decline or refer.
 
+### Optional insurer data setup
+
+The project owner confirmed that insurers can skip [historical data setup](specs/insurer-onboarding/README.md), start with defaults without history and return later. Only authorized insurer staff may upload their own approved case documents paired with decisions and reasons. Brokers have no access.
+
+Insurers can explicitly choose evaluation alone or opt into training and evaluation. Training fits model parameters. Threshold tuning changes routing cutoffs separately. The training method remains open. Upload never starts training. No candidate model or threshold activates automatically.
+
+**Proposed validation.** Use de-identified demo cases. Assess intake readiness using documented corrections and evaluate guideline fit separately. Decisions and authority referrals provide context only. Validate candidates on held-out cases and seek human approval before adoption.
+
 ### Scoring feedback
 
 The [feedback loop](specs/scoring-feedback/README.md) preserves both initial signals, including unavailable fit, alongside the original evidence. Evaluate evidence quality and guideline fit separately. Assistant corrections and underwriting judgments are distinct observations. Neither alone establishes the correct values.
 
-Sampling cases that bypass assistant review, testing candidate thresholds offline and requiring human approval before adoption are proposals. There is no live learning or automatic change to routing.
+Sampling cases that bypass assistant review, testing candidate thresholds offline and requiring human approval before adoption are proposals. Live feedback never triggers training or automatic changes to routing.
 
 ### Broker case status
 

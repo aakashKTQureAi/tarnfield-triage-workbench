@@ -15,6 +15,8 @@ Keep the initial [evidence confidence and guideline fit](../review-routing/READM
 
 Do not infer a target label from a correction, the absence of a correction or an underwriting outcome. Feedback does not retrain a model, change thresholds or reroute cases automatically.
 
+[Insurer data setup](../insurer-onboarding/README.md) is optional. Start with defaults and return later for evaluation alone or explicitly chosen training and evaluation. Fitting model parameters is separate from adjusting thresholds. No candidate activates automatically. Use corrections as evidence for a reviewed readiness label. Preserve what was known at intake separately from later corrections, decisions and reasons.
+
 ## Proposed evaluation loop
 
 1. Review evidence sufficiency independently of fit. Evaluate fit against the guide only when assessable. Exclude unavailable fit from numeric fit comparisons.
@@ -25,7 +27,7 @@ Do not infer a target label from a correction, the absence of a correction or an
 ## Acceptance examples and verification plan
 
 - Under the proposal, a case with sufficient evidence and 0.5 fit has a corrected building value and a mandatory referral. Verify the original signals, source correction and human rationale remain distinguishable.
-- A case with sufficient evidence and 0.9 fit goes directly to underwriting. Verify its decision is available without fabricating assistant feedback or treating the outcome as a fit label.
+- An unflagged case with sufficient evidence and 0.9 fit would go directly to underwriting. Verify its decision is available without fabricating assistant feedback or treating the outcome as a fit label.
 - When an assistant supplies a missing schedule, preserve the initial unavailable fit separately from any later assessment. Never replace it with zero.
 - Repeat the boundary examples after recording feedback. Confirm routing stays unchanged. No implementation has been tested.
 
