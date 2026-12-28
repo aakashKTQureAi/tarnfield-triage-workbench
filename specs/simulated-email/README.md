@@ -1,6 +1,6 @@
 # Simulated broker email
 
-POC decision · [Project owner direction](../../PRD.md#provisional-mvp-decision)
+**Superseded.** The [broker portal](../broker-upload/README.md) is the only POC intake channel. The original proposal below is retained for history. Its behavior, acceptance criteria and verification plan are inactive.
 
 ## User need
 

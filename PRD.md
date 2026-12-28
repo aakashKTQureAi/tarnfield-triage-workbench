@@ -19,7 +19,6 @@ Tarnfield wants agents to prepare submissions while people retain decision autho
 
 The [editable system diagram](system.excalidraw) shows these responsibilities. The following draft specs propose how to meet them. Their acceptance criteria remain open for discussion.
 
-- [Simulated broker email](specs/simulated-email/README.md)
 - [Broker upload and draft review](specs/broker-upload/README.md)
 - [Round-robin assignment](specs/assignment/README.md)
 - [Submission intake and review readiness](specs/intake/README.md)
@@ -29,30 +28,25 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 
 ## Provisional MVP decision
 
-The project owner chose two intake paths for the proof of concept, replacing the upload-only plan. Neither requires access to a real mailbox.
+The [broker portal](specs/broker-upload/README.md) is the only POC intake channel. Brokers upload PDFs, Excel files and scans, review missing documents and conflicting values with their sources, then correct and recheck their draft. Whether unresolved issues block submission remains open. Underwriting rules, risk assessments and recommendations stay private.
 
-- [Broker upload](specs/broker-upload/README.md) replaces assistant upload. After reading draft PDFs, Excel files and scans, show the broker missing documents and conflicting values with each source. The broker can correct the draft and recheck it before submitting. Keep underwriting rules, risk assessments and recommendations private.
-- [Simulated broker email](specs/simulated-email/README.md) demonstrates automatic arrival and assignment. An incoming sample email creates one case with all its attachments without staff uploading them.
+Final portal submission creates one case and triggers [round-robin assignment](specs/assignment/README.md) once, regardless of file count. Drafts, rechecks and follow-ups consume no turns. Tarnfield’s actual distribution method remains unknown.
 
-**Proposed timing.** Start the manual path’s rotation only on final submission. Draft uploads and rechecks would consume no turns. Whether any unresolved issue blocks submission remains open.
-
-After submission, both paths use the same internal preparation workflow and single-case panel. Broker replies add evidence to the existing case and skip assignment.
-
-The project owner chose [round-robin assignment](specs/assignment/README.md) for the MVP. Each new submission, regardless of file count, goes to the next underwriter in turn. This replaces the earlier plan to leave assignment outside the workbench. Tarnfield’s actual distribution method remains unknown.
+The project owner retired the [simulated email proposal](specs/simulated-email/README.md) because the portal already supports broker intake.
 
 The workbench shows [one panel for one submission at a time](specs/intake/README.md). Assistants prepare the submission with agent support. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
 
 ### Building value conflicts
 
-The project owner chose a side-by-side comparison in the single-case panel. For example, if the application lists $2M and the spreadsheet lists $3M for the same building, flag the mismatch and label each value with its source. Neither value becomes authoritative by default. After submission, the underwriting assistant can ask the broker which is correct through simulated email only. Drafting and approval steps remain open.
+The project owner chose a side-by-side comparison in the single-case panel. For example, if the application lists $2M and the spreadsheet lists $3M for the same building, flag the mismatch and label each value with its source. Neither value becomes authoritative by default. After submission, the underwriting assistant reviews both sources and can ask the broker which amount is correct. The proposed follow-up would keep the request and reply on the same portal case with the original evidence and owner. Drafting and approval steps remain open.
 
 ## End-to-end workflow
 
 [Edit in Excalidraw](workflow.excalidraw) · [Open full-size preview](workflow.svg)
 
-Solid green shapes show confirmed practices and requirements. Dashed blue shapes show proposed steps. The sequence is a draft. In particular, the team still needs to decide which gaps should pause review and what the policy system should receive.
+Solid green shapes show confirmed practices and requirements. Dashed blue shapes show the POC design, including the proposed portal follow-up. The sequence is a draft. In particular, the team still needs to decide which gaps should pause review and what the policy system should receive.
 
-![Broker draft review and submission or simulated broker email, round-robin assignment, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
+![Broker portal draft review and submission, round-robin assignment, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
 
 ## Client discovery
 
