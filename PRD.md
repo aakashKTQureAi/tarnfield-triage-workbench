@@ -20,6 +20,7 @@ Tarnfield wants agents to prepare submissions while people retain decision autho
 The [editable system diagram](system.excalidraw) shows these responsibilities. The following draft specs propose how to meet them. Their acceptance criteria remain open for discussion.
 
 - [Simulated broker email](specs/simulated-email/README.md)
+- [Broker upload and draft review](specs/broker-upload/README.md)
 - [Round-robin assignment](specs/assignment/README.md)
 - [Submission intake and review readiness](specs/intake/README.md)
 - [Building value conflicts](specs/building-value-conflicts/README.md)
@@ -30,10 +31,12 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 
 The project owner chose two intake paths for the proof of concept, replacing the upload-only plan. Neither requires access to a real mailbox.
 
-- [Manual upload](specs/intake/README.md) lets an assistant test PDFs, Excel files and scans together as one submission.
+- [Broker upload](specs/broker-upload/README.md) replaces assistant upload. After reading draft PDFs, Excel files and scans, show the broker missing documents and conflicting values with each source. The broker can correct the draft and recheck it before submitting. Keep underwriting rules, risk assessments and recommendations private.
 - [Simulated broker email](specs/simulated-email/README.md) demonstrates automatic arrival and assignment. An incoming sample email creates one case with all its attachments without staff uploading them.
 
-Both paths use the same preparation workflow and single-case panel. Broker replies add evidence to the existing case and skip assignment.
+**Proposed timing.** Start the manual path’s rotation only on final submission. Draft uploads and rechecks would consume no turns. Whether any unresolved issue blocks submission remains open.
+
+After submission, both paths use the same internal preparation workflow and single-case panel. Broker replies add evidence to the existing case and skip assignment.
 
 The project owner chose [round-robin assignment](specs/assignment/README.md) for the MVP. Each new submission, regardless of file count, goes to the next underwriter in turn. This replaces the earlier plan to leave assignment outside the workbench. Tarnfield’s actual distribution method remains unknown.
 
@@ -41,7 +44,7 @@ The workbench shows [one panel for one submission at a time](specs/intake/README
 
 ### Building value conflicts
 
-The project owner chose a side-by-side comparison in the single-case panel. For example, if the application lists $2M and the spreadsheet lists $3M for the same building, flag the mismatch and label each value with its source. Neither value becomes authoritative by default. The underwriting assistant can ask the broker which is correct through simulated email only. Drafting and approval steps remain open.
+The project owner chose a side-by-side comparison in the single-case panel. For example, if the application lists $2M and the spreadsheet lists $3M for the same building, flag the mismatch and label each value with its source. Neither value becomes authoritative by default. After submission, the underwriting assistant can ask the broker which is correct through simulated email only. Drafting and approval steps remain open.
 
 ## End-to-end workflow
 
@@ -49,7 +52,7 @@ The project owner chose a side-by-side comparison in the single-case panel. For 
 
 Solid green shapes show confirmed practices and requirements. Dashed blue shapes show proposed steps. The sequence is a draft. In particular, the team still needs to decide which gaps should pause review and what the policy system should receive.
 
-![Manual upload or simulated broker email, round-robin assignment, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
+![Broker draft review and submission or simulated broker email, round-robin assignment, clarification loop, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
 
 ## Client discovery
 

@@ -1,0 +1,25 @@
+# Broker upload and draft review
+
+POC decision · [Project owner direction](../../PRD.md#provisional-mvp-decision)
+
+## User need
+
+Brokers need to find omissions and reconcile discrepancies before handing a submission to underwriting.
+
+## Scope and behavior
+
+The broker uploads PDFs, Excel files and scans for one draft. Read the files, list missing documents and show conflicting values side by side with each source. Let the broker add or replace files and rerun checks before submission. The broker sees document feedback only. Keep underwriting rules, risk assessments and recommendations private throughout.
+
+## Acceptance example
+
+- Upload an application listing $2M and a schedule listing $3M for the same building. Omit the requested claims history. Show both amounts with source labels and identify the missing claims history. Do not select a winner.
+- Add the claims history and replace the schedule with one listing $2M. Recheck the same draft. Clear the resolved issues and retain any unrelated findings.
+- Submit the corrected set once. Staff review one case in the [internal panel](../intake/README.md). Any remaining [value conflict](../building-value-conflicts/README.md) can be clarified by an underwriting assistant through simulated email.
+
+## System impact and verification plan
+
+Follow the [workflow](../../workflow.excalidraw). Inspect broker screens and returned data before and after recheck for private underwriting information. Under the [proposed assignment timing](../assignment/README.md), verify no turn during drafting and one on submission. Confirm a separate simulated email bypasses draft review and receives the next turn automatically. No implementation has been tested.
+
+## Open questions
+
+Which unresolved issues, if any, block submission? Should assignment occur only on final submission as proposed?

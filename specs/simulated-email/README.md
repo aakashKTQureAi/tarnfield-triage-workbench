@@ -4,7 +4,7 @@ POC decision · [Project owner direction](../../PRD.md#provisional-mvp-decision)
 
 ## User need
 
-Demonstrate automatic arrival and assignment without access to a real inbox. Keep [manual upload](../intake/README.md) available for hands-on file tests.
+Demonstrate automatic arrival and assignment without access to a real inbox. Keep [broker draft review](../broker-upload/README.md) available for hands-on file tests.
 
 ## Scope and behavior
 
@@ -18,7 +18,7 @@ A sample broker email representing a new submission automatically creates one ca
 
 ## System impact and verification plan
 
-Follow the [workflow](../../workflow.excalidraw) with no mailbox connected. Deliver a sample submission to start the rotation at A. Deliver a reply correcting a building value and verify both versions remain on A’s case. Upload a separate case manually and verify B receives it. No implementation has been tested.
+Follow the [workflow](../../workflow.excalidraw) with no mailbox connected. Deliver a sample submission to start the rotation at A. Deliver a reply correcting a building value and verify both versions remain on A’s case. Submit a separate case through broker upload and verify B receives it. No implementation has been tested.
 
 ## Open questions
 
