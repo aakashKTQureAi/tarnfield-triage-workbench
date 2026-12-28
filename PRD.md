@@ -27,6 +27,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Round-robin assignment](specs/assignment/README.md)
 - [Submission intake and review readiness](specs/intake/README.md)
 - [Building value conflicts](specs/building-value-conflicts/README.md)
+- [AI review routing](specs/review-routing/README.md)
 - [Appetite and human decision](specs/triage/README.md)
 - [Decision evidence and policy handoff](specs/audit/README.md)
 
@@ -38,7 +39,7 @@ Final portal submission creates one case and triggers [round-robin assignment](s
 
 The project owner retired the [simulated email intake proposal](specs/simulated-email/README.md) because the portal already supports broker intake.
 
-The workbench shows [one panel for one submission at a time](specs/intake/README.md). Assistants prepare the submission with agent support. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
+The workbench shows [one panel for one submission at a time](specs/intake/README.md). Agents prepare every submission. Underwriting assistants review only cases flagged as uncertain. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
 
 ### Broker authentication
 
@@ -63,6 +64,18 @@ The project owner approved these [POC template rules](specs/broker-template/READ
 
 **Warn and allow submission** when claims history is missing, covers less than five years, is otherwise incomplete or was issued more than 90 days ago. At submission, show every outstanding warning to the assigned underwriter immediately and to the assistant during preparation. A warning does not decide the case.
 
+### Review routing
+
+The project owner approved [score-based review routing](specs/review-routing/README.md) after submission. An OpenAI model is planned. The model and the precise target of the directional score remain open. The score is not a calibrated probability.
+
+| Valid score | Direction | Review order |
+| --- | --- | --- |
+| 0 ≤ score < 0.3 | Negative | Directly to a human underwriter |
+| 0.3 ≤ score ≤ 0.8 | Uncertain | Underwriting assistant, then human underwriter |
+| 0.8 < score ≤ 1 | Positive | Directly to a human underwriter |
+
+The assigned underwriter sees all warnings at submission, before scoring or assistant review. Warnings alone do not require assistant review. Every route preserves human decisions, mandatory referrals and quote authority limits. **Proposed fallback** for an absent or invalid score is manual review without assigning a direction.
+
 ### Broker case status
 
 Brokers must see when their own cases are assigned and how they progress. The [agreed POC timeline](specs/broker-status/README.md) is Submitted → Assigned → Under review → Decision made. When staff ask the broker a question, the case shows **Action needed**. The broker’s reply returns it to **Under review**. Keep staff notes, assessments, rules and recommendations private. The POC does not assume permission to disclose staff names or decision outcomes.
@@ -75,7 +88,7 @@ The [notification spec](specs/notifications/README.md) proposes a short alert li
 
 ### Building value conflicts
 
-The project owner chose a side-by-side comparison in the single-case panel. For example, if the application lists $2M and the spreadsheet lists $3M for the same building, flag the mismatch and label each value with its source. Neither value becomes authoritative by default. If staff discover a new conflict after submission, the underwriting assistant reviews both sources and can ask the broker which amount is correct. Keep the request and reply on the same portal case with the original evidence and owner. Drafting and approval steps remain open.
+The project owner chose a side-by-side comparison in the single-case panel. For example, if the application lists $2M and the spreadsheet lists $3M for the same building, flag the mismatch and label each value with its source. Neither value becomes authoritative by default. If an uncertain case reveals a new conflict after submission, the underwriting assistant reviews both sources and can ask the broker which amount is correct. Keep the request and reply on the same portal case with the original evidence and owner. Drafting and approval steps remain open.
 
 ## End-to-end workflow
 
@@ -83,7 +96,7 @@ The project owner chose a side-by-side comparison in the single-case panel. For 
 
 Solid green shapes show confirmed practices and requirements. Dashed blue shapes show the POC design, including outbound alerts and same-case portal replies. The sequence is a draft. In particular, the team still needs to decide which warnings need staff follow-up and what the policy system should receive.
 
-![Broker signup, login, draft checks, submission blockers, warnings, round-robin assignment, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
+![Broker signup, login, draft checks, submission blockers, warnings, round-robin assignment, score-based review, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
 
 ## Client discovery
 

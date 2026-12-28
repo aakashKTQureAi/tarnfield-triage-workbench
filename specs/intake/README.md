@@ -10,9 +10,9 @@ Assistants need to spot missing evidence and conflicting insured values before r
 
 In the portal, a broker can [upload, correct and recheck a draft](../broker-upload/README.md) before submitting PDFs, Excel files and scans together. Apply the [broker template](../broker-template/README.md) before final submission. A successful submission creates one case for staff review.
 
-Under the [provisional MVP decision](../../PRD.md#provisional-mvp-decision), one panel shows one submission at a time. Assistants prepare the file with agent support. Human underwriters retain the decision to quote, decline or refer.
+Under the [provisional MVP decision](../../PRD.md#provisional-mvp-decision), one panel shows one submission at a time. Agents prepare every file. Only [uncertain cases](../review-routing/README.md) go through assistant review before human underwriting. Human underwriters retain the decision to quote, decline or refer.
 
-Agents prepare an application and broker schedule for review. Flag [building value conflicts](../building-value-conflicts/README.md) side by side with both sources so the underwriting assistant can request clarification. Check the requested claims period and issue date. Only an assistant flagging a request for details triggers [broker alerts](../notifications/README.md).
+Agents prepare an application and broker schedule for review. Flag [building value conflicts](../building-value-conflicts/README.md) side by side with both sources so the underwriting assistant can request clarification on flagged cases. Check the requested claims period and issue date. Only an assistant flagging a request for details triggers [broker alerts](../notifications/README.md).
 
 ## Acceptance criteria
 
