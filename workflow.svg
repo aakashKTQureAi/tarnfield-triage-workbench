@@ -1,20 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1620" viewBox="0 0 1080 1620" role="img" aria-label="Tarnfield submission workflow"><rect width="100%" height="100%" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1870" viewBox="0 0 1080 1870" role="img" aria-label="Tarnfield submission workflow"><rect width="100%" height="100%" fill="white"/>
 <text x="540" y="47.56" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#183153">Tarnfield  /  From broker submission to audit</text>
 <rect x="61.0" y="75.0" width="450" height="46" fill="#e7f7f1" stroke="#086658" stroke-width="2" />
 <text x="286" y="104.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Confirmed practice or requirement</text>
 <rect x="569.0" y="75.0" width="450" height="46" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="794" y="104.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#334da2">Proposed workflow or integration</text>
-<rect x="55.0" y="156.0" width="460" height="84" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="285" y="191.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Manual upload by assistant</text>
-<text x="285" y="219.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">One batch of broker files</text>
-<rect x="560.0" y="156.0" width="470" height="84" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="795" y="191.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Simulated email creates a case</text>
-<text x="795" y="219.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">automatically with all attachments</text>
-<polyline points="235,240 235,282" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M229 270 L235 282 L241 270" stroke="#496079" fill="none" stroke-width="2.5"/>
-<polyline points="795,240 795,262 500,262 500,282" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M494 270 L500 282 L506 270" stroke="#496079" fill="none" stroke-width="2.5"/>
+<rect x="55.0" y="156.0" width="460" height="68" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="285" y="197.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Broker uploads draft files</text>
+<polyline points="285,224 285,258" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M279 246 L285 258 L291 246" stroke="#496079" fill="none" stroke-width="2.5"/>
+<rect x="55.0" y="260.0" width="460" height="110" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="285" y="295.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Read files · Flag missing documents</text>
+<text x="285" y="322.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Show conflicting values side by side</text>
+<text x="285" y="349.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">with each source</text>
+<polyline points="285,370 285,418" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M279 406 L285 418 L291 406" stroke="#496079" fill="none" stroke-width="2.5"/>
+<rect x="55.0" y="420.0" width="460" height="70" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="285" y="462.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Broker submits the draft</text>
+<polyline points="285,490 285,532" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M279 520 L285 532 L291 520" stroke="#496079" fill="none" stroke-width="2.5"/>
+<rect x="560.0" y="269.0" width="470" height="92" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="795" y="308.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Broker corrects draft</text>
+<text x="795" y="336.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">and requests a recheck</text>
+<polyline points="515,293 558,293" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M546 299 L558 293 L546 287" stroke="#496079" fill="none" stroke-width="2.5"/>
+<polyline points="560,340 517,340" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M529 334 L517 340 L529 346" stroke="#496079" fill="none" stroke-width="2.5"/>
+<text x="795" y="171.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Broker view · Document feedback only</text>
+<text x="795" y="205.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Keep rules, risk assessments and</text>
+<text x="795" y="232.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">recommendations private.</text>
+<rect x="560.0" y="420.0" width="470" height="70" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="795" y="448.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Simulated email automatically creates</text>
+<text x="795" y="475.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">one case with all attachments</text>
+<polyline points="795,490 795,512 500,512 500,532" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M494 520 L500 532 L506 520" stroke="#496079" fill="none" stroke-width="2.5"/>
+<g transform="translate(0 250)">
 <rect x="50.0" y="284.0" width="570" height="70" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="335" y="312.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Round robin · Assign each new case</text>
-<text x="335" y="340.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">to the next underwriter in turn</text>
+<text x="335" y="312.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Proposed timing · Assign new cases</text>
+<text x="335" y="340.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">by round robin after submit or arrival</text>
 <polyline points="335,354 335,393" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 381 L335 393 L341 381" stroke="#496079" fill="none" stroke-width="2.5"/>
 <g transform="translate(0 110)">
 <rect x="50.0" y="284.0" width="570" height="100" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
@@ -74,5 +90,6 @@
 <text x="335" y="1361.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#086658">Policy system today</text>
 <text x="335" y="1399.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Free-text notes and a create/read API.</text>
 <text x="335" y="1430.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Handoff fields and override rules remain open.</text>
+</g>
 </g>
 </svg>
