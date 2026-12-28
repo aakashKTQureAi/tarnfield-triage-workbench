@@ -4,10 +4,14 @@
 <text x="286" y="104.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Confirmed practice or requirement</text>
 <rect x="569.0" y="75.0" width="450" height="46" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="794" y="104.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#334da2">Proposed workflow or integration</text>
-<rect x="50.0" y="156.0" width="570" height="84" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="335" y="191.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Assistant uploads broker files together</text>
-<text x="335" y="219.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">One submission · PDFs, Excel files and scans</text>
-<polyline points="335,240 335,283" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M329 271 L335 283 L341 271" stroke="#496079" fill="none" stroke-width="2.5"/>
+<rect x="55.0" y="156.0" width="460" height="84" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="285" y="191.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Manual upload by assistant</text>
+<text x="285" y="219.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">One batch of broker files</text>
+<rect x="560.0" y="156.0" width="470" height="84" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="795" y="191.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Simulated email creates a case</text>
+<text x="795" y="219.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">automatically with all attachments</text>
+<polyline points="235,240 235,282" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M229 270 L235 282 L241 270" stroke="#496079" fill="none" stroke-width="2.5"/>
+<polyline points="795,240 795,262 500,262 500,282" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M494 270 L500 282 L506 270" stroke="#496079" fill="none" stroke-width="2.5"/>
 <rect x="50.0" y="284.0" width="570" height="70" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="335" y="312.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">Round robin · Assign each new case</text>
 <text x="335" y="340.48" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#334da2">to the next underwriter in turn</text>
@@ -27,7 +31,7 @@
 <text x="880" y="512.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">to resolve gaps or</text>
 <text x="880" y="539.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">confirm building values</text>
 <polyline points="880,447 880,334 623,334" fill="none" stroke="#496079" stroke-width="2.5"/><path d="M635 328 L623 334 L635 340" stroke="#496079" fill="none" stroke-width="2.5"/>
-<text x="755" y="317.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Broker reply</text>
+<text x="755" y="317.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Reply · Same case</text>
 <text x="880" y="183.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Confirmed practice</text>
 <text x="880" y="217.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Staff ask the broker when</text>
 <text x="880" y="244.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">building values disagree.</text>
