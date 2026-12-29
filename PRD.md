@@ -273,6 +273,12 @@ Reviewers randomly sample files to reconstruct available information and decisio
 
 - [ ] Keep the live URL and any test account working for 14 days after submission.
 
+### POC evaluation
+
+The project owner confirmed that evaluators choose and submit their own [unseen synthetic commercial insurance cases](specs/evaluation/README.md) and judge the results. They use the normal portal and review workflow for supported property and general liability submissions. There is no fixed two-case script or hardcoded answer. Internal synthetic fixtures serve development and verification only.
+
+Agents must ground findings and recommendations in case evidence. Preserve draft checks and route submitted cases with missing or uncertain material evidence to human review. Only authorized underwriters make final decisions. [Optional insurer model evaluation](specs/insurer-onboarding/README.md) is a separate activity and is never a prerequisite.
+
 ### Assessment
 
 Tool choice is open. Be ready to explain the build. Reviewers assess understanding of users, agent behavior, build quality, presentation and the scope completed.

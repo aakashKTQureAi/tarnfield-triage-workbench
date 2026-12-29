@@ -2,6 +2,8 @@
 
 [Project owner decision](../../PRD.md#optional-insurer-data-setup) · Optional access and explicit choices are agreed. The training method and validation design remain open.
 
+This optional historical-data workflow is separate from [POC evaluation with unseen cases](../evaluation/README.md).
+
 ## User need
 
 An insurer can begin with defaults immediately and later use historical examples to assess or improve [evidence confidence and guideline fit](../review-routing/README.md).
