@@ -184,6 +184,8 @@ Automatically record the reviewer, decision time and original model recommendati
 
 ### Overrides and curated examples
 
+**Training selection.** Automatic labels preserve the capture reason. Authorized reviewers can add or edit descriptive categories, filter by category and date, select multiple cases individually or select all eligible matches. The [proposed selection rules](specs/review-dataset/README.md#date-filter-and-selection) use date added, include all matching pages and show the selected count with Clear selection. Discovery labels never set training targets or approval. Review approval, selection and starting training remain separate actions.
+
 The project owner requires an authorized underwriter who overrides a recommendation to explain in free text what they verified and why their decision is justified. No reason dropdown is required. Authority limits and mandatory referrals still apply. Keep the verbatim audit comment separate from any AI summary extracted for later evaluation.
 
 Automatically collect [review examples](specs/review-dataset/README.md) when a recommendation is contested, even if upheld, or when the model abstains and an underwriter decides. Preserve the original advice or abstention, evidence snapshot or references, human decision and rationale, provenance and review status.
