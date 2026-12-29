@@ -283,6 +283,8 @@ Reviewers randomly sample files to reconstruct available information and decisio
 
 ## Delivery and assessment
 
+The project owner requires small runnable increments on `main`. Each increment includes tests, a backend walkthrough and reproducible verification steps. The owner runs it and confirms before the next increment begins. Follow the [project workflow](AGENTS.md) for documentation, commit limits and diagram maintenance.
+
 ### Submission checklist
 
 **Due Thursday, December 31, 2026 at 5:46 PM local time.** The three-day window allows **one submission only**. Check every link before submitting.

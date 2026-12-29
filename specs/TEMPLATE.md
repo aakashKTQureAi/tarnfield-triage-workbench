@@ -28,7 +28,13 @@ Identify affected components, data and dependencies. Update the [diagram](../../
 
 ## Verification
 
-Record how to test or demonstrate each criterion and the observed result.
+For each runnable step, record the following before moving on.
+
+- State the smallest behavior to verify and list the main functions and helpers involved.
+- Map each function to unit tests for expected behavior, boundaries and relevant failures.
+- Give setup, run and test commands, sample inputs, expected output and actual results.
+- Record the backend walkthrough, diagram impact and any limitations.
+- Mark owner verification pending until the owner runs the step and explicitly confirms.
 
 ## Open questions and decisions
 
