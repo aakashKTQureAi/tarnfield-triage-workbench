@@ -54,3 +54,40 @@ function draft() {
   ${s.claims?'<div class="line good">✓　Claims history provided</div>':'<div class="warn"><b>Claims history missing</b><p>You can submit now. We may ask for the last five years.</p></div>'}
   <div class="stack"><button class="primary">Submit for review　→</button></div><p>Draft saved in this tab. Uploaded files are simulated.</p></article></div></form>`
 }
+/** @helper Render the current case events. A true publicOnly flag hides internal events. Returns HTML. */
+function timeline(publicOnly=false) {
+  let rows=''
+  for(const e of state.history) if(!publicOnly||e.public) rows+=`<div><h3>${esc(e.title)}</h3><p>${esc(e.detail)}</p><small>${e.time} · ${esc(e.actor)}</small></div>`
+  return `<article><h2>${publicOnly?'Submission progress':'Case history · Read only'}</h2><div class="track">${rows}</div></article>`
+}
+/** @main Show the submitted case to its broker, including released messages only. Returns HTML without arguments. */
+function track() {
+  const s=state
+  let next='<h2>Review in progress</h2><p>No action needed. Check here for updates.</p>'
+  if(s.status==='Action needed') next=`<h2>Reply to underwriting</h2><p>${esc(s.question)}</p>
+  <form id="reply" class="stack"><label>Your reply<textarea required name="answer">Here is the updated five-year claims report.</textarea></label>
+  <p>Sample attachment · Claims-history.pdf</p><button class="primary">Send reply</button></form>`
+  if(s.status==='Decision made') next=s.sent?`<h2>${s.final} · Released</h2><p>${esc(s.sent)}</p>`:'<h2>Decision made</h2><p>Your message is awaiting release.</p>'
+  return `<div class="grid"><div>${timeline(true)}</div><div><article>${next}</article><article><h2>Submitted files</h2>${files()}</article></div></div>`
+}
+/** @helper Render the private sample scores and rationale for the active case. Returns HTML without arguments. */
+function signals() {
+  const s=state, ready=advice(s)!=='Unavailable', confidence=ready?0.93:0.62
+  return `<article><div class="row"><h2>Internal assessment</h2><small>Simulated AI</small></div>
+  <div class="pair"><div>Evidence confidence<strong>${confidence}</strong><progress value="${confidence}" max="1"></progress></div>
+  <div>Guideline fit<strong>${ready?s.n===3?'0.21':'0.86':'Unavailable'}</strong></div></div>
+  <b>Recommendation · ${advice(s)}</b><p>${!ready?'Verify five years of claims history.':s.n===3?'Demo guide exception · Senior review required.':tier(s)>s.level?'Value exceeds current authority.':'Within sample guide and authority.'}</p></article>`
+}
+/** @helper Show case documents, current findings and label picker. Returns HTML without arguments. */
+function evidence() {
+  const s=state
+  let labels=''
+  for(const tag of s.labels) labels+=`<span class="chip">${esc(tag)}</span>`
+  let options=''
+  for(const tag of library) options+=`<option>${esc(tag)}</option>`
+  return `<article><h2>Evidence</h2><p>${esc(s.coverage)} · ${esc(s.location)} · ${esc(s.use)}</p>
+  ${s.coverage!=='General liability'?`<p>Building · $${s.value}M ${s.n===0?'confirmed from $2M application / $3M schedule':''}</p>`:''}
+  ${files()}<div class="${s.claims?'line good':'warn'}">${s.claims?'Five-year report · 12 days old':'Missing five-year claims report'}</div>
+  <p>${esc(s.reply)}</p></article><article><h2>Case labels</h2>${labels}
+  <form id="label" class="stack"><input aria-label="Case label" required list="tags" name="tag" placeholder="Choose or create a label"><datalist id="tags">${options}</datalist><button>Add or create label</button></form></article>`
+}
