@@ -24,12 +24,25 @@ Self-registration grants only the Broker role, immediately after both email and 
 
 The Underwriter role includes standard, senior and Chief Underwriting Officer (CUO) authority levels. Standard quote authority extends through $10M total insured value, senior through $50M. Above $50M requires CUO review. A guide exception still requires referral.
 
+## Shared case record
+
+Check case access, role, record owner, fields and draft state on the server for every read and write. Show authorized cross-role records as read-only, without edit or delete controls. Hide unauthorized content. Reject direct requests and mixed updates that attempt to overwrite or remove protected fields, including through replacement of the case.
+
+- Assistants may revise their own open findings and clarification drafts. Underwriter decisions, terms, rationale and release records are read-only to them.
+- Underwriters may revise their own open decision, terms, rationale and broker message drafts within authority. Assistant findings and clarification records are read-only at standard, senior and CUO levels.
+- Ownership grants no right to rewrite or delete finalized records, sent messages, original evidence or audit events. Preserve evidence versions and append attributed events to the same case history.
+
+**Proposed disagreement workflow.** Add a separately attributed note or return the issue to its owner. A correction to finalized work appends a linked event with actor, time and reason, preserving the original.
+
 ## Dataset permissions
 
 An authorized System Admin or explicitly permitted stakeholder can review the [curated dataset](../review-dataset/README.md), select or exclude individual examples and explicitly start or decline training. This is a permission within the existing role model. It conveys no underwriting authority. Brokers and staff without authorization cannot access the dataset or start a run.
 
 ## Acceptance examples and verification plan
 
+- On a shared authorized case, save an assistant’s own draft question and an underwriter’s own draft terms. Verify each succeeds independently and records its actor. Confirm out-of-scope content stays hidden.
+- As assistant, attempt to update and delete underwriter rationale, terms and release data. Repeat as standard, senior and CUO underwriters against assistant findings and clarification. In both directions verify read-only controls and server denial of direct and mixed writes, with no partial change.
+- After finalization, retry each owner’s draft edits and deletes. Expect denial. Verify a new evidence version preserves the original and appends to the same timeline.
 - Attempt to edit and delete an existing audit event under each of the five roles. All attempts must fail without changing the original, including after an administrative permission change.
 - Under the proposed Auditor permissions, verify access to an assigned case and denial for an unassigned case.
 - Use two broker profiles. Verify each can open only its own cases, including through direct links. Neither sees staff notes, scores or recommendations.

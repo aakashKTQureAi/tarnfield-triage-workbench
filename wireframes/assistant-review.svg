@@ -28,6 +28,7 @@
 <text x="68" y="809" font-family="Arial,sans-serif" font-size="24" fill="#172039">Claims report</text>
 <text x="68" y="852" font-family="Arial,sans-serif" font-size="20" fill="#172039">No report found in submitted files.</text>
 <text x="68" y="896" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Fit cannot be assessed from this evidence.</text>
+<text x="68" y="966" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Underwriter records are read-only.</text>
 <rect x="68" y="1004" width="210" height="50" fill="#ffffff" stroke="#172039" stroke-dasharray="none"/>
 <text x="86" y="1035" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">View case history</text>
 <rect x="596" y="394" width="560" height="706" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>

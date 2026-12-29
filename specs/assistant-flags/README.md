@@ -12,6 +12,10 @@ Check submitted cases for all five categories below. Show each issue in the inte
 
 A flag requires assistant review even when the proposed [fit bands](../review-routing/README.md) would otherwise bypass it. Do not infer low fit from a gap. Neither a flag nor a suggestion sends a message. Only an assistant request triggers [alerts](../notifications/README.md) and Action needed. The broker replies on the existing case. Human underwriting, authority limits and mandatory referrals remain in force.
 
+## Shared case permissions
+
+Assistants can edit their own open findings and clarification drafts. Show authorized underwriter work as read-only. The server rejects cross-role changes and deletions and protects finalized records under the [shared case rules](../access/README.md#shared-case-record).
+
 ## Acceptance examples
 
 These are synthetic fixtures. The guide example is illustrative.

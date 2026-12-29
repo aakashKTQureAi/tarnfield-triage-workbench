@@ -65,6 +65,10 @@ Only Send for a final quote or decline starts the [policy handoff](../policy-han
 - Verify a referral needs a reason and destination. Accept an authority-derived destination only with a human decision. During escalation the broker sees Under review.
 - Test both advice and abstention. Verify the acting underwriter, decision time and original model response are captured automatically.
 
+## Shared case permissions
+
+Underwriters may edit their own authorized drafts before recording a decision or sending a message. Show assistant findings and clarification as read-only through senior and CUO review. The server rejects cross-role changes and deletions and protects finalized records under the [shared case rules](../access/README.md#shared-case-record).
+
 ## Evidence confidence display
 
 On assistant review, underwriter decision and release screens, keep the numeric evidence confidence beside a static horizontal meter. Fill the track in proportion to the 0–1 value. Keep guideline fit separate and both signals private from brokers.

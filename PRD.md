@@ -65,6 +65,8 @@ The project owner approved [five portal roles](specs/access/README.md) for the P
 
 Once both email and mobile are verified, the broker immediately receives Broker access without administrator approval. Brokers cannot grant themselves staff roles or permissions. System Admins control staff access. The project owner chose immediate access because delays on time-sensitive submissions could send brokers to competitors.
 
+**Shared case ownership.** Assistants and underwriters may read authorized portions of each other’s work. Neither may edit or delete the other role’s records, even during senior or CUO review. Assistants own preparation findings and clarification. Underwriters own decisions, rationale, terms and release. The panel marks cross-role work read-only and the server enforces the same [draft and record permissions](specs/access/README.md#shared-case-record). Final records and original evidence remain intact.
+
 ### Auditor case review
 
 The Auditor role is confirmed. Under the [proposed permissions](specs/auditor/README.md), a System Admin grants read-only access to cases within an assigned audit scope. Auditors could reconstruct the evidence available at decision time, model recommendation or abstention, human decision and rationale, and whether the outcome was released to the broker. They could not edit cases, make decisions, send outcomes or change access. Export and the method for defining audit scope remain open.

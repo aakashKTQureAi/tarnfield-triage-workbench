@@ -15,7 +15,7 @@
 <text x="770" y="294" font-family="Arial,sans-serif" font-size="20" fill="#172039">Review status</text>
 <text x="770" y="331" font-family="Arial,sans-serif" font-size="26" fill="#006758">Ready for decision</text>
 <rect x="44" y="394" width="535" height="570" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
-<text x="68" y="431" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Evidence and advice</text>
+<text x="68" y="431" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Assistant findings and evidence · Read-only</text>
 <text x="68" y="481" font-family="Arial,sans-serif" font-size="25" fill="#006758">No outstanding warnings</text>
 <text x="68" y="535" font-family="Arial,sans-serif" font-size="20" fill="#172039">Assistant verified the updated report.</text>
 <text x="68" y="578" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Claims history · 5 years, issued 12 days ago</text>
