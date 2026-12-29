@@ -287,3 +287,15 @@ function change({target:t}) {
   }else return
   render()
 }
+for(const scenario of scenarios) $('#scenario').add(new Option(scenario))
+$('#scenario').onchange=reset
+$('#reset').onclick=reset
+document.addEventListener('click',click)
+screen.addEventListener('change',change)
+screen.addEventListener('submit',submit)
+// @helper Reveal collapsed fields on invalid browser input. Takes a validation event and returns nothing.
+screen.addEventListener('invalid',({target})=>{
+  const details=target.closest('details')
+  if(details) details.open=true
+},true)
+reset()
