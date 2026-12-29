@@ -63,7 +63,12 @@ test('workbook to senior quote',async t=>{
   await p.getByText('Submission progress').waitFor()
   await login(5)
   await p.goto(url)
-  const index=(await p.innerText('main')).includes('user7@example.test')?7:2
+  if(process.env.PREVIEW) await p.locator('.case-sidebar').screenshot({path:'/tmp/tarn-assignment-card.png'})
+  const assignment=await p.innerText('.assignment-card')
+  assert.match(assignment,/Assigned underwriter/i)
+  assert.match(assignment,/Underwriter review/)
+  assert.doesNotMatch(await p.innerText('.submission-details'),/Assigned underwriter/i)
+  const index=assignment.includes('Kim Wells')?7:2
   await login(index)
   await p.goto(url)
   assert.equal(await p.inputValue('[name=choice]'),'Refer')

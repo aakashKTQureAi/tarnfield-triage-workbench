@@ -30,3 +30,5 @@ Tarnfield’s actual distribution method is unknown. How should the rotation han
 ## Version 0 status
 
 PostgreSQL serializes new assignments. The integration test confirmed two successive cases rotate across two active underwriters. Clarification does not allocate another turn. See the [backend verification report](../version-zero/README.md).
+
+The case sidebar highlights the assigned underwriter by name and shows the pending step separately. The pending step follows assistant review, broker reply, authority escalation, release and completion. Hosted brokers see progress without internal staff names. The local walkthrough shows sample names so evaluators can switch accounts. Chrome verified the sidebar in the referral walkthrough.

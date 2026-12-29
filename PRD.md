@@ -64,6 +64,8 @@ The workbench shows [one panel for one submission at a time](specs/intake/README
 
 ### Portal roles and access
 
+A separate assignment card names the assigned underwriter and shows who needs to act next. Submission details group coverage, business and broker contact. The hosted broker view shows progress without staff names.
+
 The project owner approved [five portal roles](specs/access/README.md) for the POC.
 
 - **Broker** is the general portal user and can work only with their own drafts and cases.

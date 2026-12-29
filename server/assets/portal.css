@@ -34,3 +34,17 @@ fieldset{padding:0;border:none;margin:0}
 .currency-control{display:block;position:relative}
 .currency-prefix{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
 .currency-control input{padding-left:29px}
+
+.assignment-card{background:#f2faf7;border-color:#b3d8ce}
+.assignee{display:flex;align-items:center;gap:12px;margin-top:16px}
+.assignee .avatar{width:40px;height:40px;flex:none}
+.assignment-card small{letter-spacing:.7px}
+.assignment-step{border-top:1px solid #c5e1d8;margin-top:16px;padding-top:12px}
+.assignment-step p{color:var(--ink);font-weight:650;margin:3px 0 0}
+.submission-details h3{margin-top:20px}
+.submission-details dl{display:grid;gap:9px;margin:9px 0 0}
+.submission-details dl>div{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,1.35fr);gap:10px}
+.submission-details dt{color:var(--mute);font-size:13px}
+.submission-details dd{margin:0;overflow-wrap:anywhere;font-size:13px}
+.submission-details details{margin-bottom:0;padding-top:9px;border-top:1px solid var(--line)}
+@media(max-width:1050px){.case-sidebar{display:contents}.assignment-card{order:-1}}
