@@ -45,3 +45,15 @@ jobs:
           trap 'kill "$pid"' EXIT
           curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:8767/ >/dev/null
           node --test tests/backend-browser.js
+  deploy:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Request Render deployment for the tested commit
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          test -n "$HOOK"
+          curl -fsS --get --data-urlencode "ref=$GITHUB_SHA" "$HOOK" >/dev/null
