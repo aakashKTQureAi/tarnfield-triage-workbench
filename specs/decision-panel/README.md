@@ -102,3 +102,5 @@ Conditions and Evidence references use full-width multiline fields. Recorded rev
 ## Refresh recovery
 
 In-progress decision and release fields auto-save in the current browser tab. A refresh restores edits for the same reviewer, submission and saved version. Recording a decision and sending a message still require their original actions. Unsaved attachments must be selected again. Chrome verified refresh recovery for quote details, evidence references, rationale and the broker message.
+
+Dollar-denominated quote inputs display a fixed dollar prefix. Quote terms preserve the currency in the saved review and release draft.

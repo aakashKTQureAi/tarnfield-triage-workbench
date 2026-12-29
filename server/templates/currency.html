@@ -1,0 +1,5 @@
+{% macro currency(name,title,value='') %}
+<label>{{title}}<span class="currency-control">
+<span class="currency-prefix">$</span><input name="{{name}}" inputmode="decimal" value="{{(value|string).lstrip('$').lstrip()}}">
+</span></label>
+{% endmacro %}

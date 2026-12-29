@@ -4,8 +4,8 @@
 <div class="fields">
 <label>Building address<input name="extra_address" value="{{address}}"></label>
 <label>Building use<input name="extra_use" value="{{use}}"></label>
-<label>Building insured value ($)<input name="extra_value" inputmode="numeric" value="{{value}}"></label>
-<label>Contents value ($), optional<input name="extra_contents" inputmode="numeric" value="{{contents}}"></label>
+{{currency('extra_value','Building insured value',value)}}
+{{currency('extra_contents','Contents value, optional',contents)}}
 </div><p class="building-feedback" role="status"></p>
 </fieldset>
 {% endmacro %}

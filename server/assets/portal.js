@@ -100,3 +100,9 @@ document.querySelector('#additional-buildings')?.addEventListener('click',({targ
   }
   updateDraftCheck()
 })
+
+// @helper Remove a pasted leading currency symbol before form validation and autosave.
+document.addEventListener('input',({target})=>{
+  if(target.matches('.currency-control input')&&target.value.trimStart().startsWith('$'))
+    target.value=target.value.trimStart().slice(1).trimStart()
+},true)

@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% from 'currency.html' import currency %}
 {% macro key() %}{% if row %}<input type="hidden" name="cid" value="{{row.id}}"><input type="hidden" name="version" value="{{row.version}}">{% endif %}{% endmacro %}
 {% macro upload(label) %}<label>{{label}}<input type="file" name="files" multiple accept=".pdf,.xlsx,.png,.jpg,.jpeg"></label><p>PDF, XLSX, PNG or JPEG · 5 MB per file. Reuse a filename to replace an older version.</p>{% endmacro %}
 {% macro field(name,title,default='') %}<label>{{title}}<input name="{{name}}" value="{{s.get(name,default)}}"></label>{% endmacro %}

@@ -30,3 +30,7 @@ fieldset{padding:0;border:none;margin:0}
 
 .full-field{grid-column:1/-1}
 .keep-lines{white-space:pre-wrap}
+
+.currency-control{display:block;position:relative}
+.currency-prefix{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.currency-control input{padding-left:29px}

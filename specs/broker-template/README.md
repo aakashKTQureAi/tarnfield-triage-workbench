@@ -59,3 +59,5 @@ Which exposure measure applies to each type of operation? Which warnings warrant
 ## Version 0 status
 
 The submission checks validate required coverage fields and include an optional additional-building schedule. Combined values affect authority. Automatic row-by-row building matching remains limited. See the [backend verification report](../version-zero/README.md).
+
+Property values, liability limits and preferred deductibles show a fixed dollar prefix. The mixed sales, payroll or area field accepts different units.
