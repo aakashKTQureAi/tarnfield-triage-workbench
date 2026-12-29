@@ -108,6 +108,8 @@ Reuse the verified profile contacts at submission. A verified mobile number alon
 
 ### Broker submission template
 
+**Submission category.** Brokers can choose a category when submitting. Always offer **Other** when none fits. This field is independent of coverage and private staff labels. The category list, required status and whether Other needs explanatory text remain open. No new submission checks apply.
+
 The project owner approved these [POC template rules](specs/broker-template/README.md). Tarnfield supplied no fixed required-field checklist. Broker-confirmed extracted data satisfies the corresponding field without retyping.
 
 | Stage | Broker information |
@@ -243,7 +245,7 @@ The project owner chose a side-by-side comparison in the single-case panel. For 
 
 Solid green shapes show confirmed practices and requirements. Dashed blue shapes show the POC design, including outbound alerts and same-case portal replies. The sequence is a draft. In particular, the team still needs to decide which warnings need staff follow-up and what the policy system should receive.
 
-![Broker signup, login, draft checks, submission blockers, warnings, round-robin assignment, assistant flags, evidence confidence and guideline fit, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, broker outcome release, audit record, proposed scoped auditor review and policy handoff](workflow.svg)
+![Broker signup, login, submission category, draft checks, submission blockers, warnings, round-robin assignment, assistant flags, evidence confidence and guideline fit, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, broker outcome release, audit record, proposed scoped auditor review, policy handoff, private labels, escalation rows and optional training](workflow.svg)
 
 ## Client discovery
 

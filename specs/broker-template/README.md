@@ -17,6 +17,12 @@ Brokers need to know what they can defer, what prevents submission and what staf
 | Both lines | Complete both coverage sections |
 | Optional | Alternate contact, trading name, prior carrier, preferred deductible, notes and extra supporting files |
 
+## Submission category
+
+The broker can choose a submission category before submitting. Always include **Other**, even when no named categories are available. Save the chosen value with the submission. Keep coverage (Property, General Liability or Both) independent. Never offer private staff labels as broker options. A request for clarification is a later exchange on the same submission.
+
+The taxonomy, mandatory status and any free text for Other are undecided. Introduce no additional validation gate.
+
 ## Behavior
 
 Use the [verified profile](../broker-authentication/README.md) for email and mobile without asking the broker to retype them. Confirm the WhatsApp destination separately. During [portal review](../broker-upload/README.md), accept typed data or extracted values confirmed by the broker. An unconfirmed suggestion alone cannot satisfy a required field. Apply the selected coverage requirements and check each building separately. Show the broker only their submission data and validation feedback.
@@ -24,6 +30,9 @@ Use the [verified profile](../broker-authentication/README.md) for email and mob
 Missing required fields and [unconfirmed building value conflicts](../building-value-conflicts/README.md) block final submission. Retain source evidence and the broker’s confirmation. Missing, incomplete or stale claims history produces warnings only. After submission, claims-history warnings trigger [assistant review](../assistant-flags/README.md). Display all outstanding warnings at submission to the [assigned underwriter](../assignment/README.md) and in [assistant preparation](../intake/README.md).
 
 ## Acceptance examples
+
+- For each coverage choice, select Other and recheck the draft. Verify coverage and its required fields stay unchanged, no private labels appear and the submitted category persists. With all existing checks satisfied, leaving category blank or choosing Other without text introduces no blocker.
+
 
 Assume all unrelated requirements are met.
 
