@@ -22,3 +22,8 @@ fieldset{padding:0;border:none;margin:0}
 .sample-actions{justify-content:flex-start}
 
 .required-mark{color:#a5342b;font-weight:700}
+#additional-buildings{grid-column:1/-1}
+.building-row{padding:14px;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.building-row>.row{justify-content:flex-end}
+.building-feedback{color:#864913}
+.building-feedback:empty{display:none}

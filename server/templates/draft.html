@@ -13,7 +13,7 @@
 <label class="choice"><input type="checkbox" name="whatsapp" value="yes" {{'checked' if s.whatsapp}}>Confirm this mobile for WhatsApp alerts</label></article>
 <article><h2>Requested coverage</h2>
 <fieldset class="fields" data-coverage="Property">{{field('building','Building value ($)')}}{{field('contents','Contents if covered ($)')}}
-<label>Additional buildings, one per line<textarea name="additional" aria-describedby="schedule-help schedule-feedback" placeholder="Address | use | value | contents">{{s.additional}}</textarea></label><p id="schedule-help">Separate each field with |. Contents value is optional.</p><p id="schedule-feedback" role="status"></p></fieldset>
+{% include "building-rows.html" %}</fieldset>
 <fieldset class="fields" data-coverage="General liability">{{field('limits','Per occurrence limit')}}{{field('aggregate','Aggregate limit')}}{{field('exposure','Sales, payroll or area')}}</fieldset>
 <details><summary>Optional details</summary><div class="fields">{{field('trade','Trading name')}}{{field('carrier','Prior carrier')}}{{field('contact','Alternate contact')}}{{field('preferred','Preferred deductible')}}</div></details>
 {{field('notes','Additional notes')}}</article>

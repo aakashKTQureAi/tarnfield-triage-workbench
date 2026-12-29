@@ -1,0 +1,20 @@
+{% macro row_fields(address='',use='',value='',contents='') %}
+<fieldset class="building-row">
+<legend>Additional building</legend><div class="row"><button type="button" data-remove-building>Remove building</button></div>
+<div class="fields">
+<label>Building address<input name="extra_address" value="{{address}}"></label>
+<label>Building use<input name="extra_use" value="{{use}}"></label>
+<label>Building insured value ($)<input name="extra_value" inputmode="numeric" value="{{value}}"></label>
+<label>Contents value ($), optional<input name="extra_contents" inputmode="numeric" value="{{contents}}"></label>
+</div><p class="building-feedback" role="status"></p>
+</fieldset>
+{% endmacro %}
+<div id="additional-buildings">
+<h3>Additional buildings</h3>
+<input type="hidden" name="building_editor" value="1">
+<div id="building-rows">
+{% for item in s.additional_buildings %}{{row_fields(item.address,item.use,item.building,item.contents or '')}}{% endfor %}
+</div>
+<template id="building-template">{{row_fields()}}</template>
+<button type="button" id="add-building">＋ Add building</button>
+</div>
