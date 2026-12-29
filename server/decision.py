@@ -23,6 +23,9 @@ def decide(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
     if choice=="Quote":
         terms={k:f.get(k,"") for k in ("coverage","premium","limits","deductible","conditions")}
         require(all(terms.values()),"Complete quote terms. Enter None where inapplicable.",422)
+        for field in ("premium","limits","deductible"):
+            if terms[field][:1].isdigit():
+                terms[field]="$"+terms[field]
     attach(db,user,row,files)
     review={"actor":user["email"],"tier":user["role"],"time":datetime.now(timezone.utc).isoformat(),
             "choice":choice,"reason":f["reason"],"terms":terms,"advice":s["advice"],"evidence":f.get("source",""),
