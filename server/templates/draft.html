@@ -1,0 +1,29 @@
+{% if local and not row %}<article><h2>Try a synthetic submission</h2><p>Each example creates an editable draft with real Excel files.</p>
+<form action="/" method="post"><input type="hidden" name="op" value="sample"><footer>{% for name in ['Review a conflict','Complete evidence','Senior referral','Guide exception'] %}
+<button name="sample" value="{{name}}">{{name}}</button>{% endfor %}</footer></form></article>{% endif %}
+<form method="post" action="/" enctype="multipart/form-data">{{key()}}
+<div class="grid"><div>
+<article><h2>Business details</h2><div class="fields">
+<label>Legal business name<input required name="name" value="{{s.name}}"></label>
+<label>Coverage<select name="coverage">{% for v in ['Property','General liability','Both'] %}<option {{'selected' if s.coverage==v}}>{{v}}</option>{% endfor %}</select></label>
+<label>Requested start date<input type="date" name="start" required value="{{s.start}}"></label>
+<label>Submission category<select name="category">{% for v in ['','New business','Renewal','Other'] %}<option {{'selected' if s.category==v}}>{{v}}</option>{% endfor %}</select></label>
+</div><p>{{u.name}} · {{u.email}} · {{u.phone}}</p>
+<div class="fields">{{field('agency','Agency')}}{{field('address','Business address')}}{{field('locations','Operating locations')}}{{field('operations','Operations and building use')}}</div>
+<label class="choice"><input type="checkbox" name="whatsapp" value="yes" {{'checked' if s.whatsapp}}>Confirm this mobile for WhatsApp alerts</label></article>
+<article><h2>Requested coverage</h2>
+<fieldset class="fields" data-coverage="Property">{{field('building','Building value ($)')}}{{field('contents','Contents if covered ($)')}}</fieldset>
+<fieldset class="fields" data-coverage="General liability">{{field('limits','Per occurrence limit')}}{{field('aggregate','Aggregate limit')}}{{field('exposure','Sales, payroll or area')}}</fieldset>
+{{field('notes','Additional notes')}}</article>
+<article><h2>Submission files</h2><div class="stack">{{upload('Add or replace evidence')}}
+<button class="primary" name="op" value="draft">Save draft and check files</button></div></article>
+</div><div><article><h2>Submission check</h2>
+{% if row %}{% if amounts and s.coverage!='General liability' %}
+<p>Compare the values. Enter the correct amount under Requested coverage.</p>
+{% for v in amounts %}<div class="cardline"><strong>{{"${:,}".format(v.amount)}}</strong><p>{{v.file}} · {{v.source}}</p>
+<label class="choice"><input type="radio" name="confirmed" value="{{v.amount}}">Confirm this amount</label></div>{% endfor %}
+{% endif %}
+{% if s.warnings %}<div class="warn">Evidence needs review. Missing or outdated claims history can be supplied later.</div>{% endif %}
+<div class="stack"><button name="op" value="submit" class="primary">Submit for review →</button></div>
+{% else %}<p>Save your business name, coverage and start date first. Add files to check for conflicting values.</p>{% endif %}</article>
+{% if row %}{% include 'evidence.html' %}{% endif %}</div></div></form>
