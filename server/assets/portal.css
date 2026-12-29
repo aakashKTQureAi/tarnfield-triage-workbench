@@ -48,3 +48,7 @@ fieldset{padding:0;border:none;margin:0}
 .submission-details dd{margin:0;overflow-wrap:anywhere;font-size:13px}
 .submission-details details{margin-bottom:0;padding-top:9px;border-top:1px solid var(--line)}
 @media(max-width:1050px){.case-sidebar{display:contents}.assignment-card{order:-1}}
+
+.release-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:20px}
+.revise-button{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border:1px solid #ced7e1;border-radius:8px;font-size:14px}
+.revise-button:hover{background:#ecf6f5;border-color:#519d91;text-decoration:none}

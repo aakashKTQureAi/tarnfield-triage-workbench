@@ -110,3 +110,5 @@ Dollar-denominated quote inputs display a fixed dollar prefix. Quote terms prese
 The reviewer who recorded an unsent final decision can open Revise decision. The form starts with the recorded terms, rationale and evidence references. Save revised decision appends a new entry and marks the earlier decision superseded. This action keeps the disposition fixed and rebuilds the broker preview from the recorded terms. The reviewer must still click Send. Released decisions and other reviewers’ entries cannot be edited through this flow.
 
 Database tests cover revision, stale revision and denial after Send. Chrome verified prefilled values, preservation of the superseded row and the revised message.
+
+Review before release places the outlined Revise decision action beside the primary Send to broker button. Verified in Chrome.

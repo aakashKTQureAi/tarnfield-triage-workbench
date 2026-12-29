@@ -24,7 +24,7 @@
 {% if s.sent %}<article><h2>Released to broker</h2><p class="keep-lines">{{s.sent}}</p></article>
 {% elif can_revise and not revising %}
 <article><h2>Review before release</h2><p>This preview uses the current decision. To change the terms, revise the decision before sending.</p>
-<p><a href="/?case={{row.id}}&amp;revise=1#review-draft">Revise decision</a></p>
 <div><h3>Message to broker</h3><p id="broker-message-preview" class="keep-lines">{{release_preview}}</p></div>
-<form action="/" method="post" class="stack">{{key()}}
+<form action="/" method="post" class="release-actions">{{key()}}
+<a class="revise-button" href="/?case={{row.id}}&amp;revise=1#review-draft">Revise decision</a>
 <button name="op" value="send" class="primary">Send to broker</button></form></article>{% endif %}
