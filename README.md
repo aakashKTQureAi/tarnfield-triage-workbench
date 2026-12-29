@@ -1,5 +1,55 @@
 # Tarnfield Triage Workbench
 
+## Version 0
+
+[Open the connected portal](http://127.0.0.1:8766/) · [Backend walkthrough](specs/version-zero/README.md) · [Function guide](specs/version-zero/functions.md) · [Architecture](system.excalidraw)
+
+From this checkout on macOS with uv installed, use two separate commands.
+
+```sh
+./run-local.sh test
+./run-local.sh
+```
+
+The launcher uses Python 3.13 for FastAPI and Python 3.12 for a local PostgreSQL launcher. The database survives application restarts in the ignored .data directory. Tests use a second local cluster. The demo binds only to loopback. It seeds synthetic user accounts and displays verification codes in the browser. Never expose this mode to a network. Use fictitious data.
+
+### Try a case
+
+1. Choose Broker · Alex Brooks. Get the local code and click Continue. Select New submission if you already have a case.
+2. Choose Review a conflict to generate two real Excel files. Inspect both sources, confirm $3M to match the form, then submit. The local walkthrough names the assigned sample account. The same case persists across sign-ins.
+3. Log out and sign in as Assistant. Open the alert and ask for five years of claims history. Return as Alex and reply. The assistant can then verify evidence or request another clarification. Each request and reply stays on one timeline.
+4. Sign in as the assigned underwriter. Record a quote with terms and rationale or decline with a reason. Before Send the broker sees Decision made. After Send the broker sees the reviewed message. In local mode the durable worker simulates the policy receipt.
+5. Sign in as Auditor and inspect a case, individual documents, revisions and decision rows. Try Senior referral next. The $12M example requires a senior decision. Use Admin for invitations, delivery history and training examples.
+
+### Connect OpenAI
+
+Copy [.env.example](.env.example) to a private .env only if .env does not already exist. This checkout already has the ignored file. Edit it in your editor. Never paste a secret into chat, client code, a document or a commit.
+
+```dotenv
+OPENAI_API_KEY=replace_with_your_project_key
+ENABLE_AI=1
+OPENAI_MODEL=gpt-5.4-mini
+```
+
+Restart the server after changing settings. Use a new synthetic upload. Previous documents are not automatically reprocessed. On a hosted deployment use the host's environment secrets instead. No key is required to run the local workflow.
+
+With AI enabled the service can send document text, scans and selected case or decision details to OpenAI. Only upload authorized material. Both an explicit opt-in and a key are required. Keys stay server-side. No AI request is needed for tests. The service reserves calls before sending, including retries initiated by the user. Defaults are 20 total and 8 per actor for the database lifetime. These are call counts, not a dollar guarantee. Adjust AI_MAX_CALLS and AI_USER_CALLS with care. Monitor actual provider usage. Turn ENABLE_AI back to 0 to disable calls.
+
+Without a key, local parsers read supported Excel and text PDF patterns. No invented AI scores are shown. Image-only scans and unknowns require manual verification. The guide is illustrative. No outcome is issued without a person.
+
+### Hosted integration checklist
+
+Use a separate private PostgreSQL database or a Supabase database connection with schema creation permission. Keep LOCAL_DEMO unset. Set DATABASE_URL, BASE_URL (HTTPS origin without a trailing slash) and the provider settings from the environment example. Use an empty database. Supply ADMIN_NAME, ADMIN_EMAIL and ADMIN_PHONE to a trusted operator shell, run `python -m server.bootstrap` once, then remove those bootstrap values. Do not seed demo accounts in that database.
+
+- Build with Python 3.13 and `python -m pip install -r requirements.txt`. Start with `python -m uvicorn server.main:app --host 0.0.0.0 --port "$PORT" --no-access-log`. Health check path is /health.
+- SMTP with STARTTLS sends invitation and verification emails. Twilio uses SMS_FROM for mobile codes and a configured WhatsApp sender including the whatsapp prefix for broker alerts. Confirm sender and template requirements before enabling. Local mode does not send them.
+- The proposed policy adapter reads POLICY_URL/{case} before POST to POLICY_URL on 404. It expects a response with case and id, bearer authentication and idempotency by case. Confirm that contract with the actual policy provider. A failed attempt remains pending and retries independently of broker release.
+- [Backend CI](.github/workflows/backend.yml) runs database, mypy and Chrome checks. Configure the production environment secret RENDER_DEPLOY_HOOK and disable automatic deploys on Render before manually requesting deployment of a tested main commit. The earlier Pages workflow publishes only the static prototype.
+
+This is a local review build. Production rollout still requires real provider verification, privacy and access review, protected database administration and backups, upload isolation and capacity tests. The default auditor scope is all submitted cases in this single demo insurer. Server sessions enforce role access. Original documents are versioned in PostgreSQL. Keep real customer records out of the demo.
+
+## Earlier static prototype
+
 ## Run the local walkthrough
 
 From the main checkout, run the following command and open [the local portal](http://127.0.0.1:8765/).

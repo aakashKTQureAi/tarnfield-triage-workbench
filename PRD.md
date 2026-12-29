@@ -46,7 +46,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 
 ## Version 0
 
-The owner authorized [the connected backend](specs/version-zero/README.md) as a complete increment. The earlier browser simulation remains a design reference. For local review FastAPI renders the portal, uses PostgreSQL for state and versioned files, and runs the delivery worker. Login codes and deliveries are local in demo mode. AI requires explicit configuration. No paid service or public deployment is implied.
+The owner authorized [the connected backend](specs/version-zero/README.md) as a complete increment. The earlier browser simulation remains a design reference. For local review FastAPI renders the portal, uses PostgreSQL for state and versioned files, and runs the delivery worker. Login codes and deliveries are local in demo mode. AI requires explicit configuration. See the [setup and token instructions](README.md) and [backend guide](specs/version-zero/functions.md). The first local build uses private PostgreSQL document storage and server-rendered pages. Production providers remain unverified. Code verification uses a separate email code in place of the proposed email verification link. Staff signup starts with an invitation link. The illustrative model choice and call limits are configurable. No paid service or public deployment is implied.
 
 ## Interactive prototype
 
