@@ -1,0 +1,9 @@
+{% set show_owner=u.role!='Broker' or local %}
+<article class="assignment-card">
+<h2>{{'Assignment' if show_owner else 'Next step'}}</h2>
+{% if show_owner %}
+<div class="assignee"><span class="avatar" aria-hidden="true">{{progress.owner[0]}}</span>
+<div><small>Assigned underwriter</small><h3>{{progress.owner}}</h3></div></div>
+{% endif %}
+<div class="assignment-step"><small>{{'Status' if s.sent else 'Pending with'}}</small><p>{{progress.pending if show_owner or s.stage!='Decision made' or s.sent else 'Underwriting team · Preparing release'}}</p></div>
+</article>

@@ -1,12 +1,4 @@
-<article><h2>Submission details</h2>
-<p>{{s.coverage}} · {{s.category or 'Uncategorized'}} · {{s.start}}</p>
-<p>{{s.address}} · {{s.locations}}</p><p>{{s.operations}}</p>
-{% if s.building %}<p>Building · {{s.building}} USD</p>{% endif %}
-{% if s.limits %}<p>Limits · {{s.limits}} / {{s.aggregate}} · {{s.exposure}}</p>{% endif %}<p>{{s.notes}}</p>
-{% for building in s.additional_buildings %}<p>{{building.address}} · {{building.use}} · Building {{building.building}} · Contents {{building.contents}}</p>{% endfor %}
-{% for k in ['contact','trade','carrier','preferred'] if s.get(k) %}<p>{{k|title}} · {{s[k]}}</p>{% endfor %}
-{% if u.role!='Broker' %}<p>Broker · {{s.contact_info.name}} · {{s.agency}} · {{row.broker}} · {{s.contact_info.phone}}</p>
-<p>Assigned to {{row.owner_email}}</p>{% endif %}</article>
+{% include 'submission-details.html' %}
 <article><h2>Evidence and versions</h2>
 {% for d in s.files if u.role!='Broker' or d.role=='Broker' %}
 <div class="cardline"><small>v{{d.version}} · {{'Previous' if d.old else d.role}}</small>

@@ -16,6 +16,8 @@
 <h3>{{e.kind}}</h3><p>{{e.actor}} · {{e.snapshot.role}}</p>
 {% if e.snapshot.case %}{% for file in e.snapshot.case.files %}<a href="/evidence/{{file.id}}" target="_blank" rel="noopener">v{{file.version}} · {{file.name}}</a> {% endfor %}{% endif %}
 <details><summary>Recorded details</summary><pre>{{e.snapshot|tojson(indent=2)}}</pre></details></div>{% endfor %}</div></article>{% endif %}
-</div><div>{% include 'evidence.html' %}</div></div>
+</div><div class="case-sidebar">
+{% include 'assignment-card.html' %}
+{% include 'evidence.html' %}</div></div>
 {% endif %}{% endif %}
 {% endblock %}

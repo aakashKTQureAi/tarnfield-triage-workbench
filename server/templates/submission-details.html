@@ -1,0 +1,18 @@
+{% macro detail(label,value) %}{% if value %}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{% endif %}{% endmacro %}
+<article class="submission-details"><h2>Submission details</h2>
+<h3>Coverage</h3>
+<dl>{{detail('Coverage type',s.coverage)}}{{detail('Category',s.category)}}{{detail('Requested start',s.start)}}
+{{detail('Building value',s.building ~ ' USD' if s.building else '')}}{{detail('Contents value',s.contents ~ ' USD' if s.contents else '')}}
+{{detail('Per occurrence limit',s.limits)}}{{detail('Aggregate limit',s.aggregate)}}{{detail('Exposure',s.exposure)}}</dl>
+<h3>Business</h3>
+<dl>{{detail('Business address',s.address)}}{{detail('Operating locations',s.locations)}}{{detail('Operations',s.operations)}}</dl>
+{% if u.role!='Broker' %}<h3>Broker contact</h3>
+<dl>{{detail('Name',s.contact_info.name)}}{{detail('Agency',s.agency)}}
+{{detail('Email',row.broker)}}{{detail('Mobile',s.contact_info.phone)}}</dl>{% endif %}
+{% if s.additional_buildings or s.notes or s.contact or s.trade or s.carrier or s.preferred %}
+<details><summary>Additional details</summary>
+{% for b in s.additional_buildings %}<dl>{{detail('Building address',b.address)}}{{detail('Building use',b.use)}}
+{{detail('Building value',b.building ~ ' USD')}}{{detail('Contents value',b.contents ~ ' USD' if b.contents else '')}}</dl>{% endfor %}
+<dl>{{detail('Notes',s.notes)}}{{detail('Alternate contact',s.contact)}}{{detail('Trading name',s.trade)}}
+{{detail('Prior carrier',s.carrier)}}{{detail('Preferred deductible',s.preferred)}}</dl></details>
+{% endif %}</article>

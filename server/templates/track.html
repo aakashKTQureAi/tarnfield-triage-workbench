@@ -1,4 +1,3 @@
-{% if local %}<article><small>Local walkthrough</small><p>Open a private window or log out to switch accounts. Assigned reviewer · {{row.owner_email}}. {{'Use the Assistant account for evidence checks.' if s.review_needed else 'The assigned reviewer can now review the submission.' if not s.reviews else ''}}</p></article>{% endif %}
 <article><h2>Submission progress</h2><div class="track"><div>Submitted</div><div>Assigned</div><div>Under review</div>
 {% for entry in s.dialog %}<div><b>{{entry.kind}}</b><p>{{entry.note}}</p></div>{% endfor %}
 {% if s.stage!='Under review' %}<div>{{s.stage}}</div>{% endif %}</div></article>
