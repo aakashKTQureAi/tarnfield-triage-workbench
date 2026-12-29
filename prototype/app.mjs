@@ -91,3 +91,36 @@ function evidence() {
   <p>${esc(s.reply)}</p></article><article><h2>Case labels</h2>${labels}
   <form id="label" class="stack"><input aria-label="Case label" required list="tags" name="tag" placeholder="Choose or create a label"><datalist id="tags">${options}</datalist><button>Add or create label</button></form></article>`
 }
+const levels=['Standard','Senior','CUO']
+/** @helper List immutable review entries for the current case. No arguments. Returns HTML. */
+function reviews() {
+  let html=''
+  for(const r of state.reviews) html+=`<article><small>${r.actor} · ${r.time}</small><h2>${r.choice} ${r.destination?'→ '+r.destination:''}</h2><p>${esc(r.reason)}</p><p>${esc(r.terms)}</p><p>Evidence · ${esc(r.source)}</p></article>`
+  return html
+}
+/** @main Show assistant work for the current exception only. No arguments. Returns HTML. */
+function assistant() {
+  const s=state
+  if(s.n!==0 || s.verified) return '<article><h2>No open flags</h2><p>Underwriter records are read-only.</p></article>'
+  if(s.status==='Action needed') return `<article><h2>Waiting for broker</h2><p>${esc(s.question)}</p></article>`
+  return `<article><h2>${s.claims?'Verify the updated report':'Check missing claims history'}</h2>
+  <p>${s.claims?'Compare the reply with the original files.':'No claims report was found. Ask for five years of history.'}</p>
+  <form id="assistant" class="stack"><label>${s.claims?'Your findings':'Broker question'}<textarea required name="note">${s.claims?'Verified five years of claims history against the new report.':'Please send five years of claims history issued within the last 90 days.'}</textarea></label>
+  <button class="primary">${s.claims?'Verify and return to underwriter':'Request broker details'}</button></form>
+  <p>Email and WhatsApp alerts are simulated. Underwriter records are read-only.</p></article>`
+}
+/** @main Render the current authorized decision or review-before-send step. No arguments. Returns HTML. */
+function decision() {
+  const s=state, last=s.reviews.at(-1)
+  if(s.sent) return `<article><h2>Released to broker</h2><p>${esc(s.sent)}</p><p>Policy handoff · Simulated</p></article>`
+  if(s.final) return `<article><h2>Review broker message</h2><p>Decision saved. The broker sees the outcome only after Send.</p>
+  <form class="stack" id="release"><textarea required aria-label="Broker message" name="message">${s.final==='Quote'?'We offer '+esc(last.terms):'We are unable to offer coverage for this submission.'}</textarea><button class="primary">Send to broker</button></form></article>`
+  if(advice(s)==='Unavailable') return '<article><h2>Assistant review needed</h2><p>Resolve the evidence flag before a decision.</p></article>'
+  const must=tier(s)>s.level
+  return `<article><h2>${levels[s.level]} review</h2><p>${['Authority through $10M','Authority through $50M','Highest authority'][s.level]} · Assistant findings are read-only</p><p>${esc(s.finding||'')}</p>
+  <form id="decision" class="stack">${select('choice','Human decision',must?['Refer']:s.level===2?['Quote','Decline']:['Quote','Decline','Refer'],s.choice)}
+  ${must||s.choice==='Refer'?`<p>Destination · ${levels[Math.max(tier(s),s.level+1)]}</p>`:s.choice==='Decline'?'':`<div class="fields">${field('offer','Offered coverage')}${field('premium','Premium')}${field('limit','Limit')}${field('deductible','Deductible')}${field('conditions','Conditions')}</div>`}
+  ${field('source','Evidence references or added document name')}
+  <label>Reason · What did you verify and why?<textarea required name="reason">${esc(s.reason||'')}</textarea></label>
+  <button class="primary">Record decision</button></form></article>`
+}
