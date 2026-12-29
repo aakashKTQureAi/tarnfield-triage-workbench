@@ -283,6 +283,10 @@ Reviewers randomly sample files to reconstruct available information and decisio
 
 ## Delivery and assessment
 
+**Project owner requirement.** Keep the [public demo](specs/hosting/README.md) functional for a full month, including test access, document storage and live AI. Plan from submission day pending confirmation. The form’s 14-day minimum remains in the checklist.
+
+**Agreed stack.** Next.js with TypeScript and Tailwind, Python FastAPI with pytest, and Supabase Postgres and private storage. Use a managed public link. Render and Supabase Pro are the proposed review configuration. No purchase or deployment is authorized by this plan.
+
 The project owner requires small runnable increments on `main`. Each increment includes tests, a backend walkthrough and reproducible verification steps. The owner runs it and confirms before the next increment begins. Follow the [project workflow](AGENTS.md) for documentation, commit limits and diagram maintenance.
 
 ### Submission checklist
