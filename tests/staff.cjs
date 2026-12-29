@@ -19,6 +19,9 @@ test('staff invitation validates email and requires signup before approval',asyn
   }
   assert.equal(await p.locator('[data-action=approve0]').count(),0)
   await p.click('[data-action=signup0]')
+  await p.fill('#join [name=mobile]','+1 202 555 0150')
+  await p.fill('#join [name=code]','246810')
+  await p.click('#join button')
   await p.click('[data-action=approve0]')
   assert.match(await p.innerText('tbody tr:first-child'),/Active/)
 })

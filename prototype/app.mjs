@@ -227,7 +227,7 @@ function submit(event) {
   event.preventDefault()
   const s=state, form=event.target, data=Object.fromEntries(new FormData(form))
   for(const input of form.elements) if(input.required&&!input.value.trim()) return notify('Please enter a value.')
-  if(form.id==='staff') for(const user of staff) if(user.email===data.email.trim().toLowerCase()) return notify('This email already has an account or invitation.')
+  if(form.id==='staff'&&known(data.email)) return notify('This email already has an account or invitation.')
   switch(form.id){
     case 'draft':
       Object.assign(s,data);s.value=s.coverage==='General liability'?0:Number(s.value)
@@ -285,7 +285,9 @@ function click(event) {
   }
   if(a==='access'||a==='dataset') tab=a==='dataset'
   if(a.startsWith('preview')) {const u=staff[a.slice(7)];u.preview=!u.preview}
-  if(a.startsWith('signup')) {const u=staff[a.slice(6)];if(u.invited){u.invited=false;notify('Signup simulated. Awaiting admin approval.')}}
+  if(a==='register') return signup()
+  if(a.startsWith('signup')) return signup(staff[a.slice(6)])
+  if(a==='cancelInvite') {document.body.classList.remove('locked');return render()}
   if(a.startsWith('approve')) {const u=staff[a.slice(7)];if(!u.invited) u.active=!u.active}
   if(a==='clearFilter') manage('filter',{category:'All',from:'',to:''})
   if(['all','none','decline'].includes(a)) for(const e of matches()) e.selected=a==='all'&&e.status==='Approved'
@@ -382,6 +384,7 @@ function login(index=0) {
 function authenticate(event) {
   event.preventDefault()
   const data=Object.fromEntries(new FormData(event.target))
+  if(event.target.id==='join') return finishSignup(data)
   if(event.target.id==='login'){
     const email=data.email.trim().toLowerCase()
     const candidates=[...staff,registered]
@@ -411,3 +414,41 @@ document.addEventListener('click',({target})=>{
   for(const menu of document.querySelectorAll('.menu[open]')) if(!menu.contains(target)) menu.open=false
 })
 login()
+/** @helper Check an email against reserved demo users, staff and broker records. Returns true for a duplicate. */
+function known(email) {
+  const key=email.trim().toLowerCase()
+  for(const [,alias] of demoUsers) if(key===alias+'@example.test') return true
+  for(const user of staff) if(key===user.email) return true
+  return registered?.email===key
+}
+/** @main Show broker signup or a bound staff invitation. Receives an optional invited record. Returns nothing. */
+function signup(invite) {
+  pending=invite
+  document.body.classList.add('locked')
+  $('#entryContent').innerHTML=`<small>Demo signup</small><h1>${invite?'Join Tarnfield':'Create broker account'}</h1>
+    <p>${invite?'Invitation for '+esc(invite.role)+'. Admin approval follows signup.':'Use fictional details. Email verification is simulated.'}</p>
+    <form class="stack" id="join">
+    <label>Full name<input required name="person" value="${esc(invite?.name||'')}"></label>
+    <label>Work email<input type="email" name="email" required value="${esc(invite?.email||'')}" ${invite?'readonly':''}></label>
+    <label>Mobile number<input name="mobile" type="tel" required pattern="[+0-9 ()-]{7,22}" placeholder="+1 202 555 0150"></label>
+    ${invite?'':'<label class="choice"><input type="checkbox" required>Simulate opening the email verification link</label>'}
+    <label>Mobile code · Demo code 246810<input required name="code" maxlength="6" inputmode="numeric"></label>
+    <button class="primary">Finish signup</button></form>${button('Cancel',invite?'cancelInvite':'logout')}`
+}
+/** @helper Validate local signup fields, returning invited staff to approval or signing in a verified broker. No return. */
+function finishSignup(data) {
+  if(!data.person.trim()||data.mobile.replace(/\D/g,'').length<7) return notify('Enter a name and valid sample mobile.')
+  if(data.code!=='246810') return notify('Incorrect demo code.')
+  if(pending?.invited){
+    Object.assign(pending,{name:data.person.trim(),mobile:data.mobile.trim(),invited:false})
+    notify('Signup simulated. Awaiting admin approval.')
+  }else{
+    if(known(data.email)) return notify('Email already in use.')
+    registered=signed={name:data.person.trim(),email:data.email.toLowerCase(),mobile:data.mobile.trim(),role:'Broker'}
+    role=0
+  }
+  pending=null
+  document.body.classList.remove('locked')
+  $('#entryContent').replaceChildren()
+  render()
+}
