@@ -6,13 +6,25 @@ from .messages import mail,mobile
 from .records import save
 from .roles import alert
 
-def release(db:DB,user:Row,row:Row,message:str) -> None:
+def broker_message(case:Row) -> str:
+    """@helper Format the latest approved quote or decline for preview and delivery. Return broker-visible text."""
+    decision=case["reviews"][-1]
+    if decision["choice"]=="Decline":
+        return f"We’re unable to offer coverage for {case['name']}."
+    terms=decision["terms"]
+    lines=[f"We’re offering coverage for {case['name']}.",""]
+    for field in ("coverage","premium","limits","deductible"):
+        lines.append(f"{field.title()}: {terms[field]}")
+    lines.extend(["","Conditions",terms["conditions"]])
+    return "\n".join(lines)
+
+def release(db:DB,user:Row,row:Row) -> None:
     """@main Release a reviewed message once and atomically enqueue a policy record. Require the final reviewer."""
     s=row["body"]
-    require(message and s["stage"]=="Decision made" and "sent" not in s,"Release unavailable",409)
+    require(s["stage"]=="Decision made" and "sent" not in s,"Release unavailable",409)
     decision=s["reviews"][-1]
     require(user["email"]==decision["actor"] and user["role"]==decision["tier"])
-    s["sent"]=message
+    s["sent"]=broker_message(s)
     payload={"case":row["id"],"outcome":decision["choice"],"reason":decision["reason"],"terms":decision["terms"]}
     db.execute("insert into jobs(id,kind,cid,payload) values(%s,'policy',%s,%s)",(row["id"],row["id"],Jsonb(payload)))
     alert(db,row,row["broker"],"Your submission outcome is available")

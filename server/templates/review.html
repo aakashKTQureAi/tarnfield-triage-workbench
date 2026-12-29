@@ -23,9 +23,8 @@
 {% for k,v in r.terms.items() %}<p class="keep-lines">{{k|title}} · {{v}}</p>{% endfor %}</article>{% endfor %}
 {% if s.sent %}<article><h2>Released to broker</h2><p class="keep-lines">{{s.sent}}</p></article>
 {% elif can_revise and not revising %}
-<article><h2>Review before release</h2><p>The broker can see only the status until you send.</p>
+<article><h2>Review before release</h2><p>This preview uses the current decision. To change the terms, revise the decision before sending.</p>
 <p><a href="/?case={{row.id}}&amp;revise=1#review-draft">Revise decision</a></p>
-<form id="release-draft" data-account="{{u.email}}" action="/" method="post" class="stack">{{key()}}
-<label>Message to broker<textarea name="message" required>{% include 'broker-message.html' %}</textarea></label>
-<p data-autosave-status role="status"></p>
+<div><h3>Message to broker</h3><p id="broker-message-preview" class="keep-lines">{{release_preview}}</p></div>
+<form action="/" method="post" class="stack">{{key()}}
 <button name="op" value="send" class="primary">Send to broker</button></form></article>{% endif %}

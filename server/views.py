@@ -1,3 +1,4 @@
+from .jobs import broker_message
 from .admin import admin
 from typing import Any
 from fastapi import Request
@@ -33,6 +34,9 @@ def workspace(request:Request,db:DB,user:Row) -> Response:
     s=row["body"] if row else {}
     audit=user["role"]=="Auditor"
     events=db.execute("select * from events where cid=%s order by seq",(row["id"],)).fetchall() if row and audit else []
-    return page(request,"case",u=user,cases=cases,row=row,s=s,events=events,alerts=alerts,
+    preview=""
+    if s.get("stage")=="Decision made" and not s.get("sent") and user["email"]==s["reviews"][-1]["actor"]:
+        preview=broker_message(s)
+    return page(request,"case",release_preview=preview,u=user,cases=cases,row=row,s=s,events=events,alerts=alerts,
                 amounts=values(s) if s else [],labels=labels(db) if user["role"]!="Broker" else [],
                 required_tier=next_tier(s) if s and s["stage"]!="Draft" else 0)

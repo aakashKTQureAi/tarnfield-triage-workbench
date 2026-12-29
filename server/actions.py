@@ -40,7 +40,7 @@ def action(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],selected:list[str])
         elif op=="decision":
             decide(db,user,row,f,files)
         elif op=="send":
-            release(db,user,row,f["message"])
+            release(db,user,row)
         else:
             clarify(db,user,row,f,files)
     return "/?case="+cid

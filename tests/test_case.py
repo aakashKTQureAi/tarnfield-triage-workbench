@@ -43,13 +43,14 @@ def test_handoff(client):
     revision={**review,"revision":"yes","version":8,"premium":"650"}
     assert client.post("/",data=revision).status_code==200
     assert client.post("/",data=revision).status_code==409
-    release=dict(op="send",message="Released offer",cid=cid,version=9)
+    release=dict(op="send",message="Premium: $999",cid=cid,version=9)
     assert client.post("/",data=release).status_code==200
     assert client.post("/",data=release).status_code==409
     assert client.post("/",data={**revision,"version":10}).status_code==409
     login(client,0)
     assert "Your submission outcome is available · "+cid in client.get("/").text
-    assert "Released offer" in client.get("/?case="+cid).text
+    released=client.get("/?case="+cid).text
+    assert "Premium: $650" in released and "Premium: $999" not in released
     assert "Your submission outcome is available · "+cid not in client.get("/").text
     login(client,5)
     assert client.get("/evidence/"+doc).content.startswith(b"PK")
