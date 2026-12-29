@@ -1,0 +1,44 @@
+import pytest
+from conftest import create,login
+
+def test_handoff(client):
+    """@main Exercise ownership, assignment, replies, referral and private release via an isolated client. Assert durable results."""
+    from server.db import connect
+    login(client,0)
+    draft=create(client)
+    cid=draft["cid"]
+    assert client.post("/",data=draft).status_code==200
+    assert client.post("/",data=draft).status_code==409
+    with connect() as db:
+        row=db.execute("select * from cases where id=%s",(cid,)).fetchone()
+        doc=row['body']['files'][0]['id']
+        owner=int(row['owner_email'][4])
+    login(client,8)
+    assert client.get("/?case="+cid).status_code==404
+    assert client.get("/evidence/"+doc).status_code==404
+    login(client,1)
+    assert client.post("/",data=dict(cid=cid,version=2,op="decision",choice="Decline")).status_code==403
+    assert client.post("/",data=dict(cid=cid,version=2,op="ask",note="Claims?")).status_code==200
+    login(client,0)
+    assert client.post("/",data=dict(cid=cid,version=3,op="reply",note="Report unavailable")).status_code==200
+    login(client,1)
+    assert client.post("/",data=dict(cid=cid,version=5,op="verify",note="Verified with broker")).status_code==200
+    login(client,owner)
+    review=dict(op="decision",choice="Quote",cid=cid,version=6,reason="checked",coverage="Building",premium="500",
+                limits="12M",deductible="200",conditions="None")
+    assert client.post("/",data=review).status_code==409
+    assert client.post("/",data={**review,"choice":"Refer"}).status_code==200
+    login(client,3)
+    assert client.post("/",data={**review,"version":7}).status_code==200
+    login(client,0)
+    screen=client.get("/?case="+cid).text
+    assert "Premium" not in screen and "Guideline fit" not in screen
+    login(client,3)
+    release=dict(op="send",message="Released offer",cid=cid,version=8)
+    assert client.post("/",data=release).status_code==200
+    assert client.post("/",data=release).status_code==409
+    login(client,0)
+    assert "Released offer" in client.get("/?case="+cid).text
+    login(client,5)
+    assert client.get("/evidence/"+doc).content.startswith(b"PK")
+    assert "Released to broker" in client.get("/?case="+cid).text
