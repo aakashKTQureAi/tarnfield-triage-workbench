@@ -1,0 +1,49 @@
+name: Test and deliver the portal prototype
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the tested synthetic prototype to GitHub Pages
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts playwright-core@1.66.1
+      - name: Run unit and Chrome tests
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory prototype &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused --fail http://127.0.0.1:8765/ >/dev/null
+          node --test prototype/model.test.mjs tests/*.cjs
+      - name: Package only the static site
+        run: |
+          mkdir site
+          cp prototype/{app.mjs,index.html,model.mjs,style.css} site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v4
