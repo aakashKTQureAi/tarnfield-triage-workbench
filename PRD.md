@@ -128,6 +128,20 @@ Show the model’s **advisory recommendation** to quote, decline or refer with i
 
 Preserve the evidence used, model recommendation and reasons, human decision, decision-maker and rationale together in the audit record, including when the underwriter disagrees.
 
+### Required decision data
+
+The project owner approved these requirements for the POC.
+
+An authorized underwriter must choose an outcome and provide a brief evidence-based rationale. Underwriting assistants verify evidence and handle flags but cannot make the final decision.
+
+| Human choice | Required details |
+| --- | --- |
+| Quote | Offered coverage, premium, limits, applicable deductible and any conditions |
+| Decline | Reason for declining |
+| Refer | Reason and destination. The system may fill the destination from the authority rule. |
+
+Automatically record the reviewer, decision time and original model recommendation or explicit abstention. One free-text override comment can also satisfy the rationale requirement when it explains what was verified and why the decision is justified.
+
 ### Overrides and curated examples
 
 The project owner requires an authorized underwriter who overrides a recommendation to explain in free text what they verified and why their decision is justified. No reason dropdown is required. Authority limits and mandatory referrals still apply. Keep the verbatim audit comment separate from any AI summary extracted for later evaluation.

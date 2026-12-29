@@ -14,6 +14,8 @@ The underwriter reviews the broker-facing message against the final decision and
 
 A referral remains **Under review** during escalation. A recommendation, referral, decision save or policy handoff cannot release an outcome. The same release rule applies to a later authorized quote or decline after escalation.
 
+Verify the [required decision data](../../PRD.md#required-decision-data), including applicable quote terms or the decline reason and the evidence-based rationale, before recording a decision. These internal fields do not automatically populate the broker message.
+
 ## Acceptance examples
 
 | Scenario | Expected broker experience |

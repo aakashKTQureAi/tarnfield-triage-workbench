@@ -14,6 +14,10 @@ For [scoring feedback](../scoring-feedback/README.md), distinguish the initial e
 
 Keep the underwriter’s free-text rationale verbatim. For a contested case, retain the challenge even if the final outcome agrees with the recommendation. Preserve an explicit abstention when applicable. Link the [review example](../review-dataset/README.md) to the evidence and decision record. AI-derived feedback must never replace the original comment.
 
+## Required decision record
+
+Automatically capture the acting underwriter, decision time and original model recommendation or abstention for each disposition, including referrals. Preserve the [required decision data](../../PRD.md#required-decision-data), evidence-based rationale and verbatim override comment. One sufficient comment can serve both purposes. Keep assistant findings separate. The decision timestamp is required regardless of whether a release occurs.
+
 ## Proposed release audit
 
 Record the human decision time separately from the [broker release](../broker-outcome/README.md). Capture the sender, release time and exact reviewed message when sent. An unsent decision has no release timestamp. A referral records the human action without a final outcome release. Do not treat a policy-system handoff as a broker send.

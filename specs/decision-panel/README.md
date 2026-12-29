@@ -20,6 +20,18 @@ A general-purpose LLM turns the structured recommendation, its recorded reasons 
 
 The writing step cannot change the recommendation, evidence confidence, guideline fit, mandatory referrals, authority limits or human decision. It cannot invent a fact, reason or citation. If a reason is missing, leave the gap visible. The underwriter supplies their own rationale.
 
+## Required decision data
+
+An authorized underwriter must choose an outcome and provide a brief evidence-based rationale. Underwriting assistants verify evidence and handle flags but cannot make the final decision.
+
+| Human choice | Required details |
+| --- | --- |
+| Quote | Offered coverage, premium, limits, applicable deductible and any conditions |
+| Decline | Reason for declining |
+| Refer | Reason and destination. The system may fill the destination from the authority rule. |
+
+Automatically record the reviewer, decision time and original model recommendation or explicit abstention. One free-text override comment can also satisfy the rationale requirement when it explains what was verified and why the decision is justified.
+
 ## Human overrides and abstentions
 
 The project owner requires a free-text comment for any final outcome different from the recommendation. Ask what the underwriter verified and why the decision is justified. Do not require a reason dropdown. Keep the outcome pending if the comment is blank. No explanation can bypass quote limits or mandatory referral.
@@ -42,6 +54,14 @@ Recording a final quote or decline leaves the outcome private. The authorized un
 
 8. Attempt a permitted override with whitespace only. Expect no final decision. Enter “I checked the updated schedule against the application. The corrected total exceeds my quote limit, so I referred it.” Verify referral is recorded without a dropdown and the original text is unchanged.
 9. Attempt a standard underwriter quote above $10M with a detailed comment. Verify the comment grants no extra authority.
+
+## Decision field acceptance examples
+
+- Omit the choice or rationale and verify the decision stays pending. Repeat with all fields as an assistant and verify no final decision is permitted.
+- Remove each applicable quote term in turn. Verify a quote needs all applicable terms, including any conditions. Confirm saving a complete quote keeps the outcome private.
+- A decline without a reason stays pending. Accept one sufficient override comment without requiring a duplicate rationale.
+- Verify a referral needs a reason and destination. Accept an authority-derived destination only with a human decision. During escalation the broker sees Under review.
+- Test both advice and abstention. Verify the acting underwriter, decision time and original model response are captured automatically.
 
 ## Verification plan and system impact
 
