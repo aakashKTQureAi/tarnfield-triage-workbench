@@ -159,3 +159,37 @@ function admin() {
   <footer>${button('Evaluate only','evaluate')}${button('Decline training','decline')}<button class="primary" data-action="train" ${count?'':'disabled'}>Simulate training (${count})</button></footer>
   <p>${esc(feedback)} No training or deployment occurs.</p></article>`
 }
+const paths=['M3 20v-2a6 6 0 0112 0v2 M13 7a4 4 0 11-8 0 4 4 0 018 0 M17 9h5m-2-2v4','M4 3h13v7M4 3v18h8M8 7h5M8 11h3M20 16a4 4 0 11-8 0 4 4 0 018 0m-1 3 3 3','M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6','M3 12a9 9 0 1 0 3-7L3 8m0-5v5h5m4-1v6l4 2','M3 6h7m4 0h7M3 18h12m4 0h2M3 12h2m4 0h12M10 4h4v4h-4zM5 10h4v4H5zm10 6h4v4h-4z']
+/** @helper Add a time-stamped event to the local timeline using title, details, visibility and optional actor. No return. */
+function log(title,detail='',visible=false,actor=roles[role]) {
+  state.history.push({title,detail,public:visible,actor,time:new Date().toLocaleTimeString()})
+}
+/** @main Reset all local demo state for the selected scenario. No inputs or return. */
+function reset() {
+  state=sample($('#scenario').selectedIndex)
+  Object.assign(state,{offer:state.coverage,premium:'$8,400',limit:'$3M',deductible:'$5,000',conditions:'None',source:'Schedule · row 8',limits:'$1M / $2M',sales:'$850,000'})
+  role=0;tab=false;feedback=''
+  library=new Set(['Claims history','Valuation','Occupancy'])
+  staff=[{name:'M. Ellis',role:'Auditor',active:false},{name:'A. Reed',role:'Underwriter',active:true}]
+  examples=[]
+  for(const [i,auto] of ['Contested · Override','No recommendation','Contested','Contested · Override'].entries())
+    examples.push({id:'TF-'+(1035+i),date:'2027-02-0'+(i+1),auto,choice:['Quote','Refer','Quote upheld','Decline'][i],tags:[[...library][i%3]],status:['Approved','Approved','Excluded','Unreviewed'][i]})
+  filter={from:'',to:'',category:'All'}
+  render()
+}
+/** @main Paint the current role's screen from in-memory state. No arguments or return. */
+function render() {
+  const s=state
+  $('#roles').innerHTML=''
+  for(const [i,name] of roles.entries()) $('#roles').innerHTML+=button(`<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[i]}"/></svg>${name}`,'role'+i,i===role?'active':'')
+  $('#role').textContent=roles[role]
+  const title=role===4?'Administration':role===0&&s.status==='Draft'?'Prepare a submission':esc(s.name)
+  const lead=`<div class="row lead"><div><small>${role===4?'System settings':'Submission　/　'+s.id}</small><h1>${title}</h1></div>${role===4?'':`<span class="badge">${s.status}</span>`}</div>`
+  let body=''
+  if(role===4) body=admin()
+  else if(!role) body=s.status==='Draft'?draft():track()
+  else if(s.status==='Draft') body=`<article><h2>Waiting for submission</h2><p>Drafts are private to the broker. Submit the sample to start the workflow.</p><footer>${button('Open broker draft','role0','primary')}</footer></article>`
+  else if(role===3) body=`<div class="grid"><div>${timeline()}</div><div><article><h2>Original evidence</h2>${files()}</article>${reviews()}</div></div>`
+  else body=`<div class="grid"><div>${signals()}${role===1?assistant():decision()}${reviews()}</div><div>${evidence()}</div></div>`
+  screen.innerHTML=lead+body
+}
