@@ -129,7 +129,7 @@
 <rect x="50.0" y="632.0" width="570" height="102" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="335" y="656.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">Underwriter · Summary, both signals and warnings</text>
 <text x="335" y="678.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">Cited evidence and available assistant findings</text>
-<text x="335" y="700.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">Structured advice · Quote, decline or refer with reasons</text>
+<text x="335" y="700.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">Model advice and reasons or explicit abstention</text>
 <text x="335" y="722.12" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#334da2">LLM writes summary and explanation only</text>
 <text x="870" y="665.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#086658">Guide criteria</text>
 <text x="870" y="697.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Industry, building type, state</text>
@@ -161,9 +161,9 @@
 <rect x="718.0" y="1380.0" width="324" height="100" fill="#eff3ff" stroke="#334da2" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="880" y="1423.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Send decision record</text>
 <text x="880" y="1450.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">to policy system</text>
-<text x="335" y="1361.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#086658">Policy system today</text>
-<text x="335" y="1399.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Free-text notes and a create/read API.</text>
-<text x="335" y="1430.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Handoff fields and override rules remain open.</text>
+<text x="335" y="1361.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#086658">Override · Required free text</text>
+<text x="335" y="1399.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">What did you verify and why is the decision justified?</text>
+<text x="335" y="1430.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#183153">Keep the original comment apart from AI feedback.</text>
 </g>
 </g>
 </g>
