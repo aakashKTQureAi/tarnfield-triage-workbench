@@ -23,11 +23,14 @@ def draft(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],row:Row|None=None) -
     if f["op"]=="submit":
         require(not files,"Save new documents for review before submitting",409)
         validate(s,f)
+        s["contact_info"]={k:user[k] for k in ("name","email","phone")}
         assess(s)
+        if s["mode"]!="Local checks":
+            from .analysis import explain
+            explain(s,user["email"])
         row["owner_email"]=assign(db)
         s["stage"]="Under review"
         s["original_advice"]=s["advice"]
-        s["contact_info"]={k:user[k] for k in ("name","email","phone")}
         event(db,user,"Submitted",{"case":s},row["id"])
         alert(db,row,row["owner_email"],"New submission assigned")
         if s["review_needed"]:

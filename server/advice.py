@@ -8,6 +8,7 @@ def next_tier(s:Row) -> int:
 
 def advise(s:Row) -> None:
     """@helper Set advisory disposition and reasons for this snapshot. Human approval and authority stay independent."""
+    s["summary"]=""
     if s["review_needed"]:
         choice,reason="Abstain","Evidence needs verification."
     elif next_tier(s)>s["level"]:

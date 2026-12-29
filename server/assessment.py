@@ -1,3 +1,4 @@
+from .analysis import score
 from .advice import advise
 from .db import Row
 from .facts import recent
@@ -19,11 +20,14 @@ def assess(s:Row) -> None:
             warnings.append(d["name"]+" · Prior fire. Ask for repair evidence.")
         warnings.extend(d["name"]+" · "+flag for flag in f.get("flags",[]))
     s["exception"]=s.get("exception_requested",False) or any(d["facts"]["exception"] for d in docs)
-    ai=[d["facts"] for d in docs if d["facts"].get("ai")]
+    ai=score(s,docs) if docs and s.get("contact_info") else {}
     s["mode"]="OpenAI + checks" if ai else "Local checks"
-    s["confidence"]=min((v["confidence"] for v in ai),default=None)
-    fit=min((v["fit"] for v in ai if v["fit"] is not None),default=None)
-    if ai and (s["confidence"]<0.8 or fit is None):
+    s["confidence"]=ai.get("confidence")
+    fit=ai.get("fit")
+    s["reasons"]=ai.get("reasons",[])
+    if ai:
+        warnings.extend(ai["flags"])
+    if ai and (s["confidence"]<0.8 or fit is None) or not ai and any(d["facts"].get("ai") for d in docs) and s.get("contact_info"):
         warnings.append("Verify uncertain evidence or guide applicability.")
     s["fit"]=None if warnings else fit
     if s["fit"] is not None and 0.3<=s["fit"]<=0.8:

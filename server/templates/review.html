@@ -1,6 +1,7 @@
 <article><div class="row"><h2>Internal assessment</h2><small>{{s.mode}}</small></div>
 <div class="pair"><div>Evidence confidence<strong>{{s.confidence if s.confidence!=none else 'Unavailable'}}</strong>
 {% if s.confidence!=none %}<progress max="1" value="{{s.confidence}}"></progress>{% endif %}</div><div>Guideline fit<strong>{{s.fit if s.fit!=none else 'Unavailable'}}</strong></div></div>
+<p>{{s.summary}}</p>{% for reason in s.reasons %}<p>{{reason}}</p>{% endfor %}
 <h3>Advisory · {{s.advice}}</h3><p>{{s.reason}}</p>
 {% for warning in s.warnings %}<div class="warn">{{warning}}</div>{% endfor %}
 {% if s.finding %}<h3>Assistant findings</h3><p>{{s.finding}}</p>{% endif %}

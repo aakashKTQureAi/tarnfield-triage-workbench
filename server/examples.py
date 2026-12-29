@@ -13,6 +13,9 @@ def capture(db:DB,row:Row,review:Row,f:Row) -> None:
         why="Contested"
     else:
         return
+    from .analysis import generate,Explanation
+    review["derived_feedback"]=generate(review["actor"],"Extract verified evidence and rationale for later evaluation. No new facts.",
+                         {"original":review["reason"]},Explanation).get("summary","")
     db.execute("""insert into examples(id,cid,reason,outcome,data,tags) values(%s,%s,%s,%s,%s,%s)""",
                (uid(),row["id"],why,review["choice"],Jsonb({"review":review,"case":s}),s["labels"]))
 
