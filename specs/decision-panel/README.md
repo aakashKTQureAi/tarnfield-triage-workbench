@@ -2,6 +2,10 @@
 
 [Approved POC design](../../PRD.md#underwriter-decision-panel) · Project owner decision and client brief, including discovery Q4 and Q5.
 
+## Case labels
+
+Authorized assistants and standard, senior and CUO underwriters can create and apply multiple [reusable case labels](../case-labels/README.md). Check case scope on the server. Adding metadata never grants editing access to a review row or permission to train.
+
 ## User need
 
 An authorized underwriter needs to evaluate a single submission, inspect the evidence behind the recommendation and explain their own decision.

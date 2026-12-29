@@ -2,6 +2,10 @@
 
 [Approved POC design](../../PRD.md#portal-roles-and-access) · Five roles. Verified brokers receive immediate access. System Admins control staff access.
 
+## Case labels
+
+Authorized assistants and standard, senior and CUO underwriters can create and apply multiple [reusable case labels](../case-labels/README.md). Check case scope on the server. Adding metadata never grants editing access to a review row or permission to train.
+
 ## User need
 
 Brokers need private access to their own cases. Insurer staff need the permissions for their work while preserving responsibility for underwriting decisions.

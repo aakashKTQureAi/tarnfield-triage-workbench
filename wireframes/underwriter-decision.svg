@@ -51,4 +51,9 @@
 <text x="68" y="1093" font-family="Arial,sans-serif" font-size="20" fill="#172039">The risk fits the demo guide and my authority.</text>
 <rect x="883" y="1029" width="249" height="50" fill="#533aca" stroke="#533aca" stroke-dasharray="none"/>
 <text x="901" y="1060" font-family="Arial,sans-serif" font-size="19" fill="#ffffff">Record decision</text>
+<text x="45" y="1167" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Case labels</text>
+<text x="201" y="1168" font-family="Arial,sans-serif" font-size="20" fill="#172039">Valuation     ·     Claims history</text>
+<rect x="680" y="1138" width="254" height="46" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="698" y="1167" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Add existing label     ▾</text>
+<text x="987" y="1167" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">+ Create label</text>
 </svg>

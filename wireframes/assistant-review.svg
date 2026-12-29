@@ -46,4 +46,9 @@
 <text x="638" y="1035" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Record findings</text>
 <rect x="850" y="1004" width="282" height="50" fill="#533aca" stroke="#533aca" stroke-dasharray="none"/>
 <text x="868" y="1035" font-family="Arial,sans-serif" font-size="19" fill="#ffffff">Request broker details</text>
+<text x="45" y="1167" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Case labels</text>
+<text x="201" y="1168" font-family="Arial,sans-serif" font-size="20" fill="#172039">Valuation     ·     Claims history</text>
+<rect x="680" y="1138" width="254" height="46" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="698" y="1167" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Add existing label     ▾</text>
+<text x="987" y="1167" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">+ Create label</text>
 </svg>

@@ -24,7 +24,7 @@ Confirmed behavior combines automatic labels, reviewer-managed categories and fi
 
 - Preserve the original capture reason and source record. Show **Contested** even if the advice was upheld, or **No recommendation** for abstention with a human decision. Add **Override** only when the recorded final human outcome explicitly overrides a recommendation. A dispute alone is insufficient.
 - Authorized reviewers may add or update descriptive categories such as Claims history, Valuation or Occupancy. Record the change, reviewer and time separately from source evidence. Editing categories cannot alter automatic labels, the original reason, human outcome, training target or approval.
-- The Category filter offers automatic and manual labels. Match the chosen label **and** the date range. All categories removes only the label restriction. Apply the same selection reset rules to either filter. If editing a label would hide a selected case, confirm clearing the selection before saving or cancel the edit.
+- The Case labels filter offers automatic labels and descriptive categories, including [staff labels](../case-labels/README.md) on captured cases. Match any one of the case’s labels against the chosen category. Preserve original attribution when a reviewer updates a category. Match the chosen label **and** the date range. All categories removes only the label restriction. Apply the same selection reset rules to either filter. If editing a label would hide a selected case, confirm clearing the selection before saving or cancel the edit.
 
 ## Date filter and selection
 

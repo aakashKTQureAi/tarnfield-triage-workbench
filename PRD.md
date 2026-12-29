@@ -35,6 +35,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Optional insurer data setup](specs/insurer-onboarding/README.md)
 - [Curated review dataset](specs/review-dataset/README.md)
 - [Scoring feedback](specs/scoring-feedback/README.md)
+- [Reusable case labels](specs/case-labels/README.md)
 - [AI flags for assistant review](specs/assistant-flags/README.md)
 - [AI review routing](specs/review-routing/README.md)
 - [Underwriter decision panel](specs/decision-panel/README.md)
@@ -183,6 +184,8 @@ An authorized underwriter must choose an outcome and provide a brief evidence-ba
 Automatically record the reviewer, decision time and original model recommendation or explicit abstention. One free-text override comment can also satisfy the rationale requirement when it explains what was verified and why the decision is justified.
 
 ### Overrides and curated examples
+
+**Case labels.** Authorized assistants and underwriters, including senior and CUO reviewers, can create, reuse and apply multiple descriptive labels on cases in scope. Each addition records the actor and time separately from review rows. Captured cases can be filtered by these labels. Label limits and governance remain open.
 
 **Training selection.** Automatic labels preserve the capture reason. Authorized reviewers can add or edit descriptive categories, filter by category and date, select multiple cases individually or select all eligible matches. The [proposed selection rules](specs/review-dataset/README.md#date-filter-and-selection) use date added, include all matching pages and show the selected count with Clear selection. Discovery labels never set training targets or approval. Review approval, selection and starting training remain separate actions.
 

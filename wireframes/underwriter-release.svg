@@ -44,4 +44,9 @@
 <text x="68" y="1081" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Send releases this message and starts the policy handoff.</text>
 <rect x="891" y="968" width="233" height="50" fill="#533aca" stroke="#533aca" stroke-dasharray="none"/>
 <text x="909" y="999" font-family="Arial,sans-serif" font-size="19" fill="#ffffff">Send</text>
+<text x="45" y="1167" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Case labels</text>
+<text x="201" y="1168" font-family="Arial,sans-serif" font-size="20" fill="#172039">Valuation     ·     Claims history</text>
+<rect x="680" y="1138" width="254" height="46" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="698" y="1167" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Add existing label     ▾</text>
+<text x="987" y="1167" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">+ Create label</text>
 </svg>

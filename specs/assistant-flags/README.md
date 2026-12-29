@@ -2,6 +2,10 @@
 
 [Approved POC design](../../PRD.md#post-submission-ai-flags) · Project owner decision
 
+## Case labels
+
+Authorized assistants and standard, senior and CUO underwriters can create and apply multiple [reusable case labels](../case-labels/README.md). Check case scope on the server. Adding metadata never grants editing access to a review row or permission to train.
+
 ## User need
 
 Underwriting assistants need to see what requires investigation, where the issue came from and what to check next.

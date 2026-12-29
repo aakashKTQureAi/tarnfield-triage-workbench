@@ -12,7 +12,7 @@
 <text x="299" y="312" font-family="Arial,sans-serif" font-size="19" fill="#202020">To</text>
 <rect x="353" y="280" width="158" height="51" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
 <text x="365" y="312" font-family="Arial,sans-serif" font-size="18" fill="#202020">Feb 28, 2027</text>
-<text x="531" y="253" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Category</text>
+<text x="531" y="253" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Case labels</text>
 <rect x="531" y="280" width="277" height="51" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
 <text x="545" y="312" font-family="Arial,sans-serif" font-size="18" fill="#202020">All categories</text>
 <text x="772" y="312" font-family="Arial,sans-serif" font-size="18" fill="#4934bc">▾</text>
@@ -29,7 +29,7 @@
 <text x="260" y="548" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Added</text>
 <text x="385" y="548" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Auto labels</text>
 <text x="641" y="548" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Decision</text>
-<text x="795" y="548" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Category</text>
+<text x="795" y="548" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Case labels</text>
 <text x="986" y="548" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Review</text>
 <rect x="68" y="574" width="1058" height="1" fill="#bbc6da" stroke="#bbc6da" stroke-dasharray="none"/>
 <rect x="69" y="592" width="27" height="27" fill="#533aca" stroke="#533aca" stroke-dasharray="none"/>
