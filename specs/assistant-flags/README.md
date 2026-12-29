@@ -42,4 +42,8 @@ These are synthetic fixtures. The guide example is illustrative.
 
 ## System impact and open questions
 
-See the [workflow](../../workflow.excalidraw). How should reviewers record resolution or dismiss an incorrect flag? No implementation has been tested.
+See the [workflow](../../workflow.excalidraw). How should reviewers record resolution or dismiss an incorrect flag?
+
+## Version 0 status
+
+Offline checks cover claims dates, unreadable material, revised values and an unexplained fire pattern. Optional model flags use a provider contract test. Accuracy on live model submissions remains unverified. See the [backend verification report](../version-zero/README.md).

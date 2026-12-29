@@ -27,8 +27,12 @@ Compare industry, building type and state against a quarterly guide. In the [dec
 
 ## Verification plan
 
-Check each limit at equality and one dollar above. Repeat with a guide exception and verify that no recommendation finalizes itself. No implementation has been tested.
+Check each limit at equality and one dollar above. Repeat with a guide exception and verify that no recommendation finalizes itself.
 
 ## System impact and open questions
 
 See the [system diagram](../../system.excalidraw). Review the [proposed property guide](../property-guide/README.md) for evidence gaps and authority checks. General liability criteria remain open.
+
+## Version 0 status
+
+Boundary cases at $10M and $50M and above each ceiling passed. Higher-tier reviews append a separate row. See the [backend verification report](../version-zero/README.md).

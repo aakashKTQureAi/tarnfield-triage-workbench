@@ -31,8 +31,12 @@ An unavailable [policy system](../policy-handoff/README.md) does not delay the r
 
 ## System impact and verification plan
 
-Follow the [workflow](../../workflow.excalidraw) with two brokers and separate cases. Check the timeline after each event, including a question and reply. Confirm neither broker can view the other’s case, including through a direct case link. Inspect broker-visible data for internal details. No implementation has been tested.
+Follow the [workflow](../../workflow.excalidraw) with two brokers and separate cases. Check the timeline after each event, including a question and reply. Confirm neither broker can view the other’s case, including through a direct case link. Inspect broker-visible data for internal details.
 
 ## Open questions
 
 Which channels should notify the broker about a released outcome?
+
+## Version 0 status
+
+The connected portal reads its status from the server. Tests verified broker isolation, questions, replies and released messages. See the [backend verification report](../version-zero/README.md).

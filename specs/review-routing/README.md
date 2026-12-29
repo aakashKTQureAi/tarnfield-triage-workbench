@@ -53,8 +53,12 @@ Assume no flags in this table. Repeat the outer bands with any confirmed flag an
 
 ## Verification plan
 
-For unflagged examples, use explicit evidence conditions until a cutoff is agreed. Compare unrounded fit at both boundaries. With sufficient evidence, a fit of 0.1 and confidence of 1 must stay negative. A fit of 0.95 with a guide exception still requires human referral. A $12M risk still exceeds standard quote authority. Verify warnings remain visible on all paths. No implementation has been tested.
+For unflagged examples, use explicit evidence conditions until a cutoff is agreed. Compare unrounded fit at both boundaries. With sufficient evidence, a fit of 0.1 and confidence of 1 must stay negative. A fit of 0.95 with a guide exception still requires human referral. A $12M risk still exceeds standard quote authority. Verify warnings remain visible on all paths.
 
 ## System impact and open questions
 
 See the [workflow](../../workflow.excalidraw). Which evidence is material, and how should the confidence cutoff and equality case work? Which model should be used? Who handles invalid results and direct-case clarification?
+
+## Version 0 status
+
+The local build uses a provisional confidence threshold of 0.8 and tests the inclusive fit boundaries. Without an AI result the workbench abstains from a fit-based disposition and keeps authority checks active. See the [backend verification report](../version-zero/README.md).

@@ -29,4 +29,8 @@ Underwriters need to distinguish an evidence gap, a guide exception and a limit 
 
 ## Scope and open questions
 
-Use the existing [workflow](../../workflow.excalidraw). Which property examples should illustrate fit, and what would resolve the repair question? This draft defines no hard exclusions, pricing rules or general liability criteria. No implementation has been tested.
+Use the existing [workflow](../../workflow.excalidraw). Which property examples should illustrate fit, and what would resolve the repair question? This draft defines no hard exclusions, pricing rules or general liability criteria.
+
+## Version 0 status
+
+Illustrative local checks recognize explicit guide exceptions and prior fire patterns. Authority limits have boundary tests. The insurer guide is unavailable. See the [backend verification report](../version-zero/README.md).

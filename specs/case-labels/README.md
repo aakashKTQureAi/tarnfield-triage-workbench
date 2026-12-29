@@ -26,8 +26,12 @@ The shared panel supplies descriptive metadata to [dataset filtering](../review-
 
 ## Verification
 
-Inspect the assistant, decision, release and escalation views for both controls. Check the admin filter against the examples above during implementation. No runtime tests yet.
+Inspect the assistant, decision, release and escalation views for both controls. Check the admin filter against the examples above during implementation.
 
 ## Open questions and decisions
 
 Maximum labels per case, team versus global reuse, and governance of the shared vocabulary remain open.
+
+## Version 0 status
+
+Staff can add reusable case metadata. Access tests verified both staff roles and broker isolation. See the [backend verification report](../version-zero/README.md).

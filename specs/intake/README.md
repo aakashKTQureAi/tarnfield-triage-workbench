@@ -28,8 +28,12 @@ Agents prepare an application and broker schedule for review. Flag [building val
 
 In the broker portal, act as a broker and upload a PDF, an Excel schedule and a scan together. Recheck and submit the draft, then switch to staff review. Verify all three belong to one case assigned to A. Submit a separate draft through the portal and verify the new case goes to B in an A/B/C rotation. Confirm that each panel view contains only that submission’s evidence and offers no queue or manual assignment controls.
 
-Use synthetic PDFs, spreadsheets and a scan. Compare the displayed values with the originals, including conflicting values and claims issued 90 and 91 days ago. No implementation has been tested.
+Use synthetic PDFs, spreadsheets and a scan. Compare the displayed values with the originals, including conflicting values and claims issued 90 and 91 days ago.
 
 ## System impact and open questions
 
 See the [system diagram](../../system.excalidraw). The MVP uses [round robin](../assignment/README.md) for new cases. The portal follow-up keeps replies on the existing case. Tarnfield’s actual assignment method is unknown. How should assistants record the resolution of each flag?
+
+## Version 0 status
+
+The backend reads bounded document content and source references. Real OCR quality requires provider testing. Scanned documents without vision are flagged. See the [backend verification report](../version-zero/README.md).

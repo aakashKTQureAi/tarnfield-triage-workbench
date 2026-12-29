@@ -20,8 +20,12 @@ The portal is the only intake channel. After [sign-in](../broker-authentication/
 
 ## System impact and verification plan
 
-Follow the [workflow](../../workflow.excalidraw). Inspect broker screens and returned data before and after recheck for private underwriting information. Under the [assignment rule](../assignment/README.md), verify no turn during drafting and one on submission. Submit a second portal draft and verify it receives the next turn. No implementation has been tested.
+Follow the [workflow](../../workflow.excalidraw). Inspect broker screens and returned data before and after recheck for private underwriting information. Under the [assignment rule](../assignment/README.md), verify no turn during drafting and one on submission. Submit a second portal draft and verify it receives the next turn.
 
 ## Open questions
 
 How should the portal present multiple warnings for the same document?
+
+## Version 0 status
+
+File bytes and versions are stored in PostgreSQL. Tests verified Excel upload and replacement, image and PDF detection and malformed file rejection. See the [backend verification report](../version-zero/README.md).

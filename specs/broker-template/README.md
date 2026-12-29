@@ -50,8 +50,12 @@ Assume all unrelated requirements are met.
 
 ## Verification plan
 
-Run the examples with synthetic drafts. Check that blocked attempts consume no rotation turn, a successful submission consumes one, and the underwriter sees all warnings before assistant review. Compare the broker and staff views for private data. No implementation has been tested.
+Run the examples with synthetic drafts. Check that blocked attempts consume no rotation turn, a successful submission consumes one, and the underwriter sees all warnings before assistant review. Compare the broker and staff views for private data.
 
 ## Open questions
 
 Which exposure measure applies to each type of operation? Which warnings warrant a follow-up request?
+
+## Version 0 status
+
+The submission checks validate required coverage fields and include an optional additional-building schedule. Combined values affect authority. Automatic row-by-row building matching remains limited. See the [backend verification report](../version-zero/README.md).

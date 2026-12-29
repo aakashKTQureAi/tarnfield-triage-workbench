@@ -24,8 +24,12 @@ Given two documents for the same building, the panel flags **Building value mism
 
 ## System impact and verification plan
 
-Follow the [clarification loop](../../workflow.excalidraw) with the example above in a portal draft. For post-submission testing, use a case where staff discover the mismatch during review. Reverse the file order and verify neither source wins automatically. Simulate a reply confirming $3M and check that the original evidence and case owner remain intact. Repeat with equal values and expect no mismatch. No implementation has been tested.
+Follow the [clarification loop](../../workflow.excalidraw) with the example above in a portal draft. For post-submission testing, use a case where staff discover the mismatch during review. Reverse the file order and verify neither source wins automatically. Simulate a reply confirming $3M and check that the original evidence and case owner remain intact. Repeat with equal values and expect no mismatch.
 
 ## Open questions
 
 How should the assistant draft the clarification request? Is approval required, and if so, who approves it?
+
+## Version 0 status
+
+Tests covered provisional values, confirmation, conflicting entered values and replacement. Match documents manually for complex multi-location schedules. See the [backend verification report](../version-zero/README.md).

@@ -21,8 +21,12 @@ On final [broker portal submission](../broker-upload/README.md), advance the rot
 
 ## System impact and verification plan
 
-The [workflow](../../workflow.excalidraw) places assignment after portal submission and before preparation. Submit four portal cases with three underwriters. Insert a broker reply between cases two and three and confirm case three still goes to C. Include a $12M risk assigned to a standard underwriter and a guide exception below $10M. Verify senior quote authority for the first and mandatory referral for the second. No implementation has been tested.
+The [workflow](../../workflow.excalidraw) places assignment after portal submission and before preparation. Submit four portal cases with three underwriters. Insert a broker reply between cases two and three and confirm case three still goes to C. Include a $12M risk assigned to a standard underwriter and a guide exception below $10M. Verify senior quote authority for the first and mandatory referral for the second.
 
 ## Open questions
 
 Tarnfield’s actual distribution method is unknown. How should the rotation handle absences, roster changes or an empty roster?
+
+## Version 0 status
+
+PostgreSQL serializes new assignments. The integration test confirmed two successive cases rotate across two active underwriters. Clarification does not allocate another turn. See the [backend verification report](../version-zero/README.md).

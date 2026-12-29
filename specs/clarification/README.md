@@ -28,8 +28,12 @@ Use synthetic cases with rotation A, B, C and no intervening submissions.
 
 ## Verification plan
 
-Verify all nine stages appear on C1 in order. Retrieve original files and both revisions. Confirm A still owns C1 and the next new case goes to B. Verify edits and deletions are denied even for System Admin. Corrections append a linked event with actor, time and reason. No implementation has been tested.
+Verify all nine stages appear on C1 in order. Retrieve original files and both revisions. Confirm A still owns C1 and the next new case goes to B. Verify edits and deletions are denied even for System Admin. Corrections append a linked event with actor, time and reason.
 
 ## Open questions
 
 How should the timeline group repeated exchanges? Export and audit scope selection remain open.
+
+## Version 0 status
+
+Integration checks exercised question, reply, reassessment, verification and referral against a single submission ID. See the [backend verification report](../version-zero/README.md).
