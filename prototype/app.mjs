@@ -174,6 +174,7 @@ function log(title,detail='',visible=false,actor=roles[role]) {
 }
 /** @main Reset all local demo state for the selected scenario. No inputs or return. */
 function reset() {
+  seen.clear()
   state=sample($('#scenario').selectedIndex)
   Object.assign(state,{offer:state.coverage,premium:'$8,400',limit:'$3M',deductible:'$5,000',conditions:'None',source:'Schedule · row 8',limits:'$1M / $2M',sales:'$850,000'})
   role=0;tab=false;feedback=''
@@ -191,6 +192,7 @@ function render() {
   $('#roles').innerHTML=''
   for(const [i,name] of roles.entries()) $('#roles').innerHTML+=button(`<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[i]}"/></svg>${name}`,'role'+i,i===role?'active':'')
   $('#role').textContent=roles[role]
+  $('#alerts').innerHTML=role===1||role===2?alerts():''
   const title=role===4?'Administration':role===0&&s.status==='Draft'?'Prepare a submission':esc(s.name)
   const lead=`<div class="row lead"><div><small>${role===4?'System settings':'Submission　/　'+s.id}</small><h1>${title}</h1></div>${role===4?'':`<span class="badge">${s.status}</span>`}</div>`
   let body=''
@@ -274,6 +276,11 @@ function click(event) {
   const a=event.target.closest('button')?.dataset.action
   if(!a) return
   if(a.startsWith('role')) {role=Number(a.slice(4));window.scrollTo(0,0);$('#notice').textContent=''}
+  if(a.startsWith('alert-')){
+    seen.add(role+'-'+a.slice(6))
+    screen.scrollIntoView()
+    return render()
+  }
   if(a==='access'||a==='dataset') tab=a==='dataset'
   if(a.startsWith('preview')) {const u=staff[a.slice(7)];u.preview=!u.preview}
   if(a.startsWith('signup')) {const u=staff[a.slice(6)];if(u.invited){u.invited=false;notify('Signup simulated. Awaiting admin approval.')}}
@@ -302,6 +309,23 @@ function change({target:t}) {
     if(k==='coverage') state.value=sample(state.n).value
   }else return
   render()
+}
+const seen=new Set()
+/** @helper Render the current staff role's notifications from local events and read markers. No arguments. Returns button and inbox HTML. */
+function alerts() {
+  const titles=role===1?{'Reply received':'Broker replied'}:{Assigned:'New submission assigned',Reassessment:'Assistant review complete'}
+  if(role===1&&state.n===0) titles.Assigned='Missing claims report needs review'
+  let rows='', count=0
+  for(const [i,e] of state.history.entries()){
+    const text=role===2&&e.title.startsWith('Refer to ')?e.title+' · review requested':titles[e.title]
+    if(!text) continue
+    const unread=!seen.has(role+'-'+i)
+    if(unread) count++
+    rows=button(`${unread?'● ':''}${text}<p>${state.id} · ${esc(state.name)} · ${e.time}</p>`,'alert-'+i)+rows
+  }
+  return `<details class="menu"><summary aria-label="Notifications, ${count} unread">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 20q2 3 4 0M12 2v1"/></svg>
+    ${count?`<b>${count}</b>`:''}</summary><div class="popup"><h2>Notifications</h2>${rows||'<p>No notifications yet.</p>'}</div></details>`
 }
 for(const scenario of scenarios) $('#scenario').add(new Option(scenario))
 $('#scenario').onchange=reset

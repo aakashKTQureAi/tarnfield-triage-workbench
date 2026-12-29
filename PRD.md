@@ -74,6 +74,8 @@ Once both email and mobile are verified, the broker immediately receives Broker 
 
 **Escalation reviews.** On the shared case, each review gets a separate visible row with reviewer, authority level, time, decision or referral destination, rationale and notes, and any evidence references or documents added. Even a higher authority cannot edit, delete or add comments to another reviewer’s row. Retain every entry on the append-only timeline. Mark the current authorized outcome separately from earlier referrals.
 
+**Staff notifications.** Underwriters and underwriting assistants have a [notification bell](specs/staff-notifications/README.md) for newly assigned work and relevant case updates. It is separate from broker alerts.
+
 ### Auditor case review
 
 The Auditor role is confirmed. Under the [proposed permissions](specs/auditor/README.md), a System Admin grants read-only access to cases within an assigned audit scope. Auditors could reconstruct the evidence available at decision time, model recommendation or abstention, human decision and rationale, and whether the outcome was released to the broker. They could not edit cases, make decisions, send outcomes or change access. Export and the method for defining audit scope remain open.
