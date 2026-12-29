@@ -24,6 +24,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Broker submission template](specs/broker-template/README.md)
 - [Broker upload and draft review](specs/broker-upload/README.md)
 - [Broker notifications](specs/notifications/README.md)
+- [Broker outcome release](specs/broker-outcome/README.md)
 - [Broker case status](specs/broker-status/README.md)
 - [Round-robin assignment](specs/assignment/README.md)
 - [Submission intake and review readiness](specs/intake/README.md)
@@ -151,7 +152,13 @@ Sampling cases that bypass assistant review, testing candidate thresholds offlin
 
 ### Broker case status
 
-Brokers must see when their own cases are assigned and how they progress. The [agreed POC timeline](specs/broker-status/README.md) is Submitted → Assigned → Under review → Decision made. When staff ask the broker a question, the case shows **Action needed**. The broker’s reply returns it to **Under review**. Keep staff notes, assessments, rules and recommendations private. The POC does not assume permission to disclose staff names or decision outcomes.
+Brokers must see when their own cases are assigned and how they progress. The [agreed POC timeline](specs/broker-status/README.md) is Submitted → Assigned → Under review → Decision made. When staff ask the broker a question, the case shows **Action needed**. The broker’s reply returns it to **Under review**. Keep staff notes, assessments, rules and recommendations private. Staff names remain private. During referral or escalation the broker sees **Under review**.
+
+### Broker outcome release
+
+The project owner approved a separate [release step](specs/broker-outcome/README.md). Once an authorized underwriter records a final quote or decline, the broker sees **Decision made** without the outcome. The underwriter reviews the broker-facing message and explicitly clicks **Send**. Only then can that broker see the reviewed message and outcome on their own case. The timeline stays at **Decision made**.
+
+The message must keep internal reasoning and evidence private. Final notification channels remain open. Automatic drafting is not required.
 
 ### Broker notifications
 
@@ -169,7 +176,7 @@ The project owner chose a side-by-side comparison in the single-case panel. For 
 
 Solid green shapes show confirmed practices and requirements. Dashed blue shapes show the POC design, including outbound alerts and same-case portal replies. The sequence is a draft. In particular, the team still needs to decide which warnings need staff follow-up and what the policy system should receive.
 
-![Broker signup, login, draft checks, submission blockers, warnings, round-robin assignment, assistant flags, evidence confidence and guideline fit, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, audit record and proposed policy handoff](workflow.svg)
+![Broker signup, login, draft checks, submission blockers, warnings, round-robin assignment, assistant flags, evidence confidence and guideline fit, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, broker outcome release, audit record and proposed policy handoff](workflow.svg)
 
 ## Client discovery
 

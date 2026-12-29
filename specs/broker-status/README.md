@@ -8,7 +8,7 @@ Brokers need to know whether their submission has been assigned, how it is progr
 
 ## Scope and agreed behavior
 
-Show progress only for the [signed-in broker](../broker-authentication/README.md)’s own cases. Keep evidence confidence, guideline fit, underwriting rules, risk assessments, recommendations and internal notes out of broker screens and responses. Omit staff names and decision outcomes pending an explicit disclosure decision.
+Show progress only for the [signed-in broker](../broker-authentication/README.md)’s own cases. Keep evidence confidence, guideline fit, underwriting rules, risk assessments, recommendations and internal notes out of broker screens and responses. Keep staff names private. Only the [reviewed and sent message](../broker-outcome/README.md) reveals a final outcome.
 
 | Event | Broker status |
 | --- | --- |
@@ -17,7 +17,9 @@ Show progress only for the [signed-in broker](../broker-authentication/README.md
 | Staff begin review | Under review |
 | Assistant flags a request and triggers [both alerts](../notifications/README.md) | Action needed |
 | Broker replies on the same case | Under review |
-| Human records a decision | Decision made |
+| Underwriter refers the case for escalation | Under review |
+| Authorized underwriter records a final quote or decline | Decision made · Outcome hidden |
+| Underwriter reviews the message and clicks Send | Decision made · Released message visible to the case’s broker |
 
 ## Acceptance criteria
 
@@ -31,4 +33,4 @@ Follow the [workflow](../../workflow.excalidraw) with two brokers and separate c
 
 ## Open questions
 
-What should a broker see while a referred case awaits further review? Should any names or outcomes ever be disclosed?
+Which channels should notify the broker about a released outcome?

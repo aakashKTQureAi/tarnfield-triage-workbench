@@ -26,6 +26,10 @@ The project owner requires a free-text comment for any final outcome different f
 
 Record a challenge independently of the final choice so a contested recommendation later upheld still enters the [review dataset](../review-dataset/README.md). When the model cannot recommend, show an explicit abstention and allow an authorized human to decide with rationale. An abstention is distinct from unavailable guideline fit.
 
+## Broker communication
+
+Recording a final quote or decline leaves the outcome private. The authorized underwriter reviews the [broker-facing message](../broker-outcome/README.md) and explicitly clicks **Send** to release it. Closing the panel or saving a decision cannot release it. A referral stays Under review and has no final message to send. Internal LLM explanations and override comments remain private.
+
 ## Behavior and acceptance examples
 
 1. Open a direct case with no assistant findings. Show the available evidence, both signals and model advice without implying an assistant cleared the case. Model output alone cannot set the broker status to Decision made.

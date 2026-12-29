@@ -1,0 +1,30 @@
+# Broker outcome release
+
+[Approved POC decision](../../PRD.md#broker-outcome-release) · Project owner direction
+
+## User need
+
+The underwriter needs to review exactly what the broker will see. The broker needs timely [case progress](../broker-status/README.md) without premature disclosure.
+
+## Agreed behavior
+
+Only an [authorized underwriter](../access/README.md) can release a final human quote or decline. Recording the decision in the [decision panel](../decision-panel/README.md) updates the generic status to **Decision made**. Keep the outcome and unsent message out of broker screens, response data and alerts.
+
+The underwriter reviews the broker-facing message against the final decision and clicks **Send**. Release only that reviewed message and outcome to the broker who owns the case. Keep internal notes, model advice, scores, evidence, assistant findings and override rationale private.
+
+A referral remains **Under review** during escalation. A recommendation, referral, decision save or policy handoff cannot release an outcome. The same release rule applies to a later authorized quote or decline after escalation.
+
+## Acceptance examples
+
+| Scenario | Expected broker experience |
+| --- | --- |
+| Final quote saved, message reviewed, panel closed without Send | Decision made. Neither the quote nor unsent text is visible, including after refresh. |
+| Underwriter reviews a decline and clicks Send | Decision made. The owning broker sees the reviewed decline. A second broker cannot access it. |
+| Guide exception requires referral despite model advice to quote | Under review throughout escalation. No final outcome is available to send. |
+| Senior underwriter later records a permitted quote | Decision made without quote details until that underwriter reviews the message and clicks Send. |
+
+## Verification plan and open questions
+
+Repeat the before-and-after checks for both outcomes using synthetic cases and no external delivery. Check broker-visible responses and direct case links. Verify an assistant or admin without underwriting authority cannot release a message. Compare the [proposed audit events](../audit/README.md) with the decision and release steps in the [workflow](../../workflow.excalidraw). No implementation has been tested.
+
+Which channels should notify brokers after release? How should the message be composed? Automatic draft generation is outside the confirmed requirements.

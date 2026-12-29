@@ -14,6 +14,10 @@ For [scoring feedback](../scoring-feedback/README.md), distinguish the initial e
 
 Keep the underwriter’s free-text rationale verbatim. For a contested case, retain the challenge even if the final outcome agrees with the recommendation. Preserve an explicit abstention when applicable. Link the [review example](../review-dataset/README.md) to the evidence and decision record. AI-derived feedback must never replace the original comment.
 
+## Proposed release audit
+
+Record the human decision time separately from the [broker release](../broker-outcome/README.md). Capture the sender, release time and exact reviewed message when sent. An unsent decision has no release timestamp. A referral records the human action without a final outcome release. Do not treat a policy-system handoff as a broker send.
+
 ## Acceptance criteria
 
 - Given a sampled submission, a reviewer can reconstruct the information used, recommendation, person, outcome and reason.

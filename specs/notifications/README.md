@@ -12,6 +12,8 @@ At [final submission](../broker-template/README.md), reuse the broker’s [verif
 
 Both channels are outbound only. The broker reads the question and replies in the portal on the same case. Restore Under review and preserve the owner, original evidence and reply. No extra rotation turn is consumed. The [retired email intake](../simulated-email/README.md) remains out of scope.
 
+These channels apply to clarification requests only. [Final outcome release](../broker-outcome/README.md) requires explicit underwriter action. Its notification channels remain open.
+
 ## Proposed alert and preferences
 
 Use a minimal alert such as “Action needed on your submission. Sign in to the broker portal to respond.” Include a link to the case that requires authentication and an ownership check even after login. Keep documents, disputed values, internal notes, evidence confidence, guideline fit, rules, risk assessments, recommendations and outcomes out of the alert.
