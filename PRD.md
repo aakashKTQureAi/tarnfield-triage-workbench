@@ -122,6 +122,8 @@ Reuse the verified profile contacts at submission. A verified mobile number alon
 
 **Submission category.** Brokers can choose a category when submitting. Always offer **Other** when none fits. This field is independent of coverage and private staff labels. The category list, required status and whether Other needs explanatory text remain open. No new submission checks apply.
 
+Additional buildings use [separate editable rows](specs/broker-upload/README.md) with live validation and optional contents value.
+
 The project owner approved these [POC template rules](specs/broker-template/README.md). Tarnfield supplied no fixed required-field checklist. Broker-confirmed extracted data satisfies the corresponding field without retyping.
 
 | Stage | Broker information |
