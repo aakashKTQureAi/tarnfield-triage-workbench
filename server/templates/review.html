@@ -1,0 +1,25 @@
+<article><div class="row"><h2>Internal assessment</h2><small>{{s.mode}}</small></div>
+<div class="pair"><div>Evidence confidence<strong>{{s.confidence if s.confidence!=none else 'Unavailable'}}</strong>
+{% if s.confidence!=none %}<progress max="1" value="{{s.confidence}}"></progress>{% endif %}</div><div>Guideline fit<strong>{{s.fit if s.fit!=none else 'Unavailable'}}</strong></div></div>
+<h3>Advisory · {{s.advice}}</h3><p>{{s.reason}}</p>
+{% for warning in s.warnings %}<div class="warn">{{warning}}</div>{% endfor %}
+{% if s.finding %}<h3>Assistant findings</h3><p>{{s.finding}}</p>{% endif %}
+{% for entry in s.dialog %}<div class="line"><b>{{entry.kind}}</b><p>{{entry.note}}</p></div>{% endfor %}</article>
+{% if s.review_needed and u.role=='Assistant' and s.stage=='Under review' %}
+<article><h2>Verify evidence</h2><form method="post" action="/" class="stack" enctype="multipart/form-data">{{key()}}
+<label>Broker question or internal finding<textarea name="note" required></textarea></label>
+{{upload('Supporting evidence for verification')}}
+<button name="op" value="ask">Request broker details</button>
+<button name="op" value="verify" class="primary">Verify and return to underwriter</button></form></article>
+{% elif s.review_needed %}<article>Waiting for {{'broker reply' if s.stage=='Action needed' else 'assistant verification'}}.</article>
+{% elif s.stage=='Under review' and u.role==tiers[s.level] %}{% include 'decision.html' %}{% endif %}
+{% for r in s.reviews %}<article><small>{{r.tier}} · {{r.actor}} · {{r.time[:16]}}</small>
+<h2>{{r.choice}} {{'→ '+r.destination if r.destination else '· Current decision'}}</h2><p>{{r.reason}}</p><p>Evidence · {{r.evidence}}</p>
+{% for file in s.files if file.id in r.files %}<a href="/evidence/{{file.id}}" target="_blank" rel="noopener">v{{file.version}} · {{file.name}}</a> {% endfor %}
+{% for k,v in r.terms.items() %}<p>{{k|title}} · {{v}}</p>{% endfor %}</article>{% endfor %}
+{% if s.sent %}<article><h2>Released to broker</h2><p>{{s.sent}}</p></article>
+{% elif s.stage=='Decision made' and u.email==s.reviews[-1].actor %}
+<article><h2>Review before release</h2><p>The broker can see only the status until you send.</p>
+<form action="/" method="post" class="stack">{{key()}}
+<label>Message to broker<textarea name="message" required>{{s.reviews[-1].choice}}. {% for k,v in s.reviews[-1].terms.items() %}{{k|title}}: {{v}}. {% endfor %}</textarea></label>
+<button name="op" value="send" class="primary">Send to broker</button></form></article>{% endif %}

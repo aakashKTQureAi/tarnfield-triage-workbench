@@ -1,0 +1,13 @@
+<article><h2>{{u.role}} decision</h2>
+<p>Total insured value · {{'${:,}'.format(s.total)}} · {{'Mandatory referral' if required_tier>s.level else 'Within authority'}}</p>
+<form class="stack" method="post" action="/" enctype="multipart/form-data">{{key()}}
+<label>Human decision<select name="choice">
+{% if required_tier<=s.level %}<option>Quote</option><option>Decline</option>{% endif %}
+{% if s.level<2 %}<option value="Refer">Refer to {{tiers[[s.level+1,required_tier]|max]}}</option>{% endif %}
+</select></label>
+<fieldset data-choice class="fields">{{field('coverage','Offered coverage')}}{{field('premium','Premium')}}{{field('limits','Limits')}}
+{{field('deductible','Deductible')}}{{field('conditions','Conditions')}}</fieldset>
+<label>What did you verify and why is this decision justified?<textarea required name="reason"></textarea></label>
+{{field('source','Evidence references')}}{{upload('Additional evidence')}}
+<label class="choice"><input type="checkbox" name="contest">Recommendation contested during review</label>
+<button name="op" value="decision" class="primary">Record decision</button></form></article>
