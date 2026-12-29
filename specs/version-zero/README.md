@@ -32,4 +32,4 @@ See the [runbook](../../README.md), [architecture](../../system.excalidraw) and 
 
 ## Tested locally
 
-The local test launcher passed 29 Python checks and mypy. An isolated Chrome run created Excel evidence, escalated a $12M case, released the senior quote and read it from the broker account. Eight prototype checks passed separately. Provider tests use mocks. The real AI API, notifications, hosted database and insurer API have no verified delivery in this build. Owner testing is pending.
+The local test launcher passed 31 Python checks and mypy. An isolated Chrome run created Excel evidence, escalated a $12M case, released the senior quote and read it from the broker account. Eight prototype checks passed separately. Provider tests use mocks. The real AI API, notifications, hosted database and insurer API have no verified delivery in this build. Owner testing is pending.

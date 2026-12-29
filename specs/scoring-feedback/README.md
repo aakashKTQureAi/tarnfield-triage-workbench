@@ -31,8 +31,12 @@ AI extracts what the underwriter verified and why they justified an override fro
 - Under the proposal, a case with sufficient evidence and 0.5 fit has a corrected building value and a mandatory referral. Verify the original signals, source correction and human rationale remain distinguishable.
 - An unflagged case with sufficient evidence and 0.9 fit would go directly to underwriting. Verify its decision is available without fabricating assistant feedback or treating the outcome as a fit label.
 - When an assistant supplies a missing schedule, preserve the initial unavailable fit separately from any later assessment. Never replace it with zero.
-- Repeat the boundary examples after recording feedback. Confirm routing stays unchanged. No implementation has been tested.
+- Repeat the boundary examples after recording feedback. Confirm routing stays unchanged.
 
 ## Open questions
 
 Which evidence cutoff should be evaluated? What evidence establishes an error? Who would review candidate changes?
+
+## Version 0 status
+
+The original comment is preserved. Optional feedback text is separate. The offline baseline records selected outcome term frequencies. Historical agreement is a diagnostic, not an independent accuracy claim. See the [backend verification report](../version-zero/README.md).

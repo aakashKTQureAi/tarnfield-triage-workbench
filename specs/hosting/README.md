@@ -37,3 +37,7 @@ Design only. Check health and run periodic end-to-end smoke tests through the fi
 ## Open questions and decisions
 
 Confirm dates, spending authorization, usage assumptions and any separate worker or messaging costs before provisioning.
+
+## Version 0 status
+
+The local launcher and manual deployment workflow are available. No hosted app, paid plan or provider readiness has been verified. See the [backend verification report](../version-zero/README.md).

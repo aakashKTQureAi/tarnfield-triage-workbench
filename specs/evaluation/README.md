@@ -25,4 +25,8 @@ Use internal synthetic fixtures for development and regression checks only. Vary
 
 ## Boundaries
 
-[Optional insurer evaluation](../insurer-onboarding/README.md) measures model performance on authorized historical data. POC evaluation exercises the live product workflow using synthetic cases and requires no training or model changes. No implementation has been tested.
+[Optional insurer evaluation](../insurer-onboarding/README.md) measures model performance on authorized historical data. POC evaluation exercises the live product workflow using synthetic cases and requires no training or model changes.
+
+## Version 0 status
+
+Four local examples generate files and call the regular intake path. Independent uploads use the same parser. The synthetic cases are voluntary. See the [backend verification report](../version-zero/README.md).

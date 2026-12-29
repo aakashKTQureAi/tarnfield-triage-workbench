@@ -53,4 +53,8 @@ Confirmed controls include date filtering, individual multi-select and Select al
 
 ## System impact and open questions
 
-See the [system diagram](../../system.excalidraw). How should staff record a challenge that ends in agreement? Which permission grants and retention periods should apply? No implementation has been tested.
+See the [system diagram](../../system.excalidraw). How should staff record a challenge that ends in agreement? Which permission grants and retention periods should apply?
+
+## Version 0 status
+
+Admin approval, label filtering and rechecking eligibility before training passed database tests. The first version displays all matching rows together. See the [backend verification report](../version-zero/README.md).

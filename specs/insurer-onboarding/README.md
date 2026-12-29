@@ -46,4 +46,8 @@ Use de-identified sample cases for the demo. Keep unmatched records out of evalu
 
 ## System impact and open questions
 
-See [offline scoring evaluation](../scoring-feedback/README.md) and the [system diagram](../../system.excalidraw). Which training method should be supported? Which [role permissions](../access/README.md) authorize dataset access, training, evaluation and approval of changes? Which historical guide versions and corrections are available? What validation criteria would justify adoption? No implementation has been tested.
+See [offline scoring evaluation](../scoring-feedback/README.md) and the [system diagram](../../system.excalidraw). Which training method should be supported? Which [role permissions](../access/README.md) authorize dataset access, training, evaluation and approval of changes? Which historical guide versions and corrections are available? What validation criteria would justify adoption?
+
+## Version 0 status
+
+The admin import test uploaded an authorized historical workbook and verified that the new example required explicit approval before selection. See the [backend verification report](../version-zero/README.md).
