@@ -65,6 +65,12 @@ Only Send for a final quote or decline starts the [policy handoff](../policy-han
 - Verify a referral needs a reason and destination. Accept an authority-derived destination only with a human decision. During escalation the broker sees Under review.
 - Test both advice and abstention. Verify the acting underwriter, decision time and original model response are captured automatically.
 
+## Evidence confidence display
+
+On assistant review, underwriter decision and release screens, keep the numeric evidence confidence beside a static horizontal meter. Fill the track in proportion to the 0–1 value. Keep guideline fit separate and both signals private from brokers.
+
+Check that 0.62 fills 62% and 0.93 fills 93%. Zero shows 0.00 with an empty track and 1.00 fills the track. Missing confidence shows “Unavailable” with no number or track.
+
 ## Verification plan and system impact
 
 Use synthetic cases to exercise all three recommendations. Check exact quote limits and one dollar above each. Reconstruct the evidence, advice, decision, decision-maker and separate reasons from the [audit record](../audit/README.md). Verify broker views and alerts exclude internal recommendations, scores and notes. See the [workflow](../../workflow.excalidraw). No implementation has been tested.

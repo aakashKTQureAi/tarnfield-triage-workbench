@@ -10,6 +10,8 @@
 <text x="68" y="254" font-family="Arial,sans-serif" font-size="17" fill="#555555">INTERNAL ONLY     /     MODEL SIGNALS</text>
 <text x="68" y="294" font-family="Arial,sans-serif" font-size="20" fill="#202020">Evidence confidence</text>
 <text x="68" y="334" font-family="Arial,sans-serif" font-size="29" fill="#202020">0.62</text>
+<rect x="155" y="315" width="200" height="13" fill="#ffffff" stroke="#555555" stroke-dasharray="none"/>
+<rect x="155" y="315" width="124" height="13" fill="#202020" stroke="#202020" stroke-dasharray="none"/>
 <text x="426" y="294" font-family="Arial,sans-serif" font-size="20" fill="#202020">Guideline fit</text>
 <text x="426" y="334" font-family="Arial,sans-serif" font-size="29" fill="#202020">Unavailable</text>
 <text x="770" y="294" font-family="Arial,sans-serif" font-size="20" fill="#202020">Review status</text>
