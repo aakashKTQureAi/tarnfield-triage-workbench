@@ -193,3 +193,49 @@ function render() {
   else body=`<div class="grid"><div>${signals()}${role===1?assistant():decision()}${reviews()}</div><div>${evidence()}</div></div>`
   screen.innerHTML=lead+body
 }
+/** @helper Record a completed decision form, preserving prior rows and evidence. Returns nothing. */
+function record(data) {
+  const s=state, actor=levels[s.level]+' · '+['A. Reed','S. Chen','J. Park'][s.level]
+  const next=Math.max(tier(s),s.level+1)
+  const destination=data.choice==='Refer'?levels[next]:''
+  const terms=data.choice==='Quote'?`${data.offer} · Premium ${data.premium} · Limit ${data.limit} · Deductible ${data.deductible} · Conditions: ${data.conditions}`:''
+  const original=advice(s)
+  log(data.choice+(destination?' to '+destination:''),`Model: ${original}. ${data.reason} · ${data.source} ${terms}`,false,actor)
+  s.reviews.push({...data,terms,destination,actor,time:s.history.at(-1).time})
+  if(data.choice!==original) examples.unshift({id:s.id,date:new Date().toLocaleDateString('sv-SE'),auto:'Contested · Override',choice:data.choice,tags:[...s.labels],status:'Unreviewed'})
+  if(destination){
+    s.level=next; s.choice='Quote'; s.reason=''; s.source=''
+    notify('Referral recorded. Now viewing the '+destination+' review.')
+  } else {
+    s.final=data.choice; s.status='Decision made'
+    log(s.status,'Awaiting release',true,'Workbench')
+  }
+}
+/** @main Process a valid form submission event locally. Reject blank text or inverted dates. No return value. */
+function submit(event) {
+  event.preventDefault()
+  const s=state, form=event.target, data=Object.fromEntries(new FormData(form))
+  for(const input of form.elements) if(input.required&&!input.value.trim()) return notify('Please enter a value.')
+  switch(form.id){
+    case 'draft':
+      Object.assign(s,data);s.value=s.coverage==='General liability'?0:Number(s.value)
+      s.offer=s.coverage;s.limit=s.value?'$'+s.value+'M':s.limits
+      log('Submitted',s.files.join(', '),true)
+      log('Assigned','An underwriter has been assigned.',true,'Workbench')
+      s.status='Under review';log(s.status,'Evidence checks in progress.',true,'Workbench')
+      log('Initial assessment',advice(s)+' · '+(s.claims?'Claims report present':'Claims history missing'),false,'Simulated AI')
+      notify(s.n===0?'Next role · Underwriting assistant':'Next role · Underwriter');break
+    case 'assistant':
+      if(s.claims){s.finding=data.note;s.verified=true;log('Evidence verified',data.note);notify('Next role · Underwriter')}
+      else {s.status='Action needed';s.question=data.note;log(s.status,s.question,true,'Underwriting team');notify('Next role · Broker')}
+      break
+    case 'reply':
+      s.claims=true;s.files.push('Claims-history.pdf');s.reply=data.answer;s.status='Under review'
+      log('Reply received',s.reply+' · Claims-history.pdf (v2)',true);notify('Next role · Underwriting assistant');break
+    case 'decision':record(data);break
+    case 'release':
+      s.sent=data.message;log('Outcome released',s.sent,true,'Underwriting team');log('Policy handoff','Simulated confirmation');notify('Released to sample broker');break
+    default: manage(form.id,data)
+  }
+  render()
+}
