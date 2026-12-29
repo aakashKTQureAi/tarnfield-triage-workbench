@@ -1,0 +1,47 @@
+name: Version 0 backend
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Request deployment of this tested commit to the configured Render service
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:disposable@localhost:5432/postgres
+      LOCAL_DEMO: "1"
+      ENABLE_AI: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m mypy --ignore-missing-imports server
+      - run: python -m pytest -q tests
+      - run: npm install --no-save --ignore-scripts playwright-core@1.66.1
+      - name: Browser submission and release
+        run: |
+          DATABASE_URL="$TEST_DATABASE_URL" python -m uvicorn server.main:app --port 8767 --no-access-log &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:8767/ >/dev/null
+          node --test tests/backend-browser.js
