@@ -41,3 +41,13 @@ def test_documents():
     s.update(stage="Draft",level=0)
     assess(s)
     assert s["flagged"] and s["confirmed"]==3000000 and s["fit"] is None
+
+def test_multiple_buildings():
+    """@main Verify additional contents affect authority. Reject malformed values. No input or persistence."""
+    from server.intake import schedule
+    with pytest.raises(HTTPException):
+        schedule("invalid")
+    s=dict(agency="X",address="A",locations="A",operations="Shop",whatsapp="yes",coverage="Property",
+           building="1000000",files=[],exception=False,additional_buildings=schedule("Main St | Shop | 9000000 | 1"))
+    validate(s,{})
+    assert s["total"]==10000001 and next_tier(s)==1

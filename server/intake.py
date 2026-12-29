@@ -1,7 +1,7 @@
 from datetime import date
 from .db import Row,require
 
-FIELDS="name coverage start category agency address locations operations building contents limits aggregate exposure contact notes whatsapp".split()
+FIELDS="name coverage start category agency address locations operations building contents limits aggregate exposure contact notes whatsapp additional trade carrier preferred".split()
 
 def dollars(value:str) -> int:
     """@helper Convert a whole-dollar field to a bounded integer. Missing or invalid values return zero."""
@@ -16,7 +16,7 @@ def details(s:Row,f:Row) -> None:
     except ValueError:
         require(False,"Enter a valid requested start date",422)
     s.update({k:f.get(k,"") for k in FIELDS})
-    s["exception_requested"]=f.get("exception_requested")=="yes"
+    s["additional_buildings"]=schedule(s["additional"]) if s["coverage"]!="General liability" else []
 
 def values(s:Row) -> list[Row]:
     """@helper Return active sourced building amounts from the broker files in a case."""
@@ -37,4 +37,17 @@ def validate(s:Row,f:Row) -> None:
         if amounts and amounts!={entered}:
             require(f.get("confirmed")==str(entered),"Confirm the correct building value after reviewing both sources",422)
         s["confirmed"]=entered
-        s["total"]=entered+dollars(s.get("contents",""))
+        extra=sum(x["building"]+x["contents"] for x in s.get("additional_buildings",[]))
+        s["total"]=entered+dollars(s.get("contents",""))+extra
+
+def schedule(text:str) -> list[Row]:
+    """@helper Validate optional additional building rows. Return normalized locations and values or a row-specific error."""
+    buildings=[]
+    for i,line in enumerate(text.splitlines(),1):
+        if not line.strip():
+            continue
+        parts=[p.strip() for p in line.split("|")]
+        require(len(parts)==4 and all(parts[:2]) and dollars(parts[2]) and (not parts[3] or dollars(parts[3])),
+                f"Additional building {i} needs address | use | value | contents (blank if none)",422)
+        buildings.append({"address":parts[0],"use":parts[1],"building":dollars(parts[2]),"contents":dollars(parts[3])})
+    return buildings
