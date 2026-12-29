@@ -44,6 +44,10 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Policy system handoff](specs/policy-handoff/README.md)
 - [Decision evidence and policy handoff](specs/audit/README.md)
 
+## Interactive prototype
+
+The project owner chose a [runnable UI walkthrough](specs/interactive-prototype/README.md) across all five roles as the first review step. Use browser-only synthetic scenarios and simulated actions. Defer backend work until the owner tests and approves the UI. The service stack below remains planned. CI should test changes on main and package a reviewable site. Public deployment requires separate setup and approval.
+
 ## Provisional MVP decision
 
 The [broker portal](specs/broker-upload/README.md) is the only POC intake channel. Brokers upload PDFs, Excel files and scans, review missing documents and conflicting values with their sources, then correct and recheck their draft. Underwriting rules, risk assessments and recommendations stay private.

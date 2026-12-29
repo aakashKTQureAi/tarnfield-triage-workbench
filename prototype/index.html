@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarnfield · Submission workbench</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<aside>
+  <header><svg viewBox="0 0 40 40" width="36" aria-hidden="true"><path fill="#70e2c3" d="M2 4h36v9H2zm0 13h16v19L8 26v-1H2zm20 0h16v8h-6L22 36z"/></svg>Tarnfield</header>
+  <small>Workspace</small><nav id="roles"></nav>
+  <div class="sandbox"><small>Test scenario</small>
+    <select id="scenario" aria-label="Test scenario"></select>
+    <button id="reset">↻　Reset scenario</button>
+    <p>Local simulation · Sample data only. No messages or files leave this browser.</p>
+  </div>
+</aside>
+<main>
+  <div class="bar"><span>Commercial insurance　 /　 <b id="role"></b></span><span class="badge">●　Demo mode</span></div>
+  <section id="screen"></section>
+</main>
+<div id="notice" role="status"></div>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
