@@ -76,3 +76,5 @@ aside small,aside p,.bar{display:none}nav{display:flex;overflow-x:auto}nav butto
 .sandbox{display:flex;align-items:center;padding:0;gap:8px}.sandbox button{white-space:nowrap;width:auto;margin:0}
 section{padding-top:22px}article{padding:17px}.fields,.pair{grid-template-columns:1fr}.line{flex-wrap:wrap}
 }
+.guide{background:#e1f1ee;border-radius:10px;padding:12px 18px;margin-top:18px;color:#185950;font-size:14px}
+.guide button{font-size:13px;color:var(--teal);border-color:#b0d6ce}

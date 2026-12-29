@@ -1,0 +1,21 @@
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+const {test}=require('node:test')
+// @main Exercise next-role links with a synthetic case. Takes a test context. Returns a promise and fails on missing navigation.
+test('guided handoff and private drafts',async t=>{
+  const browser=await chromium.launch({channel:'chrome'})
+  // @helper Close the isolated browser. No inputs. Returns a cleanup promise.
+  t.after(()=>browser.close())
+  const p=await browser.newPage()
+  p.setDefaultTimeout(2000)
+  await p.goto('http://127.0.0.1:8765')
+  await p.click('[data-action=role1]')
+  assert.match(await p.innerText('main'),/Waiting for submission/)
+  await p.click('[data-action=role0]')
+  await p.check('[value="2"]')
+  await p.click('#draft button.primary')
+  await p.click('.guide button')
+  assert.equal(await p.innerText('#role'),'Underwriting assistant')
+  await p.click('#reset')
+  assert.equal(await p.locator('.guide').count(),0)
+})

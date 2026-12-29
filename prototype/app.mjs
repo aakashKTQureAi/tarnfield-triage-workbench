@@ -191,7 +191,7 @@ function render() {
   else if(s.status==='Draft') body=`<article><h2>Waiting for submission</h2><p>Drafts are private to the broker. Submit the sample to start the workflow.</p><footer>${button('Open broker draft','role0','primary')}</footer></article>`
   else if(role===3) body=`<div class="grid"><div>${timeline()}</div><div><article><h2>Original evidence</h2>${files()}</article>${reviews()}</div></div>`
   else body=`<div class="grid"><div>${signals()}${role===1?assistant():decision()}${reviews()}</div><div>${evidence()}</div></div>`
-  screen.innerHTML=lead+body
+  screen.innerHTML=lead+(role<3&&s.status!=='Draft'?guide(s):'')+body
 }
 /** @helper Record a completed decision form, preserving prior rows and evidence. Returns nothing. */
 function record(data) {
@@ -226,7 +226,7 @@ function submit(event) {
       log('Initial assessment',advice(s)+' · '+(s.claims?'Claims report present':'Claims history missing'),false,'Simulated AI')
       notify(s.n===0?'Next role · Underwriting assistant':'Next role · Underwriter');break
     case 'assistant':
-      if(s.claims){s.finding=data.note;s.verified=true;log('Evidence verified',data.note);notify('Next role · Underwriter')}
+      if(s.claims){s.finding=data.note;s.verified=true;log('Evidence verified',data.note);log('Reassessment',advice(s),false,'Simulated AI');notify('Next role · Underwriter')}
       else {s.status='Action needed';s.question=data.note;log(s.status,s.question,true,'Underwriting team');notify('Next role · Broker')}
       break
     case 'reply':
@@ -234,7 +234,8 @@ function submit(event) {
       log('Reply received',s.reply+' · Claims-history.pdf (v2)',true);notify('Next role · Underwriting assistant');break
     case 'decision':record(data);break
     case 'release':
-      s.sent=data.message;log('Outcome released',s.sent,true,'Underwriting team');log('Policy handoff','Simulated confirmation');notify('Released to sample broker');break
+      s.sent=data.message;log('Outcome released',s.sent,true,'Underwriting team')
+      log('Release authorized',s.reviews.at(-1).actor,false,'Workbench');log('Policy handoff','Simulated confirmation',false,'Workbench');notify('Released to sample broker');break
     default: manage(form.id,data)
   }
   render()
@@ -299,3 +300,14 @@ screen.addEventListener('invalid',({target})=>{
   if(details) details.open=true
 },true)
 reset()
+/** @helper Given a submitted sample, return the next role shortcut. No information about a private decision enters a broker message. */
+function guide(s) {
+  let next=2, task='Review the submission'
+  if(s.sent){next=role===0?3:0;task=role===0?'Inspect case history':'View the released message'}
+  else if(s.status==='Action needed'){next=0;task='Reply with the sample report'}
+  else if(!s.verified&&s.n===0){next=1;task=s.claims?'Verify the new evidence':'Request the missing report'}
+  else if(s.final) task='Review the broker message'
+  else if(s.level) task='Continue the '+levels[s.level]+' review'
+  if(next===role) return ''
+  return `<div class="row guide"><span><b>Demo walkthrough</b>　${task}</span>${button('Switch to '+roles[next]+' →','role'+next)}</div>`
+}
