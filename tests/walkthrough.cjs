@@ -14,6 +14,7 @@ test('clarification, decision, release and audit',async t=>{
   // @helper Click a button by its displayed label. Returns the browser action promise.
   const hit=name=>p.getByRole('button',{name,exact:true}).click()
   await p.goto('http://127.0.0.1:8765')
+  await require('./signin.js')(p)
   if(process.env.PREVIEW) await p.screenshot({path:'/tmp/tarn-home.png'})
   await hit('Submit for review →')
   assert.ok(await p.locator('#draft').count())

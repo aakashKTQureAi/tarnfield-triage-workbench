@@ -9,6 +9,7 @@ test('staff invitation validates email and requires signup before approval',asyn
   const p=await browser.newPage()
   p.setDefaultTimeout(3000)
   await p.goto('http://127.0.0.1:8765/')
+  await require('./signin.js')(p)
   await p.click('[data-action=role4]')
   await p.fill('[name=person]','Sam Green')
   for(const value of ['','invalid','REED@example.test','sam@example.test']){

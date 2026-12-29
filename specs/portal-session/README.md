@@ -1,0 +1,19 @@
+# Portal sign-in and profile
+
+[Owner request](../../PRD.md#portal-roles-and-access) · Provide a complete path into and out of the role workspace.
+
+## User need
+
+Test login, view the current identity in the upper right and log out. Switch sample roles to follow the same case.
+
+## Behavior
+
+Choose a profile or enter a demo email and mobile number. Use the displayed code. The account menu shows name, role and contact details. Logout closes the workspace and returns to sign-in. Demo role switching remains available to reviewers. This is a simulation without authentication or security guarantees.
+
+## Acceptance criteria and verification
+
+Invalid codes keep the workspace hidden. Correct codes open the matching role. After logout, the login form is visible. Automated Chrome session checks passed. Local demo data lasts only for this tab until reload.
+
+## System impact
+
+The prototype provides the session UI. [Broker verification](../broker-authentication/README.md) and [staff invitations](../staff-invitations/README.md) describe production requirements.

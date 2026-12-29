@@ -74,6 +74,8 @@ Once both email and mobile are verified, the broker immediately receives Broker 
 
 **Escalation reviews.** On the shared case, each review gets a separate visible row with reviewer, authority level, time, decision or referral destination, rationale and notes, and any evidence references or documents added. Even a higher authority cannot edit, delete or add comments to another reviewer’s row. Retain every entry on the append-only timeline. Mark the current authorized outcome separately from earlier referrals.
 
+**Account experience.** Start with [sign-in](specs/portal-session/README.md). Display the active profile and logout in the upper right. The local walkthrough simulates contact verification and allows switching sample roles.
+
 **Staff notifications.** Underwriters and underwriting assistants have a [notification bell](specs/staff-notifications/README.md) for newly assigned work and relevant case updates. It is separate from broker alerts.
 
 ### Auditor case review

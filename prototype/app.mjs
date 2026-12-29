@@ -402,3 +402,12 @@ function authenticate(event) {
 }
 $('#entry').onsubmit=authenticate
 reset()
+// @helper Update prefilled contact details on a demo profile change. Takes a change event. Returns nothing.
+$('#entry').onchange=({target})=>{
+  if(target.name==='demo') login(target.selectedIndex)
+}
+// @helper Dismiss open menus on an outside click. Takes a click event. Returns nothing.
+document.addEventListener('click',({target})=>{
+  for(const menu of document.querySelectorAll('.menu[open]')) if(!menu.contains(target)) menu.open=false
+})
+login()

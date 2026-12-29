@@ -9,6 +9,7 @@ test('guided handoff and private drafts',async t=>{
   const p=await browser.newPage()
   p.setDefaultTimeout(2000)
   await p.goto('http://127.0.0.1:8765')
+  await require('./signin.js')(p)
   await p.click('[data-action=role1]')
   assert.match(await p.innerText('main'),/Waiting for submission/)
   await p.click('[data-action=role0]')

@@ -11,6 +11,7 @@ test('authority, decline, admin selection and mobile layout',async t=>{
   // @helper Click the named button. Returns a browser promise.
   const hit=name=>p.getByRole('button',{name,exact:true}).click()
   await p.goto('http://127.0.0.1:8765')
+  await require('./signin.js')(p)
   for(const index of [1,2,3]){
     await p.selectOption('#scenario',{index})
     await hit('Submit for review →')
