@@ -16,7 +16,7 @@
 {% else %}
 {% if u.role=='Broker' %}<a class="new" href="/?new">＋ New submission</a>{% endif %}
 <small>Submissions</small>
-{% for c in cases %}<a href="/?case={{c.id}}" class="{{'active' if row and row.id==c.id}}">{{c.body.name}}<em>{{c.body.stage}}</em></a>{% else %}<p>No submissions yet</p>{% endfor %}
+{% for c in cases %}<a href="/?case={{c.id}}" class="{{'active' if row and row.id==c.id}}">{{c.body.name}}<em>{{c.id[-5:]}} · {{c.body.stage}}</em></a>{% else %}<p>No submissions yet</p>{% endfor %}
 {% endif %}
 </nav>
 <div class="sandbox"><p>{{'Local demo · Synthetic cases only' if local else 'Tarnfield · Secure workspace'}}</p>
@@ -25,12 +25,12 @@
 <main>
 <div class="bar"><span>Commercial insurance　 /　 <b>{{u.role}}</b></span><div class="row tools">
 {% if u.role in tiers or u.role=='Assistant' %}
-<details class="menu"><summary aria-label="Notifications">Alerts ({{alerts|length}})</summary>
+<details class="menu"><summary aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M10 20q2 3 4 0M12 2v1"/></svg>{% if alerts %}<b>{{alerts|length}}</b>{% endif %}</summary>
 <div class="popup"><h2>Notifications</h2>{% for a in alerts %}<a href="/?case={{a.cid}}">{{a.message}} · {{a.cid}}</a>{% else %}All caught up{% endfor %}</div></details>
 {% endif %}
-<details class="menu"><summary><span class="avatar">{{u.name[0]}}</span>{{u.name}} ▾</summary>
+<div id="account"><details class="menu"><summary><span class="avatar">{{u.name[0]}}</span>{{u.name}}<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="#485d73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <div class="popup"><b>{{u.role}}</b>{{u.email}}<p>{{u.phone}}</p>
-<form method="post" action="/"><button name="op" value="logout">Log out</button></form></div></details>
+<form method="post" action="/"><button name="op" value="logout">Log out</button></form></div></details></div>
 </div></div>
 <section>{% block content %}{% endblock %}</section></main>
 {% else %}{% block entry %}{% endblock %}{% endif %}

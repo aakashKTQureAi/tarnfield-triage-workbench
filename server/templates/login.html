@@ -22,7 +22,7 @@
 <form method="post" action="/" class="stack">
 {% if join %}<label>Full name<input required name="name" value="{{invite.name if invite}}"></label>
 {% if invite %}<input type="hidden" name="invite" value="{{invite.invite}}">{% endif %}
-{% elif local %}<label>Sample account<select id="demo">{% for name in demo %}<option value="{{loop.index0}}">{{(roles+['Underwriter','Broker'])[loop.index0]}} · {{name}}</option>{% endfor %}</select></label>{% endif %}
+{% elif local %}<label>Sample account<select id="demo">{% for name in demo %}<option value="{{loop.index0}}">{{(roles+['Underwriter','Broker'])[loop.index0]}} · {{name}} · user{{loop.index0}}</option>{% endfor %}</select></label>{% endif %}
 <label>Email address<input type="email" name="email" required value="{{invite.email if invite else 'user0@example.test' if local and not join else ''}}" {{'readonly' if invite}}></label>
 <label>Mobile number<input type="tel" name="phone" required value="{{'+12025550140' if local and not join else ''}}" placeholder="+1 202 555 0140"></label>
 <button class="primary" name="op" value="login">Get verification code →</button></form>

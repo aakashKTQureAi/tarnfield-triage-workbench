@@ -27,4 +27,9 @@ def post(request:Request,f:Row,files:list[tuple[str,bytes]],selected:list[str]) 
             return response
         user=current(db,old)
         require(user)
-        return RedirectResponse(action(db,user,f,files,selected),303)
+        try:
+            target=action(db,user,f,files,selected)
+        except KeyError as exc:
+            from fastapi import HTTPException
+            raise HTTPException(422,"Required form fields missing") from exc
+        return RedirectResponse(target,303)

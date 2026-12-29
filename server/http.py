@@ -39,6 +39,11 @@ def routes(app:FastAPI) -> None:
         """@main Bound the uploaded files and run blocking database work off the ASGI loop. Return page or redirect."""
         async with request.form(max_files=8,max_fields=500,max_part_size=32000) as body:
             fields={k:v.strip() for k,v in body.items() if isinstance(v,str)}
+            require(fields.get("op"),"Choose an action",422)
+            if fields["op"]=="login":
+                require(fields.get("email") and fields.get("phone"),"Enter both contact details",422)
+            if fields["op"]=="verify_login":
+                require(fields.get("challenge"),"Request a new verification code",422)
             files=[(u.filename[:160],await u.read()) for u in body.getlist("files") if isinstance(u,UploadFile) and u.filename]
             require(all(0<len(data)<=5000000 for _,data in files),"Files must contain 1 byte to 5 MB",413)
             return await run_in_threadpool(post,request,fields,files,[str(x) for x in body.getlist("selected")])
