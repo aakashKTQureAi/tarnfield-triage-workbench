@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block entry %}
+<div id="entry"><div class="intro">
+<header><span class="logo">T</span>Tarnfield</header>
+<div><small>Commercial insurance</small><h1>Submission<br>workbench</h1><p>Property and general liability</p></div>
+<svg class="skyline" viewBox="0 0 540 220" fill="none" stroke="#72d6bd" stroke-width="1.5" aria-hidden="true">
+<path d="M0 196H540M12 196V96L74 70l62 26v100M74 70v126M22 112l40-16v100M89 100l34 14v82M137 196V39L221 7l80 32v157M221 7v189M151 52l55-21v165M239 31l45 20v145M302 196v-85l65-31v116M367 111l65-31v116M432 111l65-31v116M497 111l43-20"/>
+<path stroke-dasharray="3 7" stroke-width="19" d="M181 58v130M261 58v130M339 125v63M402 125v63M465 125v63"/></svg></div>
+<div class="auth"><div id="entryContent">
+<span class="badge">{{'Local demo · Synthetic data only' if local else 'Tarnfield portal'}}</span>
+{% if notice %}<div class="warn">{{notice}}</div>{% endif %}
+{% if challenge %}
+<h1>Verify your details</h1><p>Codes expire in 10 minutes.</p>
+<form method="post" action="/" class="stack"><input type="hidden" name="challenge" value="{{challenge}}">
+{% if signup %}<label>Email code<input name="check" required inputmode="numeric" value="{{check}}"></label>{% endif %}
+<label>Mobile code<input name="code" required inputmode="numeric" value="{{code}}"></label>
+{% if local %}<p>Local codes are prefilled. No messages sent.</p>{% endif %}
+<button class="primary" name="op" value="verify_login">Continue</button></form><a href="/">Back to sign in</a>
+{% else %}
+{% set join=invite or 'register' in request.query_params %}
+<h1>{{'Staff signup' if invite else 'Create broker account' if join else 'Sign in'}}</h1>
+<form method="post" action="/" class="stack">
+{% if join %}<label>Full name<input required name="name" value="{{invite.name if invite}}"></label>
+{% if invite %}<input type="hidden" name="invite" value="{{invite.invite}}">{% endif %}
+{% elif local %}<label>Sample account<select id="demo">{% for name in demo %}<option value="{{loop.index0}}">{{(roles+['Underwriter','Broker'])[loop.index0]}} · {{name}}</option>{% endfor %}</select></label>{% endif %}
+<label>Email address<input type="email" name="email" required value="{{invite.email if invite else 'user0@example.test' if local and not join else ''}}" {{'readonly' if invite}}></label>
+<label>Mobile number<input type="tel" name="phone" required value="{{'+12025550140' if local and not join else ''}}" placeholder="+1 202 555 0140"></label>
+<button class="primary" name="op" value="login">Get verification code →</button></form>
+<a href="{{'/' if join else '/?register'}}">{{'Back to sign in' if join else 'Create a broker account'}}</a>
+{% endif %}</div></div></div>
+{% endblock %}
