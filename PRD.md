@@ -181,6 +181,8 @@ The project owner approved a [single-case decision panel](specs/decision-panel/R
 
 A general-purpose LLM writes the summary and explanation from the structured recommendation, recorded reasons and cited evidence. It may not invent reasons or change either score, the recommendation, mandatory rules or the human decision. No text-generation model has been selected.
 
+The [decision panel](specs/decision-panel/README.md) recovers in-progress review and release fields after refresh in the same tab.
+
 Show the model’s **advisory recommendation** to quote, decline or refer with its reasons. Keep the **human decision** separate and pending until an authorized underwriter records the outcome and rationale. A guide exception requires referral. Quote authority limits apply regardless of the recommendation.
 
 Preserve the evidence used, model recommendation and reasons, human decision, decision-maker and rationale together in the audit record, including when the underwriter disagrees.

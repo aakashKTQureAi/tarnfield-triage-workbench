@@ -98,3 +98,7 @@ Does disagreement require an additional approval beyond existing authority rules
 Backend checks enforce the acting tier and prevent another reviewer from sending the outcome. Chrome exercised the senior quote path. See the [backend verification report](../version-zero/README.md).
 
 Conditions and Evidence references use full-width multiline fields. Recorded reviews preserve line breaks, and the broker message retains its line breaks after release. Verified in the Chrome senior quote walkthrough.
+
+## Refresh recovery
+
+In-progress decision and release fields auto-save in the current browser tab. A refresh restores edits for the same reviewer, submission and saved version. Recording a decision and sending a message still require their original actions. Unsaved attachments must be selected again. Chrome verified refresh recovery for quote details, evidence references, rationale and the broker message.

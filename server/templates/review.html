@@ -21,6 +21,7 @@
 {% if s.sent %}<article><h2>Released to broker</h2><p class="keep-lines">{{s.sent}}</p></article>
 {% elif s.stage=='Decision made' and u.email==s.reviews[-1].actor %}
 <article><h2>Review before release</h2><p>The broker can see only the status until you send.</p>
-<form action="/" method="post" class="stack">{{key()}}
+<form id="release-draft" data-account="{{u.email}}" action="/" method="post" class="stack">{{key()}}
 <label>Message to broker<textarea name="message" required>{{s.reviews[-1].choice}}. {% for k,v in s.reviews[-1].terms.items() %}{{k|title}}: {{v}}. {% endfor %}</textarea></label>
+<p data-autosave-status role="status"></p>
 <button name="op" value="send" class="primary">Send to broker</button></form></article>{% endif %}

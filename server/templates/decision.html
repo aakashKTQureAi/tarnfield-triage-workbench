@@ -1,6 +1,6 @@
 <article><h2>{{u.role}} decision</h2>
 <p>Total insured value · {{'${:,}'.format(s.total)}} · {{'Mandatory referral' if required_tier>s.level else 'Within authority'}}</p>
-<form class="stack" method="post" action="/" enctype="multipart/form-data">{{key()}}
+<form id="review-draft" data-account="{{u.email}}" class="stack" method="post" action="/" enctype="multipart/form-data">{{key()}}
 <label>Human decision<select name="choice">
 {% if required_tier<=s.level %}<option>Quote</option><option>Decline</option>{% endif %}
 {% if s.level<2 %}<option value="Refer">Refer to {{tiers[[s.level+1,required_tier]|max]}}</option>{% endif %}
@@ -13,4 +13,5 @@
 <label>Evidence references
 <textarea name="source" rows="4" placeholder="List document names, pages, or spreadsheet rows."></textarea></label>{{upload('Additional evidence')}}
 <label class="choice"><input type="checkbox" name="contest">Recommendation contested during review</label>
+<p data-autosave-status role="status"></p>
 <button name="op" value="decision" class="primary">Record decision</button></form></article>
