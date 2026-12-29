@@ -366,7 +366,7 @@ function identity(i) {
 /** @helper Render name and account actions for the current role. No inputs. Returns menu HTML. */
 function profile() {
   const u=identity(role)
-  return `<details class="menu"><summary aria-label="Profile and account"><span class="avatar">${esc(u.name[0])}</span>${esc(u.name)}　⌄</summary>
+  return `<details class="menu"><summary aria-label="Profile and account"><span class="avatar">${esc(u.name[0])}</span>${esc(u.name)}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="#485d73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <div class="popup"><small>Demo profile</small><h2>${esc(u.name)}</h2><b>${esc(u.role)}</b><p>${esc(u.email)}</p><p>${esc(u.mobile)}</p>${button('Log out','logout')}</div></details>`
 }
 /** @main Show the local login for a selected demo role index. Reset pending sign-in. Returns nothing. */

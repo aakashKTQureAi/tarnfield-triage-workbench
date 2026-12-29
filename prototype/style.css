@@ -119,3 +119,4 @@ section{padding-top:22px}article{padding:17px}.fields,.pair{grid-template-column
 .intro{padding:20px 7%}.intro div,.skyline{display:none}
 .auth{align-items:start;padding-top:36px}
 }
+#account details[open] summary svg{transform:rotate(180deg)}
