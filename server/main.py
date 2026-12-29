@@ -48,3 +48,10 @@ def evidence(request:Request,did:str) -> Response:
 from .http import routes
 routes(app)
 app.mount("/assets",StaticFiles(directory="server/assets",follow_symlink=True),name="assets")
+
+@app.get("/health")
+def health() -> dict[str,str]:
+    """@main Probe PostgreSQL connectivity for local or hosted checks. Return readiness without secrets."""
+    with connect() as db:
+        db.execute("select 1 from cases limit 1")
+    return {"status":"ready"}
