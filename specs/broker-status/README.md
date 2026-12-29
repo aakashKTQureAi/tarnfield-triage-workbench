@@ -21,6 +21,8 @@ Show progress only for the [signed-in broker](../broker-authentication/README.md
 | Authorized underwriter records a final quote or decline | Decision made · Outcome hidden |
 | Underwriter reviews the message and clicks Send | Decision made · Released message visible to the case’s broker |
 
+An unavailable [policy system](../policy-handoff/README.md) does not delay the reviewed outcome after Send. Keep Decision made and the released message visible during retries without duplicate messages or status transitions.
+
 ## Acceptance criteria
 
 - If assignment is immediate, the timeline still shows submission and assignment in order.

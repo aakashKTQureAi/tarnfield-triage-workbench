@@ -1,6 +1,6 @@
 # Decision evidence and policy handoff
 
-Required audit history, proposed policy handoff · [Client brief and discovery](../../PRD.md#client-discovery) · Q5, December 28, 2026
+Required audit history and Send-triggered policy handoff · [Client brief and discovery](../../PRD.md#client-discovery) · Q5, December 28, 2026
 
 ## User need
 
@@ -30,6 +30,10 @@ Under the [proposed Auditor permissions](../auditor/README.md), present this chr
 
 Append submission, assignment, every [clarification round](../clarification/README.md), reassessment, referral or final decision and any release to one case timeline. Each request and reply retains the responsible actor and time. Preserve evidence references and assessment results at each step. A later correction cannot replace the original. Repeated exchanges keep the case and assigned owner unchanged and never advance the rotation. Show the entire chronology to authorized auditors without exposing internal history to brokers.
 
+## Policy handoff history
+
+Preserve the permanent case and append-only audit history independently of the [pending handoff](../policy-handoff/README.md). On explicit Send, record release and policy delivery separately. Append attempts, uncertain results, reconciliation and confirmation with the external record reference when available. A pending or failed policy operation cannot undo broker release. Cleanup must leave the case and audit history intact.
+
 ## Proposed release audit
 
 Record the human decision time separately from the [broker release](../broker-outcome/README.md). Capture the sender, release time and exact reviewed message when sent. An unsent decision has no release timestamp. A referral records the human action without a final outcome release. Do not treat a policy-system handoff as a broker send.
@@ -47,4 +51,4 @@ Walk through matching and differing decisions. Inspect each record independently
 
 ## System impact and open questions
 
-See the [system diagram](../../system.excalidraw). Which fields should cross the API, and when? No retention period was specified.
+See the [system diagram](../../system.excalidraw). Which fields should cross the API? When should confirmed delivery work items be cleaned up?

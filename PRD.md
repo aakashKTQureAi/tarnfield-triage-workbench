@@ -12,7 +12,7 @@ Tarnfield wants agents to prepare submissions while people retain decision autho
 
 ## Scope and success criteria
 
-- Assistants and underwriters can use the workbench daily alongside the existing policy system. The integration method remains open.
+- Assistants and underwriters can use the workbench daily alongside the existing policy system. The policy system supports creating and reading records. The exact payload remains open.
 - Real agents prepare each submission for an underwriter and provide a recommendation. The build may use synthetic submissions and stand-ins for client systems.
 - A person makes every decision to quote, decline or refer.
 - For any submission, a reviewer can identify the information used, the recommendation, who decided and why.
@@ -39,6 +39,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [AI review routing](specs/review-routing/README.md)
 - [Underwriter decision panel](specs/decision-panel/README.md)
 - [Appetite and human decision](specs/triage/README.md)
+- [Policy system handoff](specs/policy-handoff/README.md)
 - [Decision evidence and policy handoff](specs/audit/README.md)
 
 ## Provisional MVP decision
@@ -189,6 +190,14 @@ Brokers must see when their own cases are assigned and how they progress. The [a
 The project owner approved a separate [release step](specs/broker-outcome/README.md). Once an authorized underwriter records a final quote or decline, the broker sees **Decision made** without the outcome. The underwriter reviews the broker-facing message and explicitly clicks **Send**. Only then can that broker see the reviewed message and outcome on their own case. The timeline stays at **Decision made**.
 
 The message must keep internal reasoning and evidence private. Final notification channels remain open. Automatic drafting is not required.
+
+### Policy system handoff
+
+The project owner chose the underwriter’s explicit **Send** on a final quote or decline to trigger [policy record creation](specs/policy-handoff/README.md). Saving a decision or referring a case creates no handoff. Broker release proceeds even when the policy system is down.
+
+Keep the permanent case and append-only audit history in the workbench. Separately, persist one pending handoff per released outcome in the workbench database until policy creation is confirmed. Retry only the policy operation. Reconcile uncertain results before retrying to avoid duplicate records. Never resend the broker message during recovery.
+
+The proposed payload includes the case reference, outcome, rationale and applicable terms. Exact fields, retry timing and cleanup after confirmation remain open.
 
 ### Broker notifications
 

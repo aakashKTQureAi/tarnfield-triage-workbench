@@ -16,6 +16,8 @@ A referral remains **Under review** during escalation. A recommendation, referra
 
 Verify the [required decision data](../../PRD.md#required-decision-data), including applicable quote terms or the decline reason and the evidence-based rationale, before recording a decision. These internal fields do not automatically populate the broker message.
 
+The same explicit Send starts one [policy handoff](../policy-handoff/README.md) for the final outcome. Release the reviewed message without waiting for the policy API. A retry only targets the policy system. Internal rationale never becomes broker-facing through this integration.
+
 ## Acceptance examples
 
 | Scenario | Expected broker experience |

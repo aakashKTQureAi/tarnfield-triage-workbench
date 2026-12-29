@@ -42,6 +42,8 @@ Record a challenge independently of the final choice so a contested recommendati
 
 Recording a final quote or decline leaves the outcome private. The authorized underwriter reviews the [broker-facing message](../broker-outcome/README.md) and explicitly clicks **Send** to release it. Closing the panel or saving a decision cannot release it. A referral stays Under review and has no final message to send. Internal LLM explanations and override comments remain private.
 
+Only Send for a final quote or decline starts the [policy handoff](../policy-handoff/README.md). If the policy system is unavailable, the workbench retains the pending operation. The underwriter does not need to send the broker message again.
+
 ## Behavior and acceptance examples
 
 1. Open a direct case with no assistant findings. Show the available evidence, both signals and model advice without implying an assistant cleared the case. Model output alone cannot set the broker status to Decision made.
