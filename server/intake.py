@@ -1,3 +1,4 @@
+import json
 from datetime import date
 from .db import Row,require
 
@@ -16,7 +17,9 @@ def details(s:Row,f:Row) -> None:
     except ValueError:
         require(False,"Enter a valid requested start date",422)
     s.update({k:f.get(k,"") for k in FIELDS})
-    s["additional_buildings"]=schedule(s["additional"]) if s["coverage"]!="General liability" else []
+    s["additional_buildings"]=[]
+    if s["coverage"]!="General liability":
+        s["additional_buildings"]=building_rows(json.loads(f["building_rows"])) if "building_rows" in f else schedule(s["additional"])
 
 def values(s:Row) -> list[Row]:
     """@helper Return active sourced building amounts from the broker files in a case."""
@@ -52,4 +55,16 @@ def schedule(text:str) -> list[Row]:
         require(len(parts)==4 and all(parts[:2]) and dollars(parts[2]) and (not parts[3] or dollars(parts[3])),
                 f"Additional building {i} needs address | use | value | contents (blank if none)",422)
         buildings.append({"address":parts[0],"use":parts[1],"building":dollars(parts[2]),"contents":dollars(parts[3])})
+    return buildings
+
+def building_rows(rows:list[list[str]]) -> list[Row]:
+    """@helper Convert separate address, use and value fields into insured buildings. Skip empty rows and reject partial rows."""
+    buildings=[]
+    for index, fields in enumerate(rows,1):
+        address,use,value,contents=(str(field).strip() for field in fields)
+        if not any((address,use,value,contents)):
+            continue
+        require(address and use and dollars(value) and (not contents or dollars(contents)),
+                f"Complete the address, use and valid dollar amounts for additional building {index}",422)
+        buildings.append(dict(address=address,use=use,building=dollars(value),contents=dollars(contents)))
     return buildings

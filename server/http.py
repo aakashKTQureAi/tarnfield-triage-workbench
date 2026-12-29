@@ -1,3 +1,4 @@
+import json
 import os
 from typing import Any
 from fastapi import FastAPI,Request,HTTPException
@@ -44,6 +45,11 @@ def routes(app:FastAPI) -> None:
                 require(fields.get("email") and fields.get("phone"),"Enter both contact details",422)
             if fields["op"]=="verify_login":
                 require(fields.get("challenge"),"Request a new verification code",422)
+            fields.pop("building_rows",None)
+            if "building_editor" in fields:
+                columns=[body.getlist("extra_"+key) for key in ("address","use","value","contents")]
+                require(len({len(col) for col in columns})==1,"Building details are incomplete",422)
+                fields["building_rows"]=json.dumps(list(zip(*columns)))
             files=[(u.filename[:160],await u.read()) for u in body.getlist("files") if isinstance(u,UploadFile) and u.filename]
             require(all(0<len(data)<=5000000 for _,data in files),"Files must contain 1 byte to 5 MB",413)
             return await run_in_threadpool(post,request,fields,files,[str(x) for x in body.getlist("selected")])

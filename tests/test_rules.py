@@ -51,3 +51,11 @@ def test_multiple_buildings():
            building="1000000",files=[],exception=False,additional_buildings=schedule("Main St | Shop | 9000000 | 1"))
     validate(s,{})
     assert s["total"]==10000001 and next_tier(s)==1
+
+def test_building_rows():
+    """@main Verify typed building fields preserve literal separators and ignore empty rows."""
+    from server.intake import building_rows
+    assert building_rows([["","", "", ""],["12 | Oak","Office","2,000",""]])==[
+        {"address":"12 | Oak","use":"Office","building":2000,"contents":0}]
+    with pytest.raises(HTTPException):
+        building_rows([["12 Oak","","20",""]])
