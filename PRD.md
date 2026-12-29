@@ -80,7 +80,7 @@ Once both email and mobile are verified, the broker immediately receives Broker 
 
 **Account experience.** Start with [sign-in](specs/portal-session/README.md). Display the active profile and logout in the upper right. The local walkthrough simulates contact verification and allows switching sample roles.
 
-**Staff notifications.** Underwriters and underwriting assistants have a [notification bell](specs/staff-notifications/README.md) for newly assigned work and relevant case updates. It is separate from broker alerts.
+**Staff notifications.** Underwriters and underwriting assistants have a [notification bell](specs/staff-notifications/README.md) for newly assigned work and relevant case updates. The [broker bell](specs/broker-notifications/README.md) shows unread clarification requests and released outcomes for the broker’s own submissions.
 
 ### Auditor case review
 
@@ -233,7 +233,7 @@ Brokers must see when their own cases are assigned and how they progress. The [a
 
 The project owner approved a separate [release step](specs/broker-outcome/README.md). Once an authorized underwriter records a final quote or decline, the broker sees **Decision made** without the outcome. The underwriter reviews the broker-facing message and explicitly clicks **Send**. Only then can that broker see the reviewed message and outcome on their own case. The timeline stays at **Decision made**.
 
-The message must keep internal reasoning and evidence private. Final notification channels remain open. Automatic drafting is not required.
+The message must keep internal reasoning and evidence private. The broker receives an in-app alert on release. External outcome notification channels remain open. Automatic drafting is not required.
 
 ### Policy system handoff
 

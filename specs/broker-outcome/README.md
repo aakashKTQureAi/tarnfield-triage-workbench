@@ -31,7 +31,7 @@ The same explicit Send starts one [policy handoff](../policy-handoff/README.md) 
 
 Repeat the before-and-after checks for both outcomes using synthetic cases and no external delivery. Check broker-visible responses and direct case links. Verify an assistant or admin without underwriting authority cannot release a message. Compare the [proposed audit events](../audit/README.md) with the decision and release steps in the [workflow](../../workflow.excalidraw).
 
-Which channels should notify brokers after release? How should the message be composed? Automatic draft generation is outside the confirmed requirements.
+The [broker bell](../broker-notifications/README.md) shows a release alert. External notification channels remain open. How should the message be composed? Automatic draft generation is outside the confirmed requirements.
 
 ## Version 0 status
 

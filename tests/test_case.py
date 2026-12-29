@@ -19,7 +19,11 @@ def test_handoff(client):
     login(client,1)
     assert client.post("/",data=dict(cid=cid,version=2,op="decision",choice="Decline")).status_code==403
     assert client.post("/",data=dict(cid=cid,version=2,op="ask",note="Claims?")).status_code==200
+    login(client,8)
+    assert "Underwriting requested details · "+cid not in client.get("/").text
     login(client,0)
+    assert "Underwriting requested details · "+cid in client.get("/").text
+    assert "Underwriting requested details · "+cid not in client.get("/?case="+cid).text
     assert client.post("/",data=dict(cid=cid,version=3,op="reply",note="Report unavailable")).status_code==200
     login(client,1)
     assert client.post("/",data=dict(cid=cid,version=5,op="verify",note="Verified with broker")).status_code==200
@@ -31,6 +35,7 @@ def test_handoff(client):
     login(client,3)
     assert client.post("/",data={**review,"version":7}).status_code==200
     login(client,0)
+    assert "Your submission outcome is available · "+cid not in client.get("/").text
     screen=client.get("/?case="+cid).text
     assert "Premium" not in screen and "Guideline fit" not in screen
     login(client,3)
@@ -38,7 +43,9 @@ def test_handoff(client):
     assert client.post("/",data=release).status_code==200
     assert client.post("/",data=release).status_code==409
     login(client,0)
+    assert "Your submission outcome is available · "+cid in client.get("/").text
     assert "Released offer" in client.get("/?case="+cid).text
+    assert "Your submission outcome is available · "+cid not in client.get("/").text
     login(client,5)
     assert client.get("/evidence/"+doc).content.startswith(b"PK")
     assert "Released to broker" in client.get("/?case="+cid).text

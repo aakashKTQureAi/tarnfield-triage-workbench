@@ -31,6 +31,7 @@ def clarify(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
         for channel in ("email","whatsapp"):
             db.execute("insert into jobs(id,kind,cid,payload) values(%s,%s,%s,%s)",
                        (uid(),channel,row["id"],Jsonb(s["contact_info"])))
+        alert(db,row,row["broker"],"Action needed · Underwriting requested details")
         save(db,user,row,"Clarification requested")
     else:
         require(op=="verify")

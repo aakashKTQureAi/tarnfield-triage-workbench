@@ -35,7 +35,7 @@ Follow the [workflow](../../workflow.excalidraw) with two brokers and separate c
 
 ## Open questions
 
-Which channels should notify the broker about a released outcome?
+The [broker bell](../broker-notifications/README.md) alerts the broker after release. External outcome notification channels remain open.
 
 ## Version 0 status
 
