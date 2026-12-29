@@ -1,4 +1,5 @@
 from .jobs import broker_message
+from .progress import case_progress
 from .admin import admin
 from typing import Any
 from fastapi import Request
@@ -37,6 +38,7 @@ def workspace(request:Request,db:DB,user:Row) -> Response:
     preview=""
     if s.get("stage")=="Decision made" and not s.get("sent") and user["email"]==s["reviews"][-1]["actor"]:
         preview=broker_message(s)
-    return page(request,"case",release_preview=preview,u=user,cases=cases,row=row,s=s,events=events,alerts=alerts,
+    progress=case_progress(db,row) if row and s["stage"]!="Draft" else {}
+    return page(request,"case",progress=progress,release_preview=preview,u=user,cases=cases,row=row,s=s,events=events,alerts=alerts,
                 amounts=values(s) if s else [],labels=labels(db) if user["role"]!="Broker" else [],
                 required_tier=next_tier(s) if s and s["stage"]!="Draft" else 0)

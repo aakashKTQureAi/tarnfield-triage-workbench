@@ -7,7 +7,9 @@ def test_handoff(client):
     login(client,0)
     draft=create(client)
     cid=draft["cid"]
-    assert client.post("/",data=draft).status_code==200
+    submitted=client.post("/",data=draft)
+    assert submitted.status_code==200
+    assert "Underwriting assistant review" in submitted.text
     assert client.post("/",data=draft).status_code==409
     with connect() as db:
         row=db.execute("select * from cases where id=%s",(cid,)).fetchone()
@@ -23,7 +25,8 @@ def test_handoff(client):
     assert "Underwriting requested details · "+cid not in client.get("/").text
     login(client,0)
     assert "Underwriting requested details · "+cid in client.get("/").text
-    assert "Underwriting requested details · "+cid not in client.get("/?case="+cid).text
+    opened=client.get("/?case="+cid).text
+    assert "Underwriting requested details · "+cid not in opened and "Broker reply" in opened
     assert client.post("/",data=dict(cid=cid,version=3,op="reply",note="Report unavailable")).status_code==200
     login(client,1)
     assert client.post("/",data=dict(cid=cid,version=5,op="verify",note="Verified with broker")).status_code==200
@@ -50,6 +53,7 @@ def test_handoff(client):
     login(client,0)
     assert "Your submission outcome is available · "+cid in client.get("/").text
     released=client.get("/?case="+cid).text
+    assert "Complete · Outcome released" in released
     assert "Premium: $650" in released and "Premium: $999" not in released
     assert "Your submission outcome is available · "+cid not in client.get("/").text
     login(client,5)
