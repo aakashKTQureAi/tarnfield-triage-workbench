@@ -29,4 +29,4 @@ Check each limit at equality and one dollar above. Repeat with a guide exception
 
 ## System impact and open questions
 
-See the [system diagram](../../system.excalidraw). Which synthetic line-specific rules should the demo use? How should unresolved values affect authority assessment?
+See the [system diagram](../../system.excalidraw). Review the [proposed property guide](../property-guide/README.md) for evidence gaps and authority checks. General liability criteria remain open.

@@ -38,6 +38,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [AI flags for assistant review](specs/assistant-flags/README.md)
 - [AI review routing](specs/review-routing/README.md)
 - [Underwriter decision panel](specs/decision-panel/README.md)
+- [Property guide for the demo](specs/property-guide/README.md) (draft)
 - [Appetite and human decision](specs/triage/README.md)
 - [Policy system handoff](specs/policy-handoff/README.md)
 - [Decision evidence and policy handoff](specs/audit/README.md)
@@ -134,6 +135,12 @@ With sufficient evidence and no flags, the proposal applies the earlier bands to
 | 0.8 < fit ≤ 1 | Positive | Human underwriter directly |
 
 The assigned underwriter sees all warnings at submission. Neither signal overrides mandatory referrals or authority limits. Only an authorized human underwriter can quote, decline or refer.
+
+### Property guide for the demo
+
+**Proposed for review.** The [property draft](specs/property-guide/README.md) applies the existing assistant workflow to prior fires without repair evidence and material building details or values that remain uncertain after submission. Clarify on the same case. When evidence supports fit, no exception applies and the reviewer has authority, the model may recommend a quote for human review.
+
+**Confirmed by Dana in Q4.** Guide exceptions always require referral. Standard quote authority extends through $10M total insured value, senior authority above $10M through $50M, and higher totals require Chief Underwriting Officer review. Only a human underwriter decides.
 
 ### Underwriter decision panel
 
