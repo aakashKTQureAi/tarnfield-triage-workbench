@@ -29,6 +29,10 @@ The same explicit Send starts one [policy handoff](../policy-handoff/README.md) 
 
 ## Verification plan and open questions
 
-Repeat the before-and-after checks for both outcomes using synthetic cases and no external delivery. Check broker-visible responses and direct case links. Verify an assistant or admin without underwriting authority cannot release a message. Compare the [proposed audit events](../audit/README.md) with the decision and release steps in the [workflow](../../workflow.excalidraw). No implementation has been tested.
+Repeat the before-and-after checks for both outcomes using synthetic cases and no external delivery. Check broker-visible responses and direct case links. Verify an assistant or admin without underwriting authority cannot release a message. Compare the [proposed audit events](../audit/README.md) with the decision and release steps in the [workflow](../../workflow.excalidraw).
 
 Which channels should notify brokers after release? How should the message be composed? Automatic draft generation is outside the confirmed requirements.
+
+## Version 0 status
+
+The Chrome test recorded a senior quote and explicitly released it. The server test confirmed the broker could not read quote terms before release. See the [backend verification report](../version-zero/README.md).

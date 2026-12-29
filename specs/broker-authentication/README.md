@@ -32,4 +32,8 @@ Use two synthetic profiles and test delivery channels. No real messages are requ
 
 ## System impact and open questions
 
-See the [portal workflow](../../workflow.excalidraw). How should first-time mobile verification and changes to contact details work? How should the POC deliver test codes and verification links? No implementation has been tested.
+See the [portal workflow](../../workflow.excalidraw). How should first-time mobile verification and changes to contact details work? How should the POC deliver test codes and verification links?
+
+## Version 0 status
+
+Staff and broker signup require separate email and phone codes in this build. The proposed broker email link is replaced by a code. Local codes are prefilled. Provider delivery remains unverified. See the [backend verification report](../version-zero/README.md).

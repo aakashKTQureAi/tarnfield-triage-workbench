@@ -29,8 +29,12 @@ Offer a consent and notification preferences step when collecting contact detail
 3. Verify a different broker cannot view the request. Reply as the submitting broker in the portal. Check Under review, the original case and owner, and no new assignment.
 4. Verify incoming email or WhatsApp messages cannot create cases or advance review.
 
-See the [workflow](../../workflow.excalidraw). No implementation has been tested.
+See the [workflow](../../workflow.excalidraw).
 
 ## Open questions
 
 Should delivery be simulated or live for the POC? Should SMS be a fallback? How should consent, preferences, failed delivery and request approval work?
+
+## Version 0 status
+
+Requests enqueue email and WhatsApp jobs. External delivery requires verified provider configuration. Local receipts are simulated. See the [backend verification report](../version-zero/README.md).

@@ -87,8 +87,12 @@ Check that 0.62 fills 62% and 0.93 fills 93%. Zero shows 0.00 with an empty trac
 
 ## Verification plan and system impact
 
-Use synthetic cases to exercise all three recommendations. Check exact quote limits and one dollar above each. Reconstruct the evidence, advice, decision, decision-maker and separate reasons from the [audit record](../audit/README.md). Verify broker views and alerts exclude internal recommendations, scores and notes. See the [workflow](../../workflow.excalidraw). No implementation has been tested.
+Use synthetic cases to exercise all three recommendations. Check exact quote limits and one dollar above each. Reconstruct the evidence, advice, decision, decision-maker and separate reasons from the [audit record](../audit/README.md). Verify broker views and alerts exclude internal recommendations, scores and notes. See the [workflow](../../workflow.excalidraw).
 
 ## Open questions
 
 Does disagreement require an additional approval beyond existing authority rules? How should staff explicitly mark a recommendation as contested?
+
+## Version 0 status
+
+Backend checks enforce the acting tier and prevent another reviewer from sending the outcome. Chrome exercised the senior quote path. See the [backend verification report](../version-zero/README.md).

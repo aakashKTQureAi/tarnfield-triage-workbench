@@ -59,6 +59,10 @@ An authorized System Admin or explicitly permitted stakeholder can review the [c
 
 ## System impact and open questions
 
-See the [system diagram](../../system.excalidraw). Who can grant underwriting authority levels? Which authorizations govern [optional insurer data setup](../insurer-onboarding/README.md)? No implementation has been tested.
+See the [system diagram](../../system.excalidraw). Who can grant underwriting authority levels? Which authorizations govern [optional insurer data setup](../insurer-onboarding/README.md)?
 
 Staff join via a [work email invitation](../staff-invitations/README.md). The prototype keeps approval separate from signup.
+
+## Version 0 status
+
+Server sessions, staff approval, cross-role write restrictions and blocked prior-reviewer release passed integration checks. Admin assigns one role per account. Auditor scope is the single demo insurer. See the [backend verification report](../version-zero/README.md).

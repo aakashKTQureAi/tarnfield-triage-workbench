@@ -19,3 +19,7 @@ Reject blank, malformed and duplicate addresses, including case variants. A pend
 [Staff access](../access/README.md) and the [architecture](../../system.excalidraw) distinguish simulated onboarding from live delivery. The Chrome invitation test covers input validation, signup and approval. No external email is sent.
 
 Verified invited signup with the assigned address, pending approval and successful sign-in with the approved contact details.
+
+## Version 0 status
+
+The connected test verified a single-use signup, wrong-code rejection and separate approval. The same browser can complete an invitation with a local preview code. See the [backend verification report](../version-zero/README.md).

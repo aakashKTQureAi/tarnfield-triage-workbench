@@ -23,7 +23,7 @@ Mark confirmed only on reliable evidence of creation. Append confirmation and th
 
 ## Acceptance examples and verification plan
 
-Use a stand-in API and synthetic outcomes. No implementation has been tested.
+Use a stand-in API and synthetic outcomes.
 
 | Scenario | Expected result |
 | --- | --- |
@@ -37,3 +37,7 @@ Use a stand-in API and synthetic outcomes. No implementation has been tested.
 ## Open questions
 
 Which fields and identifiers does the API accept? Does it support idempotent creation or reference lookup? What retry schedule, manual reconciliation ownership and cleanup policy should apply?
+
+## Version 0 status
+
+A transaction persists the handoff at Send. The retry test simulated a timeout and confirmed recovery. A separate provider mock verified read-before-create. Real contract confirmation is pending. See the [backend verification report](../version-zero/README.md).

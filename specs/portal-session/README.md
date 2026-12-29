@@ -21,3 +21,7 @@ The prototype provides the session UI. [Broker verification](../broker-authentic
 Chrome verified duplicate-address rejection, broker signup on mobile, incorrect codes, active profile and logout. The local code is fixed for testing. Logout preserves the in-memory scenario for the next sample profile.
 
 Profile control · Use a centered chevron matching the form controls. Chrome previews confirmed down when closed and up when open. All eight tests passed.
+
+## Version 0 status
+
+The server uses expiring session cookies and database-backed challenge codes. Switch test accounts by logging out. The in-page switcher is exclusive to the static prototype. See the [backend verification report](../version-zero/README.md).

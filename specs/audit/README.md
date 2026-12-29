@@ -51,8 +51,12 @@ Append each recorded review to the original case timeline as its own event with 
 
 ## Verification plan
 
-Walk through matching and differing decisions. Inspect each record independently. If a handoff is demonstrated, read the created record back from a stand-in. No implementation has been tested.
+Walk through matching and differing decisions. Inspect each record independently. If a handoff is demonstrated, read the created record back from a stand-in.
 
 ## System impact and open questions
 
 See the [system diagram](../../system.excalidraw). Which fields should cross the API? When should confirmed delivery work items be cleaned up?
+
+## Version 0 status
+
+Database checks rejected update and delete against originals and events. The release test confirmed a separately attributed audit event. See the [backend verification report](../version-zero/README.md).

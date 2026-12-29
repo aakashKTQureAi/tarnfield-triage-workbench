@@ -15,3 +15,7 @@ A draft has no alerts. Submit the flagged sample, open the assistant bell and se
 Use shared case events and separate read state. The demo resets these with the scenario. Production needs per-recipient persistence and authorization, including the appropriate authority level.
 
 Chrome verified per-role unread counts, opening one notification without losing an unsaved note, and new activity after the reply.
+
+## Version 0 status
+
+Scoped database alerts cover assignment, reply and referral. Opening the case marks its alerts read in the connected portal. See the [backend verification report](../version-zero/README.md).

@@ -26,4 +26,8 @@ Use one [case timeline](../clarification/README.md) for all rounds. Review origi
 
 ## System impact and open questions
 
-See the [system diagram](../../system.excalidraw) and [workflow](../../workflow.excalidraw). How should administrators define scope? Should export be available, and under what restrictions? No implementation has been tested.
+See the [system diagram](../../system.excalidraw) and [workflow](../../workflow.excalidraw). How should administrators define scope? Should export be available, and under what restrictions?
+
+## Version 0 status
+
+The test auditor retrieved the original workbook and read release history. The local scope is all submitted cases in one insurer. Export and narrower scoping remain open. See the [backend verification report](../version-zero/README.md).
