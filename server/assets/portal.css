@@ -18,3 +18,5 @@ details[open]>summary{margin-bottom:12px}
 form+form{margin-top:16px}
 fieldset{padding:0;border:none;margin:0}
 @media(max-width:740px){nav a{min-width:142px}nav .new{margin:5px 0}.sandbox{justify-content:end}}
+
+.sample-actions{justify-content:flex-start}

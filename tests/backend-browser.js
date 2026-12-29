@@ -22,6 +22,16 @@ test('workbook to senior quote',async t=>{
   }
   await login(0)
   await p.goto('http://127.0.0.1:8767/?new')
+  const buttons=p.locator('.sample-actions button')
+  // @helper Return each sample button's bounding rectangle for layout assertions.
+  const bounds=()=>buttons.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().toJSON()))
+  const [first,second]=await bounds()
+  assert.equal(second.left-first.right,12)
+  await p.setViewportSize({width:390,height:844})
+  const mobile=await bounds()
+  assert.ok(mobile.at(-1).top>mobile[0].top)
+  assert.ok(mobile.every(box=>box.left>=0&&box.right<=390))
+  await p.setViewportSize({width:1360,height:900})
   await hit('Senior referral')
   await p.waitForSelector('[value=submit]')
   if(process.env.PREVIEW) await p.screenshot({path:'/tmp/backend-draft.png'})
