@@ -44,9 +44,13 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Policy system handoff](specs/policy-handoff/README.md)
 - [Decision evidence and policy handoff](specs/audit/README.md)
 
+## Version 0
+
+The owner authorized [the connected backend](specs/version-zero/README.md) as a complete increment. The earlier browser simulation remains a design reference. For local review FastAPI renders the portal, uses PostgreSQL for state and versioned files, and runs the delivery worker. Login codes and deliveries are local in demo mode. AI requires explicit configuration. No paid service or public deployment is implied.
+
 ## Interactive prototype
 
-The project owner chose a [runnable UI walkthrough](specs/interactive-prototype/README.md) across all five roles as the first review step. Use browser-only synthetic scenarios and simulated actions. Defer backend work until the owner tests and approves the UI. The [local website](README.md) uses static HTML, CSS and JavaScript for this review. The service stack below remains planned. CI should test changes on main and package a reviewable site. Public deployment requires separate setup and approval.
+The project owner chose a [runnable UI walkthrough](specs/interactive-prototype/README.md) across all five roles as the first review step. Use browser-only synthetic scenarios and simulated actions. The owner subsequently authorized Version 0. The [local website](README.md) uses static HTML, CSS and JavaScript for this review. The service stack below remains planned. CI should test changes on main and package a reviewable site. Public deployment requires separate setup and approval.
 
 ## Provisional MVP decision
 

@@ -4,3 +4,9 @@ __pycache__/
 .local-drafts/
 .env*
 .local-tests/
+
+.data/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+!.env.example
