@@ -101,12 +101,12 @@ Conditions and Evidence references use full-width multiline fields. Recorded rev
 
 ## Refresh recovery
 
-In-progress decision and release fields auto-save in the current browser tab. A refresh restores edits for the same reviewer, submission and saved version. Recording a decision and sending a message still require their original actions. Unsaved attachments must be selected again. Chrome verified refresh recovery for quote details, evidence references, rationale and the broker message.
+In-progress decision fields auto-save in the current browser tab. A refresh restores edits for the same reviewer, submission and saved version. Recording a decision and sending a message still require their original actions. Unsaved attachments must be selected again. Chrome verified refresh recovery for quote details, evidence references, and rationale.
 
 Dollar-denominated quote inputs display a fixed dollar prefix. Quote terms preserve the currency in the saved review and release draft.
 
 ## Revise before release
 
-The reviewer who recorded an unsent final decision can open Revise decision. The form starts with the recorded terms, rationale and evidence references. Save revised decision appends a new entry and marks the earlier decision superseded. This action keeps the disposition fixed and rebuilds the broker draft from the revised fields. The reviewer must still click Send. Released decisions and other reviewers’ entries cannot be edited through this flow.
+The reviewer who recorded an unsent final decision can open Revise decision. The form starts with the recorded terms, rationale and evidence references. Save revised decision appends a new entry and marks the earlier decision superseded. This action keeps the disposition fixed and rebuilds the broker preview from the recorded terms. The reviewer must still click Send. Released decisions and other reviewers’ entries cannot be edited through this flow.
 
 Database tests cover revision, stale revision and denial after Send. Chrome verified prefilled values, preservation of the superseded row and the revised message.

@@ -104,7 +104,7 @@ Each entry links to the definition. Main operations handle a user or service act
 
 ## Jobs
 
-- [release](../../server/jobs.py#L8) · `release(db: DB, user: Row, row: Row, message: str) → None` · @main Release a reviewed message once and atomically enqueue a policy record. Require the final reviewer.
+- [release](../../server/jobs.py#L8) · `release(db: DB, user: Row, row: Row) → None` · @main Release a reviewed message once and atomically enqueue a policy record. Require the final reviewer.
 - [deliver](../../server/jobs.py#L19) · `deliver(job: Row) → str` · @helper Deliver a queued alert or read-before-create by case ID. Return a receipt. Raise on unconfirmed delivery.
 
 ## Main
