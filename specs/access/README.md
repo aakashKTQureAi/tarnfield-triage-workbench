@@ -60,3 +60,5 @@ An authorized System Admin or explicitly permitted stakeholder can review the [c
 ## System impact and open questions
 
 See the [system diagram](../../system.excalidraw). Who can grant underwriting authority levels? Which authorizations govern [optional insurer data setup](../insurer-onboarding/README.md)? No implementation has been tested.
+
+Staff join via a [work email invitation](../staff-invitations/README.md). The prototype keeps approval separate from signup.

@@ -136,10 +136,18 @@ function admin() {
   let rows=''
   const tabs=`<footer>${button('Staff access','access',tab?'':'active')}${button('Training examples','dataset',tab?'active':'')}</footer>`
   if(!tab){
-    for(const [i,user] of staff.entries()) rows+=`<tr><td>${esc(user.name)}</td><td>${select('user'+i,'',staffRoles,user.role)}</td><td>${user.active?'Active':'Pending'}</td><td>${button(user.active?'Suspend':'Approve','approve'+i)}</td></tr>`
-    return tabs+`<article><h2>Staff access</h2><p>Verified brokers access their own submissions automatically. Role changes here affect sample accounts only.</p>
-    <div class="scroll"><table><thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Access</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <form class="stack" id="staff"><div class="fields"><label>Staff name<input name="person" required></label>${select('permission','Role',staffRoles)}</div><button>Create staff account</button></form></article>`
+    for(const [i,user] of staff.entries()){
+      const status=user.invited?'Invited':user.active?'Active':'Pending approval'
+      const action=user.invited?button('Preview email','preview'+i):button(user.active?'Suspend':'Approve','approve'+i)
+      rows+=`<tr><td><b>${esc(user.name)}</b><p>${esc(user.email)}</p></td><td>${select('user'+i,'',staffRoles,user.role)}</td><td>${status}</td><td>${action}</td></tr>`
+      if(user.invited&&user.preview) rows+=`<tr><td colspan="4"><div class="guide"><small>Simulated email · To ${esc(user.email)}</small>
+      <h2>Join Tarnfield as ${esc(user.role)}</h2><p>Hi ${esc(user.name)}, use your invitation to finish setting up staff access.</p>
+      <footer>${button('Open signup link','signup'+i,'primary')}</footer></div></td></tr>`
+    }
+    return tabs+`<article><h2>Invite staff</h2><p>Use a sample address. Preview the signup email below, then approve the account after signup.</p>
+    <form id="staff"><div class="fields"><label>Staff name<input name="person" required></label><label>Work email<input type="email" name="email" required placeholder="name@example.test"></label>
+    ${select('permission','Role',staffRoles)}<footer><button class="primary">Simulate invitation</button></footer></div></form></article>
+    <article><h2>Staff access</h2><div class="scroll"><table><thead><tr><th>Staff member</th><th>Role</th><th>Status</th><th>Access</th></tr></thead><tbody>${rows}</tbody></table></div></article>`
   }
   let count=0
   for(const e of matches()){
@@ -170,7 +178,7 @@ function reset() {
   Object.assign(state,{offer:state.coverage,premium:'$8,400',limit:'$3M',deductible:'$5,000',conditions:'None',source:'Schedule · row 8',limits:'$1M / $2M',sales:'$850,000'})
   role=0;tab=false;feedback=''
   library=new Set(['Claims history','Valuation','Occupancy'])
-  staff=[{name:'M. Ellis',role:'Auditor',active:false},{name:'A. Reed',role:'Underwriter',active:true}]
+  staff=[{name:'M. Ellis',email:'ellis@example.test',role:'Auditor',active:false},{name:'A. Reed',email:'reed@example.test',role:'Underwriter',active:true}]
   examples=[]
   for(const [i,auto] of ['Contested · Override','No recommendation','Contested','Contested · Override'].entries())
     examples.push({id:'TF-'+(1035+i),date:'2027-02-0'+(i+1),auto,choice:['Quote','Refer','Quote upheld','Decline'][i],tags:[[...library][i%3]],status:['Approved','Approved','Excluded','Unreviewed'][i]})
@@ -216,6 +224,7 @@ function submit(event) {
   event.preventDefault()
   const s=state, form=event.target, data=Object.fromEntries(new FormData(form))
   for(const input of form.elements) if(input.required&&!input.value.trim()) return notify('Please enter a value.')
+  if(form.id==='staff') for(const user of staff) if(user.email===data.email.trim().toLowerCase()) return notify('This email already has an account or invitation.')
   switch(form.id){
     case 'draft':
       Object.assign(s,data);s.value=s.coverage==='General liability'?0:Number(s.value)
@@ -249,7 +258,11 @@ function manage(id,data) {
       for(const e of examples) if(e.id===state.id&&!e.tags.includes(tag)) e.tags.push(tag)
     }
   }
-  if(id==='staff') staff.push({name:data.person,role:data.permission,active:false})
+  if(id==='staff'){
+    const email=data.email.trim().toLowerCase()
+    staff.unshift({name:data.person.trim(),email,role:data.permission,active:false,invited:true,preview:true})
+    notify('Invitation simulated. No email sent.')
+  }
   if(id==='filter'){
     if(data.from&&data.to&&data.from>data.to) return notify('Choose a valid date range.')
     filter=data
@@ -262,7 +275,9 @@ function click(event) {
   if(!a) return
   if(a.startsWith('role')) {role=Number(a.slice(4));window.scrollTo(0,0);$('#notice').textContent=''}
   if(a==='access'||a==='dataset') tab=a==='dataset'
-  if(a.startsWith('approve')) {const u=staff[a.slice(7)];u.active=!u.active}
+  if(a.startsWith('preview')) {const u=staff[a.slice(7)];u.preview=!u.preview}
+  if(a.startsWith('signup')) {const u=staff[a.slice(6)];if(u.invited){u.invited=false;notify('Signup simulated. Awaiting admin approval.')}}
+  if(a.startsWith('approve')) {const u=staff[a.slice(7)];if(!u.invited) u.active=!u.active}
   if(a==='clearFilter') manage('filter',{category:'All',from:'',to:''})
   if(['all','none','decline'].includes(a)) for(const e of matches()) e.selected=a==='all'&&e.status==='Approved'
   if(a==='train'||a==='evaluate'||a==='decline'){
