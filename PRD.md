@@ -235,7 +235,7 @@ Brokers must see when their own cases are assigned and how they progress. The [a
 
 The project owner approved a separate [release step](specs/broker-outcome/README.md). Once an authorized underwriter records a final quote or decline, the broker sees **Decision made** without the outcome. The underwriter reviews the broker-facing message and explicitly clicks **Send**. Only then can that broker see the reviewed message and outcome on their own case. The timeline stays at **Decision made**.
 
-The message must keep internal reasoning and evidence private. The broker receives an in-app alert on release. External outcome notification channels remain open. Automatic drafting is not required.
+Before Send, the recording reviewer can revise the recorded terms, rationale and evidence references. The revision preserves the earlier decision in the case history and prepares a fresh, editable broker message. The disposition stays the same. The message must keep internal reasoning and evidence private. The broker receives an in-app alert on release. External outcome notification channels remain open. Automatic drafting is not required.
 
 ### Policy system handoff
 

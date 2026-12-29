@@ -36,3 +36,5 @@ The [broker bell](../broker-notifications/README.md) shows a release alert. Exte
 ## Version 0 status
 
 The Chrome test recorded a senior quote and explicitly released it. The server test confirmed the broker could not read quote terms before release. See the [backend verification report](../version-zero/README.md).
+
+The default quote message places coverage, premium, limits and deductible on separate lines and places conditions in their own section. The underwriter can edit it before Send. Revising a decision regenerates the draft from the current terms.
