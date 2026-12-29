@@ -19,6 +19,10 @@ Self-registration grants only the Broker role, immediately after both email and 
 
 The Underwriter role includes standard, senior and Chief Underwriting Officer (CUO) authority levels. Standard quote authority extends through $10M total insured value, senior through $50M. Above $50M requires CUO review. A guide exception still requires referral.
 
+## Dataset permissions
+
+An authorized System Admin or explicitly permitted stakeholder can review the [curated dataset](../review-dataset/README.md), select or exclude individual examples and explicitly start or decline training. This is a permission within the existing role model. It conveys no underwriting authority. Brokers and staff without authorization cannot access the dataset or start a run.
+
 ## Acceptance examples and verification plan
 
 - Use two broker profiles. Verify each can open only its own cases, including through direct links. Neither sees staff notes, scores or recommendations.

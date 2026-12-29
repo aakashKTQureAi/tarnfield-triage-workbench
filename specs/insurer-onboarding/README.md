@@ -13,6 +13,8 @@ An insurer can begin with defaults immediately and later use historical examples
 - Upload only stages data. The insurer explicitly chooses **evaluation only** to test the current model without fitting parameters, or **training and evaluation** to fit a candidate and assess it. Neither choice changes the active model automatically.
 - Threshold tuning adjusts routing cutoffs independently of model parameters. It is not training. Neither evaluation nor training automatically activates a candidate model or threshold.
 
+For [curated case examples](../review-dataset/README.md), only individually selected examples may enter a training run. Review, selection and upload never initiate training. An authorized reviewer can decline training or explicitly start a candidate run. No automatic promotion or threshold update follows.
+
 ## Proposed data preparation
 
 Use de-identified sample cases for the demo. Keep unmatched records out of evaluation until reconciled. Preserve corrections, their sources and the applicable guide version where available.

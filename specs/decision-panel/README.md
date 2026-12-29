@@ -20,6 +20,12 @@ A general-purpose LLM turns the structured recommendation, its recorded reasons 
 
 The writing step cannot change the recommendation, evidence confidence, guideline fit, mandatory referrals, authority limits or human decision. It cannot invent a fact, reason or citation. If a reason is missing, leave the gap visible. The underwriter supplies their own rationale.
 
+## Human overrides and abstentions
+
+The project owner requires a free-text comment for any final outcome different from the recommendation. Ask what the underwriter verified and why the decision is justified. Do not require a reason dropdown. Keep the outcome pending if the comment is blank. No explanation can bypass quote limits or mandatory referral.
+
+Record a challenge independently of the final choice so a contested recommendation later upheld still enters the [review dataset](../review-dataset/README.md). When the model cannot recommend, show an explicit abstention and allow an authorized human to decide with rationale. An abstention is distinct from unavailable guideline fit.
+
 ## Behavior and acceptance examples
 
 1. Open a direct case with no assistant findings. Show the available evidence, both signals and model advice without implying an assistant cleared the case. Model output alone cannot set the broker status to Decision made.
@@ -30,10 +36,13 @@ The writing step cannot change the recommendation, evidence confidence, guidelin
 6. Give the writer a structured recommendation to refer for a guide exception with a cited guide entry. Check that the explanation describes that reason and cites the entry. Reject an invented claims concern or a change to decline.
 7. Remove the supporting reason and verify the writer supplies no substitute. Compare both signals, recommendation, rules and human decision before and after generation, including a case where the human disagrees.
 
+8. Attempt a permitted override with whitespace only. Expect no final decision. Enter “I checked the updated schedule against the application. The corrected total exceeds my quote limit, so I referred it.” Verify referral is recorded without a dropdown and the original text is unchanged.
+9. Attempt a standard underwriter quote above $10M with a detailed comment. Verify the comment grants no extra authority.
+
 ## Verification plan and system impact
 
 Use synthetic cases to exercise all three recommendations. Check exact quote limits and one dollar above each. Reconstruct the evidence, advice, decision, decision-maker and separate reasons from the [audit record](../audit/README.md). Verify broker views and alerts exclude internal recommendations, scores and notes. See the [workflow](../../workflow.excalidraw). No implementation has been tested.
 
 ## Open questions
 
-Does disagreement require an additional approval beyond existing authority rules? How should a missing recommendation be presented?
+Does disagreement require an additional approval beyond existing authority rules? How should staff explicitly mark a recommendation as contested?

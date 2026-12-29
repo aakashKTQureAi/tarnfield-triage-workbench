@@ -17,6 +17,8 @@ Do not infer a target label from a correction, the absence of a correction or an
 
 [Insurer data setup](../insurer-onboarding/README.md) is optional. Start with defaults and return later for evaluation alone or explicitly chosen training and evaluation. Fitting model parameters is separate from adjusting thresholds. No candidate activates automatically. Use corrections as evidence for a reviewed readiness label. Preserve what was known at intake separately from later corrections, decisions and reasons.
 
+AI extracts what the underwriter verified and why they justified an override from the free-text comment for later evaluation. Store this derived summary separately, linked to the verbatim audit comment. Preserve omissions rather than inventing reasons. [Automatic curation](../review-dataset/README.md) supplies review candidates only. No direct learning occurs.
+
 ## Proposed evaluation loop
 
 1. Review evidence sufficiency independently of fit. Evaluate fit against the guide only when assessable. Exclude unavailable fit from numeric fit comparisons.

@@ -12,6 +12,8 @@ Preserve the evidence used in the [decision panel](../decision-panel/README.md),
 
 For [scoring feedback](../scoring-feedback/README.md), distinguish the initial evidence confidence and guideline fit (including unavailable fit), any assistant correction and the underwriter’s decision and rationale. Preserve their order and authorship.
 
+Keep the underwriter’s free-text rationale verbatim. For a contested case, retain the challenge even if the final outcome agrees with the recommendation. Preserve an explicit abstention when applicable. Link the [review example](../review-dataset/README.md) to the evidence and decision record. AI-derived feedback must never replace the original comment.
+
 ## Acceptance criteria
 
 - Given a sampled submission, a reviewer can reconstruct the information used, recommendation, person, outcome and reason.
@@ -23,4 +25,4 @@ Walk through matching and differing decisions. Inspect each record independently
 
 ## System impact and open questions
 
-See the [system diagram](../../system.excalidraw). Which fields should cross the API, and when? Are extra override controls needed? No retention period was specified.
+See the [system diagram](../../system.excalidraw). Which fields should cross the API, and when?  No retention period was specified.

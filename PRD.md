@@ -29,6 +29,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Submission intake and review readiness](specs/intake/README.md)
 - [Building value conflicts](specs/building-value-conflicts/README.md)
 - [Optional insurer data setup](specs/insurer-onboarding/README.md)
+- [Curated review dataset](specs/review-dataset/README.md)
 - [Scoring feedback](specs/scoring-feedback/README.md)
 - [AI flags for assistant review](specs/assistant-flags/README.md)
 - [AI review routing](specs/review-routing/README.md)
@@ -125,6 +126,14 @@ A general-purpose LLM writes the summary and explanation from the structured rec
 Show the model’s **advisory recommendation** to quote, decline or refer with its reasons. Keep the **human decision** separate and pending until an authorized underwriter records the outcome and rationale. A guide exception requires referral. Quote authority limits apply regardless of the recommendation.
 
 Preserve the evidence used, model recommendation and reasons, human decision, decision-maker and rationale together in the audit record, including when the underwriter disagrees.
+
+### Overrides and curated examples
+
+The project owner requires an authorized underwriter who overrides a recommendation to explain in free text what they verified and why their decision is justified. No reason dropdown is required. Authority limits and mandatory referrals still apply. Keep the verbatim audit comment separate from any AI summary extracted for later evaluation.
+
+Automatically collect [review examples](specs/review-dataset/README.md) when a recommendation is contested, even if upheld, or when the model abstains and an underwriter decides. Preserve the original advice or abstention, evidence snapshot or references, human decision and rationale, provenance and review status.
+
+An authorized System Admin or explicitly permitted stakeholder may review, select or exclude individual examples and decline training. Training requires an explicit start and uses only selected examples. Collection and review never update the model, thresholds or deployment automatically.
 
 ### Optional insurer data setup
 
