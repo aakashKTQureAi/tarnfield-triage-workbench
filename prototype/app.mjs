@@ -193,6 +193,7 @@ function render() {
   for(const [i,name] of roles.entries()) $('#roles').innerHTML+=button(`<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[i]}"/></svg>${name}`,'role'+i,i===role?'active':'')
   $('#role').textContent=roles[role]
   $('#alerts').innerHTML=role===1||role===2?alerts():''
+  $('#account').innerHTML=profile()
   const title=role===4?'Administration':role===0&&s.status==='Draft'?'Prepare a submission':esc(s.name)
   const lead=`<div class="row lead"><div><small>${role===4?'System settings':'Submission　/　'+s.id}</small><h1>${title}</h1></div>${role===4?'':`<span class="badge">${s.status}</span>`}</div>`
   let body=''
@@ -275,6 +276,7 @@ function manage(id,data) {
 function click(event) {
   const a=event.target.closest('button')?.dataset.action
   if(!a) return
+  if(a==='logout') return login()
   if(a.startsWith('role')) {role=Number(a.slice(4));window.scrollTo(0,0);$('#notice').textContent=''}
   if(a.startsWith('alert-')){
     seen.add(role+'-'+a.slice(6))
@@ -338,7 +340,6 @@ screen.addEventListener('invalid',({target})=>{
   const details=target.closest('details')
   if(details) details.open=true
 },true)
-reset()
 /** @helper Given a submitted sample, return the next role shortcut. No information about a private decision enters a broker message. */
 function guide(s) {
   let next=2, task='Review the submission'
@@ -350,3 +351,54 @@ function guide(s) {
   if(next===role) return ''
   return `<div class="row guide"><span><b>Demo walkthrough</b>　${task}</span>${button('Switch to '+roles[next]+' →','role'+next)}</div>`
 }
+const demoUsers=[
+  ['Alex Brooks','alex'],['Jamie Lin','lin'],['A. Reed','reed'],['Taylor Ray','ray'],['Sam Park','park']
+]
+let signed, pending, registered
+/** @helper Return the selected role's demo contact or the signed-in profile for that role. Takes a role index. */
+function identity(i) {
+  if(signed?.role===roles[i]) return signed
+  return {name:demoUsers[i][0],email:demoUsers[i][1]+'@example.test',role:roles[i],mobile:'+1 202 555 014'+i}
+}
+/** @helper Render name and account actions for the current role. No inputs. Returns menu HTML. */
+function profile() {
+  const u=identity(role)
+  return `<details class="menu"><summary aria-label="Profile and account"><span class="avatar">${esc(u.name[0])}</span>${esc(u.name)}　⌄</summary>
+  <div class="popup"><small>Demo profile</small><h2>${esc(u.name)}</h2><b>${esc(u.role)}</b><p>${esc(u.email)}</p><p>${esc(u.mobile)}</p>${button('Log out','logout')}</div></details>`
+}
+/** @main Show the local login for a selected demo role index. Reset pending sign-in. Returns nothing. */
+function login(index=0) {
+  pending=null;signed=null
+  document.body.classList.add('locked')
+  const user=identity(index)
+  $('#entryContent').innerHTML=`<span class="badge">Demo mode</span><h1>Sign in</h1><p>Choose a sample profile or enter your demo details.</p>
+  <form class="stack" id="login">${select('demo','Sample profile',roles,roles[index])}
+  <label>Email address<input name="email" type="email" required value="${user.email}"></label>
+  <label>Mobile number<input name="mobile" required type="tel" value="${user.mobile}"></label>
+  <button class="primary">Get demo code →</button></form>${button('Create a broker account','register')}
+  <p>Use sample information only. No real messages will be sent.</p>`
+}
+/** @main Validate the local login or demo code form event. Show a challenge or enter the workspace. Returns nothing. */
+function authenticate(event) {
+  event.preventDefault()
+  const data=Object.fromEntries(new FormData(event.target))
+  if(event.target.id==='login'){
+    const email=data.email.trim().toLowerCase()
+    const candidates=[...staff,registered]
+    for(const i of roles.keys()) candidates.push(identity(i))
+    for(const u of candidates){
+      if(u?.email===email&&u.mobile===data.mobile.trim()&&u.active!==false) pending=u
+    }
+    if(!pending) return notify('Use an active demo account and matching mobile number.')
+    $('#entryContent').innerHTML=`<small>Mobile verification</small><h1>Enter your code</h1><p>Simulated for ${esc(pending.mobile)}. Demo code <b>246810</b>.</p>
+    <form class="stack" id="verify"><label>One-time code<input required inputmode="numeric" name="code" maxlength="6" autocomplete="one-time-code"></label><button class="primary">Sign in</button></form>${button('Back to sign in','logout')}`
+    return
+  }
+  if(data.code!=='246810') return notify('Incorrect demo code. Please try again.')
+  signed=pending;role=roles.indexOf(signed.role);pending=null;tab=false
+  document.body.classList.remove('locked')
+  $('#entryContent').replaceChildren()
+  render()
+}
+$('#entry').onsubmit=authenticate
+reset()
