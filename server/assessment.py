@@ -1,0 +1,34 @@
+from .advice import advise
+from .db import Row
+from .facts import recent
+from .intake import values
+
+def assess(s:Row) -> None:
+    """@main Recompute warnings and independent evidence and fit signals from active evidence. Mutates case without deciding."""
+    docs=[d for d in s["files"] if not d.get("old") and d["role"]=="Broker"]
+    warnings=[]
+    if not any(recent(d["facts"]) for d in docs):
+        warnings.append("Missing, incomplete or stale claims history. Request five years issued within 90 days.")
+    if s.get("confirmed") and s["stage"]!="Draft" and any(v["amount"]!=s["confirmed"] for v in values(s) if v["file"] in s.get("replies",[])):
+        warnings.append("A revised document differs from the confirmed building value. Verify with the broker.")
+    for d in docs:
+        f=d["facts"]
+        if f["unreadable"]:
+            warnings.append(d["name"]+" · Verify unreadable fields against the original.")
+        if f["fire"]:
+            warnings.append(d["name"]+" · Prior fire. Ask for repair evidence.")
+        warnings.extend(d["name"]+" · "+flag for flag in f.get("flags",[]))
+    s["exception"]=s.get("exception_requested",False) or any(d["facts"]["exception"] for d in docs)
+    ai=[d["facts"] for d in docs if d["facts"].get("ai")]
+    s["mode"]="OpenAI + checks" if ai else "Local checks"
+    s["confidence"]=min((v["confidence"] for v in ai),default=None)
+    fit=min((v["fit"] for v in ai if v["fit"] is not None),default=None)
+    if ai and (s["confidence"]<0.8 or fit is None):
+        warnings.append("Verify uncertain evidence or guide applicability.")
+    s["fit"]=None if warnings else fit
+    if s["fit"] is not None and 0.3<=s["fit"]<=0.8:
+        warnings.append("Verify uncertain guide fit with the reviewer.")
+    s["warnings"]=list(dict.fromkeys(warnings))
+    s["flagged"]=bool(warnings or s.get("flagged"))
+    s["review_needed"]=bool(warnings)
+    advise(s)
