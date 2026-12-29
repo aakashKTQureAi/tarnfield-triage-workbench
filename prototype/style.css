@@ -97,3 +97,25 @@ section{padding-top:22px}article{padding:17px}.fields,.pair{grid-template-column
 .popup{position:absolute;z-index:5;top:calc(100% + 12px);right:0;width:min(350px,90vw);padding:18px;border:1px solid var(--line);background:white;box-shadow:0 16px 46px #12243a22;border-radius:13px;display:grid;gap:12px;overflow-wrap:anywhere}
 .popup button{text-align:left;color:var(--teal)}
 @media(max-width:740px){.bar{display:flex;justify-content:flex-end;padding:10px 5%}.bar>span:first-child{display:none}}
+#entry,.locked>aside,.locked>main{display:none}
+.locked{display:block}
+.locked #entry{display:grid;grid-template-columns:42% 1fr;min-height:100vh;background:white}
+.intro{display:flex;flex-direction:column;justify-content:space-between;color:white;background:var(--ink);padding:8% 10%}
+.intro header{margin:0}
+.intro h1{font-size:clamp(35px,4vw,68px);margin:18px 0;line-height:1.06;letter-spacing:-1.8px}
+.intro small{color:#84ebd1}
+.intro p{color:#d2deeb;font-size:17px}
+.skyline{width:100%;margin-top:32px}
+.auth{display:grid;place-items:center;padding:38px 7%}
+#entryContent{width:min(100%,420px);min-width:0}
+.auth h1{margin:12px 0}
+.auth .stack{gap:18px;margin:26px 0 16px}
+.auth .primary{padding:13px}
+.auth button{width:100%}
+.avatar{display:grid;place-items:center;border-radius:50%;width:34px;height:34px;background:#e0f2ee;color:var(--teal);font-weight:650}
+#account .popup h2{font-size:17px}
+@media(max-width:740px){
+.locked #entry{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.intro{padding:20px 7%}.intro div,.skyline{display:none}
+.auth{align-items:start;padding-top:36px}
+}
