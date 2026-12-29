@@ -24,7 +24,7 @@ def routes(app:FastAPI) -> None:
                 return Response("Maximum request size is 16 MB",413)
         response=await call_next(req)
         response.headers.update({"Cache-Control":"no-store","X-Content-Type-Options":"nosniff",
-            "Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; form-action 'self'"})
+            "Referrer-Policy":"same-origin","Content-Security-Policy":"default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; form-action 'self'"})
         return response
 
     @app.exception_handler(HTTPException)

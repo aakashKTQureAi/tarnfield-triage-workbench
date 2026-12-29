@@ -1,0 +1,53 @@
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+const {test}=require('node:test')
+// @main Exercise server-rendered submission and referral in isolated local Chrome. Test context closes the session.
+test('workbook to senior quote',async t=>{
+  const b=await chromium.launch({channel:'chrome'})
+  // @helper Release browser after the test. No input. Returns cleanup promise.
+  t.after(()=>b.close())
+  const p=await b.newPage({viewport:{width:1360,height:900}})
+  p.setDefaultTimeout(3000)
+
+  // @helper Click a named submit control. Returns the browser promise.
+  const hit=name=>p.getByRole('button',{name,exact:true}).click()
+  // @helper Enter the requested demo identity. Returns after navigating to its workspace.
+  async function login(index){
+    await p.context().clearCookies()
+    await p.goto('http://127.0.0.1:8767/')
+    await p.selectOption('#demo',String(index))
+    await hit('Get verification code →')
+    await hit('Continue')
+    await p.waitForSelector('main')
+  }
+  await login(0)
+  await p.goto('http://127.0.0.1:8767/?new')
+  await hit('Senior referral')
+  await p.waitForSelector('[value=submit]')
+  if(process.env.PREVIEW) await p.screenshot({path:'/tmp/backend-draft.png'})
+  const url=p.url()
+  await hit('Submit for review →')
+  await p.getByText('Submission progress').waitFor()
+  await login(5)
+  await p.goto(url)
+  const index=(await p.innerText('main')).includes('user7@example.test')?7:2
+  await login(index)
+  await p.goto(url)
+  assert.equal(await p.inputValue('[name=choice]'),'Refer')
+  await p.fill('[name=reason]','Outside my authority')
+  await hit('Record decision')
+  await p.getByText('Outside my authority').waitFor()
+  await login(3)
+  await p.goto(url)
+  await p.fill('[name=premium]','10000')
+  await p.fill('[name=limits]','12000000')
+  await p.fill('[name=conditions]','None')
+  await p.fill('[name=deductible]','25000')
+  await p.fill('[name=reason]','Senior verified')
+  await hit('Record decision')
+  await hit('Send to broker')
+  await p.getByText('Released to broker').waitFor()
+  await login(0)
+  await p.goto(url)
+  assert.match(await p.innerText('main'),/10000/)
+})
