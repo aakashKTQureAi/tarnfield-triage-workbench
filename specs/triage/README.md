@@ -16,6 +16,8 @@ Review all [outstanding warnings](../broker-template/README.md) visible to the a
 
 Compare industry, building type and state against a quarterly guide. In the [decision panel](../decision-panel/README.md), explain the model’s advisory recommendation and show the applicable authority tier separately from the human decision. An authorized human underwriter selects quote, decline or refer. Senior and CUO are [authority levels within the Underwriter role](../access/README.md). System Admin access alone cannot authorize these actions. Use a clearly labeled demo guide for unspecified rules.
 
+**Agreed escalation behavior.** Each referral keeps its originating review intact on the original case. The recipient adds a [separate review](../decision-panel/README.md#escalation-reviews) with their own rationale and evidence. During escalation show the pending destination and Under review. A referral alone never becomes a final outcome. Check that a further referral to CUO preserves both earlier reviews and that only an authorized final quote or decline can replace pending status.
+
 ## Acceptance criteria
 
 - At every referral, both signals remain visible together to authorized higher-level reviewers, the assigned underwriter and underwriting assistants. A missing fit is shown as unavailable.

@@ -38,6 +38,10 @@ Preserve the permanent case and append-only audit history independently of the [
 
 Record the human decision time separately from the [broker release](../broker-outcome/README.md). Capture the sender, release time and exact reviewed message when sent. An unsent decision has no release timestamp. A referral records the human action without a final outcome release. Do not treat a policy-system handoff as a broker send.
 
+## Escalation history
+
+Append each recorded review to the original case timeline as its own event with reviewer, authority at that time, timestamp, decision, destination if referred, verbatim rationale and notes, and any reviewer-added documents or stable evidence versions. Derive the current authorized outcome without rewriting prior events. Verify TF-1076 shows Reed’s schedule and Chen’s valuation on their respective rows and no release until Send.
+
 ## Acceptance criteria
 
 - Test edit and delete as Broker, Underwriting Assistant, Underwriter, System Admin and Auditor. Deny every attempt and preserve the original event. Reject unauthorized appends.

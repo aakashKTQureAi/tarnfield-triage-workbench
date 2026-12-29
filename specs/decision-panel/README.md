@@ -65,6 +65,12 @@ Only Send for a final quote or decline starts the [policy handoff](../policy-han
 - Verify a referral needs a reason and destination. Accept an authority-derived destination only with a human decision. During escalation the broker sees Under review.
 - Test both advice and abstention. Verify the acting underwriter, decision time and original model response are captured automatically.
 
+## Escalation reviews
+
+Show one visible row per review, including repeat reviews by the same person. Include reviewer, authority at review time, timestamp, choice and referral destination when applicable, rationale, notes and any documents or versioned evidence references added by that reviewer. Keep earlier entries read-only. Highlight the current authorized outcome separately.
+
+**Acceptance example.** On TF-1076, A. Reed refers $12M to senior at 09:35 with the schedule. At 11:20 S. Chen records a quote with a valuation and separate rationale. Verify two rows on one case, an unchanged first row, and only the senior quote marked current. The broker sees Decision made until Send.
+
 ## Shared case permissions
 
 Underwriters may edit their own authorized drafts before recording a decision or sending a message. Show assistant findings and clarification as read-only through senior and CUO review. The server rejects cross-role changes and deletions and protects finalized records under the [shared case rules](../access/README.md#shared-case-record).

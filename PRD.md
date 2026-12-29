@@ -67,6 +67,8 @@ Once both email and mobile are verified, the broker immediately receives Broker 
 
 **Shared case ownership.** Assistants and underwriters may read authorized portions of each other’s work. Neither may edit or delete the other role’s records, even during senior or CUO review. Assistants own preparation findings and clarification. Underwriters own decisions, rationale, terms and release. The panel marks cross-role work read-only and the server enforces the same [draft and record permissions](specs/access/README.md#shared-case-record). Final records and original evidence remain intact.
 
+**Escalation reviews.** On the shared case, each review gets a separate visible row with reviewer, authority level, time, decision or referral destination, rationale and notes, and any evidence references or documents added. Even a higher authority cannot edit, delete or add comments to another reviewer’s row. Retain every entry on the append-only timeline. Mark the current authorized outcome separately from earlier referrals.
+
 ### Auditor case review
 
 The Auditor role is confirmed. Under the [proposed permissions](specs/auditor/README.md), a System Admin grants read-only access to cases within an assigned audit scope. Auditors could reconstruct the evidence available at decision time, model recommendation or abstention, human decision and rationale, and whether the outcome was released to the broker. They could not edit cases, make decisions, send outcomes or change access. Export and the method for defining audit scope remain open.
@@ -87,15 +89,15 @@ Follow the page’s typography, color palette, spacing, controls and interaction
 
 ### Proposed portal wireframes
 
-[Editable Excalidraw board](wireframes/portal.excalidraw) · Eight screens propose a mixed theme inspired by the Lyzr reference. A dark header anchors light panels. Violet highlights actions, teal marks progress and the confidence meter, and amber highlights warnings. Text labels keep meaning clear without color. The controls are illustrative. All documents, scores, values and terms are synthetic examples, with no pricing rule implied.
+[Editable Excalidraw board](wireframes/portal.excalidraw) · Ten screens propose a mixed theme inspired by the Lyzr reference. A dark header anchors light panels. Violet highlights actions, teal marks progress and the confidence meter, and amber highlights warnings. Text labels keep meaning clear without color. The controls are illustrative. All documents, scores, values and terms are synthetic examples, with no pricing rule implied.
 
 - **Broker** — [Upload, check and submit](wireframes/broker-draft.svg) · [Track a case and reply](wireframes/broker-track.svg)
 - **Underwriting Assistant** — [Verify a flag and request clarification](wireframes/assistant-review.svg)
-- **Underwriter** — [Review evidence and record a decision](wireframes/underwriter-decision.svg) · [Review and release the message](wireframes/underwriter-release.svg)
-- **Auditor** — [Read the case timeline and inspect evidence versions](wireframes/auditor-history.svg)
+- **Underwriter** — [Review evidence and record a decision](wireframes/underwriter-decision.svg) · [Review and release the message](wireframes/underwriter-release.svg) · [Compare escalation reviews](wireframes/underwriter-escalation.svg)
+- **Auditor** — [Read the case timeline and inspect evidence versions](wireframes/auditor-history.svg) · [Trace the same escalation](wireframes/auditor-escalation.svg)
 - **System Admin** — [Manage staff accounts and permissions](wireframes/admin-access.svg) · [Review examples and choose whether to train](wireframes/admin-dataset.svg)
 
-The broker, staff and auditor screens follow one case at different stages. The broker confirms the $3M value before submitting. Staff request missing claims history. After the reply, the underwriter records a quote before separately choosing Send. The proposed Auditor view assumes read-only access to an authorized case. How audit scope is assigned remains open. The training screen uses separate synthetic cases.
+The intake and release examples follow TF-1042. Both escalation views show TF-1076. The broker confirms the $3M value before submitting. Staff request missing claims history. After the reply, the underwriter records a quote before separately choosing Send. The proposed Auditor view assumes read-only access to an authorized case. How audit scope is assigned remains open. The training screen uses separate synthetic cases.
 
 ### Broker authentication
 

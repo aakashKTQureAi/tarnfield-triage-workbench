@@ -34,6 +34,8 @@ Check case access, role, record owner, fields and draft state on the server for 
 
 **Proposed disagreement workflow.** Add a separately attributed note or return the issue to its owner. A correction to finalized work appends a linked event with actor, time and reason, preserving the original.
 
+**Same-role protection.** Enforce reviewer identity as well as role and authority on the server. A reviewer may write only their own authorized open draft. Even a senior or CUO cannot edit, delete, attach documents or append notes to someone else’s row. Disable those controls and reject direct requests. Verify a senior can instead add a separate review to the same case. A returning reviewer also starts a fresh entry after recording a review.
+
 ## Dataset permissions
 
 An authorized System Admin or explicitly permitted stakeholder can review the [curated dataset](../review-dataset/README.md), select or exclude individual examples and explicitly start or decline training. This is a permission within the existing role model. It conveys no underwriting authority. Brokers and staff without authorization cannot access the dataset or start a run.

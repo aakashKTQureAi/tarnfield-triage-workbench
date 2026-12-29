@@ -2,6 +2,8 @@
 
 [Project owner decision](../../PRD.md#auditor-case-review) · Auditor is the fifth portal role. Scoped read-only permissions are proposed. The [append-only audit log](../audit/README.md) is required for all five roles.
 
+**Escalation view.** Within the authorized timeline, display each [review event](../audit/README.md#escalation-history) separately with its own evidence and reasoning. Verify the auditor can distinguish the original referral, current authorized decision and any later broker release.
+
 ## User need
 
 Reconstruct what staff knew at each decision, why they acted and what the broker received.
