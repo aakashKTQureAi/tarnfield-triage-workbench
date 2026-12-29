@@ -13,7 +13,7 @@ nav button,aside button{display:flex;align-items:center;gap:13px;text-align:left
 nav button.active,aside button:hover{background:#26445a;color:#84ebd1}
 svg{flex-shrink:0;vertical-align:middle}
 .sandbox{margin-top:auto;padding-top:28px}
-aside select{background:#20364e;border-color:#43576b;font-size:14px;width:100%}
+aside select{background-color:#20364e;border-color:#43576b;font-size:14px;width:100%}
 aside p{color:#adbed1;font-size:12px;border-top:1px solid #36495e;padding:18px 9px 0;margin:12px 0 0}
 .bar,.row,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .bar{padding:21px 4%;background:white;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
@@ -30,6 +30,17 @@ article{background:white;border-radius:14px;padding:24px;border:1px solid var(--
 article h2+div,article h2+form,article h2+label{margin-top:18px}
 label{display:grid;gap:6px;font-size:13px;font-weight:550;min-width:0}
 input,select,textarea{width:100%;font-weight:400;font-size:14px;min-width:0}
+select{
+  appearance:none;
+  padding-right:40px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%23485d73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 13px center;
+  background-size:16px 16px;
+  cursor:pointer;
+}
+aside select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%23d7e5f2' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(forced-colors:active){select,aside select{appearance:auto;background-image:none;padding-right:13px}}
 input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--teal)}
 textarea{min-height:85px;resize:vertical}
 .fields,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}

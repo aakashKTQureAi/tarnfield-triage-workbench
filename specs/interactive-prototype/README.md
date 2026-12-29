@@ -38,3 +38,5 @@ Confirm layout and workflow before implementing server-side functionality.
 Five automated tests passed with Node and Chrome. Checked independent fixtures, exact authority boundaries, private drafts, role navigation, reset, missing-report reply, quote visibility before and after release, decline, both referral scenarios, admin filtering, selected counts and phone-width overflow in staff and broker views. The Actions file passed actionlint locally. Remote CI and deployment are untested.
 
 The first review uses static HTML, CSS and JavaScript modules. All values and authority decisions are synthetic. Scenarios drive results even if file names or business data change. No real accounts, persistent records, upload parsing, notifications or external integrations are active. Owner review remains pending.
+
+Shared dropdowns use a vertically centered chevron inset 13 px from the right with 40 px reserved for the indicator. Verified in Chrome on desktop and phone widths and against the dark scenario picker. All five tests passed. Forced colors use the native control.
