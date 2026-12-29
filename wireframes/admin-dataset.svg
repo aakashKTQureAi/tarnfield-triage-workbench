@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-label="Review training examples">
+<rect x="0" y="0" width="1200" height="1200" fill="#f8f9fd" stroke="#bbc6da" stroke-dasharray="none"/>
+<rect x="0" y="0" width="1200" height="76" fill="#172039" stroke="#172039" stroke-dasharray="none"/>
+<text x="44" y="44" font-family="Arial,sans-serif" font-size="23" fill="#ffffff">Tarnfield     ·     System Admin</text>
+<text x="44" y="142" font-family="Arial,sans-serif" font-size="38" fill="#202020">Review training examples</text>
+<text x="46" y="184" font-family="Arial,sans-serif" font-size="21" fill="#46536a">Authorized reviewers only     /     Inspect each case before selecting it for a training run.</text>
+<rect x="44" y="218" width="1112" height="135" fill="#edf1ff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="255" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Optional model improvement</text>
+<text x="68" y="286" font-family="Arial,sans-serif" font-size="23" fill="#202020">Keep the current model or evaluate it without training.</text>
+<text x="68" y="325" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Collecting examples never starts a training run.</text>
+<rect x="845" y="260" width="277" height="50" fill="#ffffff" stroke="#46536a" stroke-dasharray="none"/>
+<text x="861" y="291" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Evaluate current model</text>
+<rect x="44" y="377" width="1112" height="458" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="414" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Examples     ·     Open a case to review its evidence, original advice and human rationale</text>
+<text x="68" y="464" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Case</text>
+<text x="245" y="464" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Model record</text>
+<text x="596" y="464" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Human decision</text>
+<text x="869" y="464" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Review status</text>
+<rect x="68" y="492" width="1058" height="1" fill="#bbc6da" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="535" font-family="Arial,sans-serif" font-size="20" fill="#4934bc">TF-1038</text>
+<text x="245" y="535" font-family="Arial,sans-serif" font-size="20" fill="#172039">Decline contested</text>
+<text x="596" y="535" font-family="Arial,sans-serif" font-size="20" fill="#172039">Quote</text>
+<text x="869" y="535" font-family="Arial,sans-serif" font-size="20" fill="#006758">Selected</text>
+<text x="1040" y="533" font-family="Arial,sans-serif" font-size="18" fill="#4934bc">Exclude</text>
+<rect x="68" y="571" width="1058" height="1" fill="#bbc6da" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="614" font-family="Arial,sans-serif" font-size="20" fill="#4934bc">TF-1039</text>
+<text x="245" y="614" font-family="Arial,sans-serif" font-size="20" fill="#172039">No recommendation</text>
+<text x="596" y="614" font-family="Arial,sans-serif" font-size="20" fill="#172039">Refer</text>
+<text x="869" y="614" font-family="Arial,sans-serif" font-size="20" fill="#46536a">Unreviewed</text>
+<text x="1040" y="612" font-family="Arial,sans-serif" font-size="18" fill="#4934bc">Select</text>
+<rect x="68" y="650" width="1058" height="1" fill="#bbc6da" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="693" font-family="Arial,sans-serif" font-size="20" fill="#4934bc">TF-1040</text>
+<text x="245" y="693" font-family="Arial,sans-serif" font-size="20" fill="#172039">Quote contested</text>
+<text x="596" y="693" font-family="Arial,sans-serif" font-size="20" fill="#172039">Quote upheld</text>
+<text x="869" y="693" font-family="Arial,sans-serif" font-size="20" fill="#46536a">Excluded</text>
+<text x="1040" y="691" font-family="Arial,sans-serif" font-size="18" fill="#4934bc">Select</text>
+<rect x="68" y="729" width="1058" height="1" fill="#bbc6da" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="772" font-family="Arial,sans-serif" font-size="20" fill="#4934bc">TF-1041</text>
+<text x="245" y="772" font-family="Arial,sans-serif" font-size="20" fill="#172039">Referral contested</text>
+<text x="596" y="772" font-family="Arial,sans-serif" font-size="20" fill="#172039">Pending</text>
+<text x="869" y="772" font-family="Arial,sans-serif" font-size="20" fill="#46536a">Ineligible</text>
+<rect x="44" y="858" width="1112" height="278" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="895" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Training selection</text>
+<text x="68" y="932" font-family="Arial,sans-serif" font-size="25" fill="#202020">1 example selected     ·     TF-1038 only</text>
+<text x="68" y="979" font-family="Arial,sans-serif" font-size="20" fill="#46536a">Training creates a candidate. It does not change live thresholds or deploy a model.</text>
+<rect x="68" y="1036" width="209" height="50" fill="#ffffff" stroke="#46536a" stroke-dasharray="none"/>
+<text x="84" y="1067" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Decline training</text>
+<rect x="805" y="1036" width="320" height="50" fill="#533aca" stroke="#533aca" stroke-dasharray="none"/>
+<text x="821" y="1067" font-family="Arial,sans-serif" font-size="19" fill="#ffffff">Start training on 1 case</text>
+</svg>

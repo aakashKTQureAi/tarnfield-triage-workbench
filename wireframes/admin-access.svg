@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-label="Account access">
+<rect x="0" y="0" width="1200" height="1200" fill="#f8f9fd" stroke="#bbc6da" stroke-dasharray="none"/>
+<rect x="0" y="0" width="1200" height="76" fill="#172039" stroke="#172039" stroke-dasharray="none"/>
+<text x="44" y="44" font-family="Arial,sans-serif" font-size="23" fill="#ffffff">Tarnfield     ·     System Admin</text>
+<text x="44" y="142" font-family="Arial,sans-serif" font-size="38" fill="#202020">Account access</text>
+<text x="46" y="184" font-family="Arial,sans-serif" font-size="21" fill="#46536a">Staff accounts and permissions     /     Administrative access alone grants no underwriting authority.</text>
+<rect x="44" y="218" width="1112" height="145" fill="#edf1ff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="255" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Broker access</text>
+<text x="68" y="291" font-family="Arial,sans-serif" font-size="23" fill="#202020">Brokers can access their own cases as soon as email and mobile are verified.</text>
+<text x="68" y="330" font-family="Arial,sans-serif" font-size="19" fill="#46536a">No staff approval is needed. Brokers cannot grant themselves staff roles.</text>
+<rect x="44" y="388" width="502" height="748" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="425" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Staff directory</text>
+<rect x="68" y="451" width="238" height="50" fill="#ffffff" stroke="#46536a" stroke-dasharray="none"/>
+<text x="84" y="482" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Create staff account</text>
+<rect x="68" y="535" width="454" height="120" fill="#edf1ff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="86" y="576" font-family="Arial,sans-serif" font-size="23" fill="#202020">M. Ellis</text>
+<text x="86" y="615" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Auditor</text>
+<text x="322" y="573" font-family="Arial,sans-serif" font-size="18" fill="#914000">Pending approval</text>
+<rect x="68" y="674" width="454" height="120" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="86" y="715" font-family="Arial,sans-serif" font-size="23" fill="#202020">J. Lin</text>
+<text x="86" y="754" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Underwriting Assistant</text>
+<text x="322" y="712" font-family="Arial,sans-serif" font-size="18" fill="#006758">Active</text>
+<rect x="68" y="813" width="454" height="120" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="86" y="854" font-family="Arial,sans-serif" font-size="23" fill="#202020">A. Reed</text>
+<text x="86" y="893" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Underwriter</text>
+<text x="322" y="851" font-family="Arial,sans-serif" font-size="18" fill="#006758">Active</text>
+<rect x="68" y="952" width="454" height="120" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="86" y="993" font-family="Arial,sans-serif" font-size="23" fill="#202020">S. Park</text>
+<text x="86" y="1032" font-family="Arial,sans-serif" font-size="19" fill="#46536a">System Admin</text>
+<text x="322" y="990" font-family="Arial,sans-serif" font-size="18" fill="#006758">Active</text>
+<rect x="570" y="388" width="586" height="748" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="594" y="425" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Selected staff account</text>
+<text x="594" y="480" font-family="Arial,sans-serif" font-size="29" fill="#202020">M. Ellis</text>
+<text x="594" y="521" font-family="Arial,sans-serif" font-size="20" fill="#914000">Pending approval</text>
+<text x="594" y="586" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Assigned role</text>
+<rect x="594" y="603" width="510" height="54" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="610" y="636" font-family="Arial,sans-serif" font-size="20" fill="#202020">Auditor</text>
+<text x="976" y="635" font-family="Arial,sans-serif" font-size="18" fill="#4934bc">Change role</text>
+<text x="594" y="727" font-family="Arial,sans-serif" font-size="22" fill="#202020">Permissions</text>
+<text x="594" y="775" font-family="Arial,sans-serif" font-size="20" fill="#202020">Read assigned cases and versioned evidence.</text>
+<text x="594" y="815" font-family="Arial,sans-serif" font-size="20" fill="#202020">No edits, decisions, release or access changes.</text>
+<text x="594" y="869" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Audit history is append-only for every role.</text>
+<rect x="594" y="921" width="258" height="50" fill="#ffffff" stroke="#46536a" stroke-dasharray="none"/>
+<text x="610" y="952" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Manage permissions</text>
+<rect x="594" y="1040" width="243" height="50" fill="#533aca" stroke="#533aca" stroke-dasharray="none"/>
+<text x="610" y="1071" font-family="Arial,sans-serif" font-size="19" fill="#ffffff">Approve account</text>
+</svg>

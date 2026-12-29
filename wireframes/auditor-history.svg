@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-label="Case history">
+<rect x="0" y="0" width="1200" height="1200" fill="#f8f9fd" stroke="#bbc6da" stroke-dasharray="none"/>
+<rect x="0" y="0" width="1200" height="76" fill="#172039" stroke="#172039" stroke-dasharray="none"/>
+<text x="44" y="44" font-family="Arial,sans-serif" font-size="23" fill="#ffffff">Tarnfield     ·     Auditor</text>
+<text x="44" y="142" font-family="Arial,sans-serif" font-size="38" fill="#202020">Case history</text>
+<text x="46" y="184" font-family="Arial,sans-serif" font-size="21" fill="#46536a">TF-1042     /     Cedar Lane Printworks LLC     /     Property     /     18 Mill Road</text>
+<rect x="44" y="218" width="1112" height="94" fill="#edf1ff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="255" font-family="Arial,sans-serif" font-size="17" fill="#46536a">February 8, 2027     ·     All times local</text>
+<text x="68" y="284" font-family="Arial,sans-serif" font-size="21" fill="#202020">One case     /     Assigned to A. Reed throughout</text>
+<text x="907" y="279" font-family="Arial,sans-serif" font-size="21" fill="#006758">Read-only history</text>
+<rect x="44" y="334" width="1112" height="814" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="371" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Event history     ·     Original records preserved</text>
+<text x="68" y="415" font-family="Arial,sans-serif" font-size="22" fill="#202020">09:10</text>
+<text x="68" y="447" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Broker</text>
+<text x="299" y="416" font-family="Arial,sans-serif" font-size="23" fill="#202020">Submission received</text>
+<text x="299" y="448" font-family="Arial,sans-serif" font-size="19" fill="#202020">Application p. 3 showed $2M. Schedule row 8 showed $3M.</text>
+<text x="299" y="477" font-family="Arial,sans-serif" font-size="19" fill="#202020">Broker confirmed $3M. Five-year claims history missing.</text>
+<text x="967" y="414" font-family="Arial,sans-serif" font-size="18" fill="#4934bc">Original files</text>
+<rect x="68" y="504" width="1060" height="1" fill="#bbc6da" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="540" font-family="Arial,sans-serif" font-size="22" fill="#202020">09:24</text>
+<text x="68" y="572" font-family="Arial,sans-serif" font-size="17" fill="#46536a">J. Lin · Assistant</text>
+<text x="299" y="541" font-family="Arial,sans-serif" font-size="23" fill="#202020">Clarification requested</text>
+<text x="299" y="573" font-family="Arial,sans-serif" font-size="19" fill="#202020">“Please provide five years of claims history in a report</text>
+<text x="299" y="602" font-family="Arial,sans-serif" font-size="19" fill="#202020">issued within the last 90 days.”</text>
+<text x="967" y="539" font-family="Arial,sans-serif" font-size="18" fill="#4934bc">Request</text>
+<rect x="68" y="629" width="1060" height="1" fill="#bbc6da" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="665" font-family="Arial,sans-serif" font-size="22" fill="#202020">10:08</text>
+<text x="68" y="697" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Broker</text>
+<text x="299" y="666" font-family="Arial,sans-serif" font-size="23" fill="#202020">Reply received</text>
+<text x="299" y="698" font-family="Arial,sans-serif" font-size="19" fill="#202020">“I’ve attached the updated five-year report.”</text>
+<text x="299" y="727" font-family="Arial,sans-serif" font-size="19" fill="#202020">Evidence v2 adds Claims-history.pdf to the original files.</text>
+<text x="967" y="664" font-family="Arial,sans-serif" font-size="18" fill="#4934bc">Evidence v2</text>
+<rect x="68" y="754" width="1060" height="1" fill="#bbc6da" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="790" font-family="Arial,sans-serif" font-size="22" fill="#202020">10:19</text>
+<text x="68" y="822" font-family="Arial,sans-serif" font-size="17" fill="#46536a">J. Lin · Assistant</text>
+<text x="299" y="791" font-family="Arial,sans-serif" font-size="23" fill="#202020">Reassessment after verification</text>
+<text x="299" y="823" font-family="Arial,sans-serif" font-size="19" fill="#202020">Five years verified. Report issued 12 days ago. No open flags.</text>
+<text x="299" y="852" font-family="Arial,sans-serif" font-size="19" fill="#202020">Model advised quote. Occupancy and state fit the demo guide.</text>
+<text x="967" y="789" font-family="Arial,sans-serif" font-size="18" fill="#4934bc">Model record</text>
+<rect x="68" y="879" width="1060" height="1" fill="#bbc6da" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="915" font-family="Arial,sans-serif" font-size="22" fill="#202020">10:35</text>
+<text x="68" y="947" font-family="Arial,sans-serif" font-size="17" fill="#46536a">A. Reed · Underwriter</text>
+<text x="299" y="916" font-family="Arial,sans-serif" font-size="23" fill="#202020">Quote recorded     ·     Not yet released</text>
+<text x="299" y="948" font-family="Arial,sans-serif" font-size="19" fill="#202020">“I verified the schedule and current claims report.</text>
+<text x="299" y="977" font-family="Arial,sans-serif" font-size="19" fill="#202020">The risk fits the demo guide and my authority.”</text>
+<text x="967" y="914" font-family="Arial,sans-serif" font-size="18" fill="#4934bc">Decision record</text>
+<rect x="68" y="1004" width="1060" height="1" fill="#bbc6da" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="1040" font-family="Arial,sans-serif" font-size="22" fill="#202020">10:42</text>
+<text x="68" y="1072" font-family="Arial,sans-serif" font-size="17" fill="#46536a">A. Reed · Underwriter</text>
+<text x="299" y="1041" font-family="Arial,sans-serif" font-size="23" fill="#202020">Broker message sent</text>
+<text x="299" y="1073" font-family="Arial,sans-serif" font-size="19" fill="#202020">“We offer $3M building coverage at a premium of $8,400</text>
+<text x="299" y="1102" font-family="Arial,sans-serif" font-size="19" fill="#202020">with a $5,000 deductible and no additional conditions.”</text>
+<text x="967" y="1039" font-family="Arial,sans-serif" font-size="18" fill="#4934bc">Release record</text>
+</svg>

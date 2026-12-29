@@ -85,13 +85,15 @@ Follow the page’s typography, color palette, spacing, controls and interaction
 
 ### Proposed portal wireframes
 
-[Editable Excalidraw board](wireframes/portal.excalidraw) · Five screens propose a mixed theme inspired by the Lyzr reference. A dark header anchors light panels. Violet highlights actions, teal marks progress and the confidence meter, and amber highlights warnings. Text labels keep meaning clear without color. The controls are illustrative. All documents, scores, values and terms are synthetic examples, with no pricing rule implied.
+[Editable Excalidraw board](wireframes/portal.excalidraw) · Eight screens propose a mixed theme inspired by the Lyzr reference. A dark header anchors light panels. Violet highlights actions, teal marks progress and the confidence meter, and amber highlights warnings. Text labels keep meaning clear without color. The controls are illustrative. All documents, scores, values and terms are synthetic examples, with no pricing rule implied.
 
 - **Broker** — [Upload, check and submit](wireframes/broker-draft.svg) · [Track a case and reply](wireframes/broker-track.svg)
 - **Underwriting Assistant** — [Verify a flag and request clarification](wireframes/assistant-review.svg)
 - **Underwriter** — [Review evidence and record a decision](wireframes/underwriter-decision.svg) · [Review and release the message](wireframes/underwriter-release.svg)
+- **Auditor** — [Read the case timeline and inspect evidence versions](wireframes/auditor-history.svg)
+- **System Admin** — [Manage staff accounts and permissions](wireframes/admin-access.svg) · [Review examples and choose whether to train](wireframes/admin-dataset.svg)
 
-The examples show one case at different stages. The broker confirms the $3M value before submitting. Staff request missing claims history. After the reply, the underwriter records a quote before separately choosing Send. Auditor and System Admin layouts are planned for a later pass.
+The broker, staff and auditor screens follow one case at different stages. The broker confirms the $3M value before submitting. Staff request missing claims history. After the reply, the underwriter records a quote before separately choosing Send. The proposed Auditor view assumes read-only access to an authorized case. How audit scope is assigned remains open. The training screen uses separate synthetic cases.
 
 ### Broker authentication
 
