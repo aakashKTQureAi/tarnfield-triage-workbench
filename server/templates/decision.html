@@ -1,17 +1,20 @@
-<article><h2>{{u.role}} decision</h2>
+<article><h2>{{'Revise decision' if revising else u.role+' decision'}}</h2>
+{% if revising %}<p>Saving creates a revised decision and keeps the earlier version in the case history.</p>{% endif %}
 <p>Total insured value · {{'${:,}'.format(s.total)}} · {{'Mandatory referral' if required_tier>s.level else 'Within authority'}}</p>
 <form id="review-draft" data-account="{{u.email}}" class="stack" method="post" action="/" enctype="multipart/form-data">{{key()}}
-<label>Human decision<select name="choice">
+{% if revising %}<input type="hidden" name="revision" value="yes">
+<label>Human decision<select name="choice"><option>{{prior.choice}}</option></select></label>
+{% else %}<label>Human decision<select name="choice">
 {% if required_tier<=s.level %}<option>Quote</option><option>Decline</option>{% endif %}
 {% if s.level<2 %}<option value="Refer">Refer to {{tiers[[s.level+1,required_tier]|max]}}</option>{% endif %}
-</select></label>
-<fieldset data-choice class="fields">{{field('coverage','Offered coverage')}}{{currency('premium','Premium',s.get('premium',''))}}{{currency('limits','Limits',s.get('limits',''))}}
-{{currency('deductible','Deductible',s.get('deductible',''))}}
+</select></label>{% endif %}
+<fieldset data-choice class="fields"><label>Offered coverage<input name="coverage" value="{{prior.terms.get('coverage','') if revising else s.coverage}}"></label>{{currency('premium','Premium',prior.terms.get('premium','') if revising else s.get('premium',''))}}{{currency('limits','Limits',prior.terms.get('limits','') if revising else s.get('limits',''))}}
+{{currency('deductible','Deductible',prior.terms.get('deductible','') if revising else s.get('deductible',''))}}
 <label class="full-field">Conditions
-<textarea name="conditions" rows="4" required placeholder="Enter quote-specific conditions, one per line, or type None."></textarea></label></fieldset>
-<label>What did you verify and why is this decision justified?<textarea required name="reason"></textarea></label>
+<textarea name="conditions" rows="4" required placeholder="Enter quote-specific conditions, one per line, or type None.">{{prior.terms.get('conditions','') if revising}}</textarea></label></fieldset>
+<label>What did you verify and why is this decision justified?<textarea required name="reason">{{prior.reason if revising}}</textarea></label>
 <label>Evidence references
-<textarea name="source" rows="4" placeholder="List document names, pages, or spreadsheet rows."></textarea></label>{{upload('Additional evidence')}}
+<textarea name="source" rows="4" placeholder="List document names, pages, or spreadsheet rows.">{{prior.evidence if revising}}</textarea></label>{{upload('Additional evidence')}}
 <label class="choice"><input type="checkbox" name="contest">Recommendation contested during review</label>
 <p data-autosave-status role="status"></p>
-<button name="op" value="decision" class="primary">Record decision</button></form></article>
+<button name="op" value="decision" class="primary">{{'Save revised decision' if revising else 'Record decision'}}</button>{% if revising %}<a href="/?case={{row.id}}">Cancel</a>{% endif %}</form></article>
