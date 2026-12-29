@@ -11,20 +11,22 @@
 {% if notice %}<div class="warn">{{notice}}</div>{% endif %}
 {% if challenge %}
 <h1>Verify your details</h1><p>Codes expire in 10 minutes.</p>
+<p>Fields marked with * are required.</p>
 <form method="post" action="/" class="stack"><input type="hidden" name="challenge" value="{{challenge}}">
-{% if signup %}<label>Email code<input name="check" required inputmode="numeric" value="{{check}}"></label>{% endif %}
-<label>Mobile code<input name="code" required inputmode="numeric" value="{{code}}"></label>
+{% if signup %}<label><span>Email code <span class="required-mark" aria-hidden="true">*</span></span><input name="check" required inputmode="numeric" value="{{check}}"></label>{% endif %}
+<label><span>Mobile code <span class="required-mark" aria-hidden="true">*</span></span><input name="code" required inputmode="numeric" value="{{code}}"></label>
 {% if local %}<p>Local codes are prefilled. No messages sent.</p>{% endif %}
 <button class="primary" name="op" value="verify_login">Continue</button></form><a href="/">Back to sign in</a>
 {% else %}
 {% set join=invite or 'register' in request.query_params %}
 <h1>{{'Staff signup' if invite else 'Create broker account' if join else 'Sign in'}}</h1>
+<p>Fields marked with * are required.</p>
 <form method="post" action="/" class="stack">
-{% if join %}<label>Full name<input required name="name" value="{{invite.name if invite}}"></label>
+{% if join %}<label><span>Full name <span class="required-mark" aria-hidden="true">*</span></span><input required name="name" value="{{invite.name if invite}}"></label>
 {% if invite %}<input type="hidden" name="invite" value="{{invite.invite}}">{% endif %}
 {% elif local %}<label>Sample account<select id="demo">{% for name in demo %}<option value="{{loop.index0}}">{{(roles+['Underwriter','Broker'])[loop.index0]}} · {{name}} · user{{loop.index0}}</option>{% endfor %}</select></label>{% endif %}
-<label>Email address<input type="email" name="email" required value="{{invite.email if invite else 'user0@example.test' if local and not join else ''}}" {{'readonly' if invite}}></label>
-<label>Mobile number<input type="tel" name="phone" required value="{{'+12025550140' if local and not join else ''}}" placeholder="+1 202 555 0140"></label>
+<label><span>Email address <span class="required-mark" aria-hidden="true">*</span></span><input type="email" name="email" required value="{{invite.email if invite else 'user0@example.test' if local and not join else ''}}" {{'readonly' if invite}}></label>
+<label><span>Mobile number <span class="required-mark" aria-hidden="true">*</span></span><input type="tel" name="phone" required value="{{'+12025550140' if local and not join else ''}}" placeholder="+1 202 555 0140"></label>
 <button class="primary" name="op" value="login">Get verification code →</button></form>
 <a href="{{'/' if join else '/?register'}}">{{'Back to sign in' if join else 'Create a broker account'}}</a>
 {% endif %}</div></div></div>

@@ -25,3 +25,5 @@ Profile control · Use a centered chevron matching the form controls. Chrome pre
 ## Version 0 status
 
 The server uses expiring session cookies and database-backed challenge codes. Switch test accounts by logging out. The in-page switcher is exclusive to the static prototype. See the [backend verification report](../version-zero/README.md).
+
+Sign-in, signup and code entry show an asterisk beside every required field and explain it above the form. Verified in Chrome at phone width.

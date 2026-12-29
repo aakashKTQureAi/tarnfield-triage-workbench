@@ -20,3 +20,5 @@ fieldset{padding:0;border:none;margin:0}
 @media(max-width:740px){nav a{min-width:142px}nav .new{margin:5px 0}.sandbox{justify-content:end}}
 
 .sample-actions{justify-content:flex-start}
+
+.required-mark{color:#a5342b;font-weight:700}
