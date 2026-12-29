@@ -29,3 +29,5 @@ How should the portal present multiple warnings for the same document?
 ## Version 0 status
 
 File bytes and versions are stored in PostgreSQL. Tests verified Excel upload and replacement, image and PDF detection and malformed file rejection. See the [backend verification report](../version-zero/README.md).
+
+The draft checklist updates as the broker types or changes coverage. Additional building feedback identifies the line and the missing or invalid entries. Contents and its trailing separator are optional. Saving an incomplete draft is still available when its draft fields and entered building rows are valid. Verified in Chrome.

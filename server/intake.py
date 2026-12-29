@@ -47,6 +47,8 @@ def schedule(text:str) -> list[Row]:
         if not line.strip():
             continue
         parts=[p.strip() for p in line.split("|")]
+        if len(parts)==3:
+            parts.append("")
         require(len(parts)==4 and all(parts[:2]) and dollars(parts[2]) and (not parts[3] or dollars(parts[3])),
                 f"Additional building {i} needs address | use | value | contents (blank if none)",422)
         buildings.append({"address":parts[0],"use":parts[1],"building":dollars(parts[2]),"contents":dollars(parts[3])})

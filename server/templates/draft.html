@@ -1,7 +1,7 @@
 {% if local and not row %}<article><h2>Try a synthetic submission</h2><p>Each example creates an editable draft with real Excel files.</p>
 <form action="/" method="post"><input type="hidden" name="op" value="sample"><footer class="sample-actions">{% for name in ['Review a conflict','Complete evidence','Senior referral','Guide exception'] %}
 <button name="sample" value="{{name}}">{{name}}</button>{% endfor %}</footer></form></article>{% endif %}
-<form method="post" action="/" enctype="multipart/form-data">{{key()}}
+<form id="broker-draft" method="post" action="/" enctype="multipart/form-data">{{key()}}
 <div class="grid"><div>
 <article><h2>Business details</h2><div class="fields">
 <label>Legal business name<input required name="name" value="{{s.name}}"></label>
@@ -13,13 +13,13 @@
 <label class="choice"><input type="checkbox" name="whatsapp" value="yes" {{'checked' if s.whatsapp}}>Confirm this mobile for WhatsApp alerts</label></article>
 <article><h2>Requested coverage</h2>
 <fieldset class="fields" data-coverage="Property">{{field('building','Building value ($)')}}{{field('contents','Contents if covered ($)')}}
-<label>Additional buildings, one per line<textarea name="additional" placeholder="Address | use | value | contents">{{s.additional}}</textarea></label></fieldset>
+<label>Additional buildings, one per line<textarea name="additional" aria-describedby="schedule-help schedule-feedback" placeholder="Address | use | value | contents">{{s.additional}}</textarea></label><p id="schedule-help">Separate each field with |. Contents value is optional.</p><p id="schedule-feedback" role="status"></p></fieldset>
 <fieldset class="fields" data-coverage="General liability">{{field('limits','Per occurrence limit')}}{{field('aggregate','Aggregate limit')}}{{field('exposure','Sales, payroll or area')}}</fieldset>
 <details><summary>Optional details</summary><div class="fields">{{field('trade','Trading name')}}{{field('carrier','Prior carrier')}}{{field('contact','Alternate contact')}}{{field('preferred','Preferred deductible')}}</div></details>
 {{field('notes','Additional notes')}}</article>
 <article><h2>Submission files</h2><div class="stack">{{upload('Add or replace evidence')}}
 <button class="primary" name="op" value="draft">Save draft and check files</button></div></article>
-</div><div><article><h2>Submission check</h2>
+</div><div><article><h2>Submission check</h2><div id="draft-check" role="status"></div>
 {% if row %}{% if amounts and s.coverage!='General liability' %}
 <p>Compare the values. Enter the correct amount under Requested coverage.</p>
 {% for v in amounts %}<div class="cardline"><strong>{{"${:,}".format(v.amount)}}</strong><p>{{v.file}} · {{v.source}}</p>
