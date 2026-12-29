@@ -33,8 +33,8 @@ def validate(s:Row,f:Row) -> None:
         amounts={v["amount"] for v in values(s)}
         entered=dollars(s["building"])
         require(entered,"Provide the insured building value in whole dollars",422)
-        require(not s["contents"] or dollars(s["contents"]),"Use whole dollars for contents",422)
+        require(not s.get("contents","") or dollars(s.get("contents","")),"Use whole dollars for contents",422)
         if amounts and amounts!={entered}:
             require(f.get("confirmed")==str(entered),"Confirm the correct building value after reviewing both sources",422)
         s["confirmed"]=entered
-        s["total"]=entered+dollars(s["contents"])
+        s["total"]=entered+dollars(s.get("contents",""))
