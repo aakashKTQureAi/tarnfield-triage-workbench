@@ -1,0 +1,42 @@
+from .db import DB,Row,require,uid
+from .records import save
+from .roles import alert
+from .assessment import assess
+from .advice import advise
+from .documents import attach
+from psycopg.types.json import Jsonb
+
+def clarify(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
+    """@main Append assistant requests, broker replies or findings to a locked case. Keep ownership and recheck evidence."""
+    s=row["body"]
+    op=f["op"]
+    require(f.get("note"),"Enter a question, reply or finding",422)
+    if op=="reply":
+        require(user["email"]==row["broker"] and s["stage"]=="Action needed")
+        attach(db,user,row,files)
+        s["replies"]=s.get("replies",[])+[name for name,_ in files]
+        s["stage"]="Under review"
+        s["dialog"].append({"kind":"Reply","note":f["note"]})
+        save(db,user,row,"Broker reply")
+        assess(s)
+        s["review_needed"]=True
+        advise(s)
+        alert(db,row,"Assistant","Broker replied. Recheck evidence.")
+        save(db,user,row,"Reassessment")
+        return
+    require(user["role"]=="Assistant" and s["stage"]=="Under review" and s["review_needed"])
+    if op=="ask":
+        s["stage"]="Action needed"
+        s["dialog"].append({"kind":"Question","note":f["note"]})
+        for channel in ("email","whatsapp"):
+            db.execute("insert into jobs(id,kind,cid,payload) values(%s,%s,%s,%s)",
+                       (uid(),channel,row["id"],Jsonb(s["contact_info"])))
+        save(db,user,row,"Clarification requested")
+    else:
+        require(op=="verify")
+        attach(db,user,row,files)
+        s["finding"]=f["note"]
+        s["review_needed"]=False
+        advise(s)
+        alert(db,row,row["owner_email"],"Assistant review complete")
+        save(db,user,row,"Evidence verified")
