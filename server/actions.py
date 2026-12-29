@@ -29,7 +29,7 @@ def action(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],selected:list[str])
     cid=f.get("cid","")
     if not cid:
         require(op=="draft","Start with a draft",422)
-        cid=draft(db,user,f,files)
+        return "/?case="+draft(db,user,f,files)+"&created=1"
     else:
         row=get_case(db,user,cid,True)
         require(str(row["version"])==f.get("version"),"This submission changed. Reload before saving.",409)

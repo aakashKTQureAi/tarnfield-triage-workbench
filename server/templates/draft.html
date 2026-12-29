@@ -1,7 +1,7 @@
 {% if local and not row %}<article><h2>Try a synthetic submission</h2><p>Each example creates an editable draft with real Excel files.</p>
 <form action="/" method="post"><input type="hidden" name="op" value="sample"><footer class="sample-actions">{% for name in ['Review a conflict','Complete evidence','Senior referral','Guide exception'] %}
 <button name="sample" value="{{name}}">{{name}}</button>{% endfor %}</footer></form></article>{% endif %}
-<form id="broker-draft" method="post" action="/" enctype="multipart/form-data">{{key()}}
+<form id="broker-draft" data-broker="{{u.email}}" method="post" action="/" enctype="multipart/form-data">{{key()}}
 <div class="grid"><div>
 <article><h2>Business details</h2><div class="fields">
 <label>Legal business name<input required name="name" value="{{s.name}}"></label>
@@ -20,6 +20,7 @@
 <article><h2>Submission files</h2><div class="stack">{{upload('Add or replace evidence')}}
 <button class="primary" name="op" value="draft">Save draft and check files</button></div></article>
 </div><div><article><h2>Submission check</h2><div id="draft-check" role="status"></div>
+<p id="draft-autosave" role="status"></p>
 {% if row %}{% if amounts and s.coverage!='General liability' %}
 <p>Compare the values. Enter the correct amount under Requested coverage.</p>
 {% for v in amounts %}<div class="cardline"><strong>{{"${:,}".format(v.amount)}}</strong><p>{{v.file}} · {{v.source}}</p>

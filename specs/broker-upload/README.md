@@ -31,3 +31,9 @@ How should the portal present multiple warnings for the same document?
 File bytes and versions are stored in PostgreSQL. Tests verified Excel upload and replacement, image and PDF detection and malformed file rejection. See the [backend verification report](../version-zero/README.md).
 
 The draft checklist updates as the broker types or changes coverage. Each additional building has its own editable row for address, use, insured value and optional contents. Live feedback identifies missing or invalid entries in that row. Brokers can add or remove rows before saving. Saving an incomplete draft is still available when its draft fields and entered building rows are valid. Verified in Chrome.
+
+## Draft recovery
+
+Broker form edits auto-save in the current browser tab. Refreshing restores text, choices and building rows for the same broker and draft version. A newer server version takes precedence. Files become durable after Save draft and check files. Unsaved edits are intended for recovery within the same tab.
+
+Chrome verified refresh recovery on both a new form with an incomplete building and an existing draft with edited notes.
