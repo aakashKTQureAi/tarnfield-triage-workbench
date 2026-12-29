@@ -124,3 +124,38 @@ function decision() {
   <label>Reason · What did you verify and why?<textarea required name="reason">${esc(s.reason||'')}</textarea></label>
   <button class="primary">Record decision</button></form></article>`
 }
+const staffRoles=roles.slice(1)
+let staff, library, examples, filter, feedback
+/** @helper Return matching sample rows based on the current date range and category. No arguments. */
+function matches() {
+  // @helper Test one sample against active filters. Returns a boolean.
+  return examples.filter(e=>(!filter.from||e.date>=filter.from)&&(!filter.to||e.date<=filter.to)&&(filter.category==='All'||e.tags.includes(filter.category)||e.auto.includes(filter.category)))
+}
+/** @main Render admin tabs using current sample users and examples. No arguments. Returns HTML. */
+function admin() {
+  let rows=''
+  const tabs=`<footer>${button('Staff access','access',tab?'':'active')}${button('Training examples','dataset',tab?'active':'')}</footer>`
+  if(!tab){
+    for(const [i,user] of staff.entries()) rows+=`<tr><td>${esc(user.name)}</td><td>${select('user'+i,'',staffRoles,user.role)}</td><td>${user.active?'Active':'Pending'}</td><td>${button(user.active?'Suspend':'Approve','approve'+i)}</td></tr>`
+    return tabs+`<article><h2>Staff access</h2><p>Verified brokers access their own submissions automatically. Role changes here affect sample accounts only.</p>
+    <div class="scroll"><table><thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Access</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <form class="stack" id="staff"><div class="fields"><label>Staff name<input name="person" required></label>${select('permission','Role',staffRoles)}</div><button>Create staff account</button></form></article>`
+  }
+  let count=0
+  for(const e of matches()){
+    const i=examples.indexOf(e)
+    if(e.selected) count++
+    rows+=`<tr><td><input type="checkbox" aria-label="Select ${e.id}" data-index="${i}" ${e.status==='Approved'?'':'disabled'} ${e.selected?'checked':''}></td>
+    <td><b>${e.id}</b><p>${e.date}</p></td><td>${e.auto}<p>${e.choice}</p></td>
+    <td><input aria-label="Labels for ${e.id}" name="tags${i}" value="${esc(e.tags.join(', '))}"></td><td>${select('status'+i,'',['Approved','Excluded','Unreviewed'],e.status)}</td></tr>`
+  }
+  return tabs+`<article><h2>Training examples</h2><p>Only approved cases can be selected. Applying filters clears the selection.</p>
+  <form id="filter" class="fields"><label>Added from<input name="from" type="date" value="${filter.from}"></label>
+  <label>Added to<input name="to" type="date" value="${filter.to}"></label>
+  ${select('category','Case label',['All','Contested','Override','No recommendation',...library],filter.category)}
+  <footer><button>Apply filters</button>${button('Reset','clearFilter')}</footer></form>
+  <footer>${button('Select all eligible','all')}${button('Clear selection','none')}<b>${count} selected</b></footer>
+  <div class="scroll"><table><thead><tr><th></th><th>Submission</th><th>Capture / decision</th><th>Labels</th><th>Review</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <footer>${button('Evaluate only','evaluate')}${button('Decline training','decline')}<button class="primary" data-action="train" ${count?'':'disabled'}>Simulate training (${count})</button></footer>
+  <p>${esc(feedback)} No training or deployment occurs.</p></article>`
+}
