@@ -1,56 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-label="Prepare a property submission">
-<rect x="0" y="0" width="1200" height="1200" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<rect x="0" y="0" width="1200" height="76" fill="#202020" stroke="#202020" stroke-dasharray="none"/>
-<text x="44" y="44" font-family="Arial,sans-serif" font-size="23" fill="#ffffff">TARNFIELD    /    BROKER PORTAL</text>
-<text x="914" y="43" font-family="Arial,sans-serif" font-size="17" fill="#ffffff">WIREFRAME     01   /   05</text>
-<text x="44" y="142" font-family="Arial,sans-serif" font-size="38" fill="#202020">Prepare a property submission</text>
-<text x="46" y="184" font-family="Arial,sans-serif" font-size="21" fill="#555555">Property application     /     Draft saved</text>
-<text x="44" y="1166" font-family="Arial,sans-serif" font-size="16" fill="#555555">DESIGN DRAFT     /     SYNTHETIC CASE     /     CONTROLS ARE ILLUSTRATIVE</text>
-<rect x="44" y="219" width="1112" height="166" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="68" y="256" font-family="Arial,sans-serif" font-size="17" fill="#555555">DRAFT     /     BUSINESS DETAILS</text>
-<text x="68" y="298" font-family="Arial,sans-serif" font-size="17" fill="#555555">Legal business name</text>
-<rect x="68" y="311" width="435" height="49" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="81" y="341" font-family="Arial,sans-serif" font-size="19" fill="#202020">Cedar Lane Printworks LLC</text>
-<text x="525" y="298" font-family="Arial,sans-serif" font-size="17" fill="#555555">Coverage</text>
-<rect x="525" y="311" width="270" height="49" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="538" y="341" font-family="Arial,sans-serif" font-size="19" fill="#202020">Property</text>
-<text x="819" y="298" font-family="Arial,sans-serif" font-size="17" fill="#555555">Requested start date</text>
-<rect x="819" y="311" width="311" height="49" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="832" y="341" font-family="Arial,sans-serif" font-size="19" fill="#202020">March 1, 2027</text>
-<rect x="44" y="407" width="520" height="465" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="68" y="444" font-family="Arial,sans-serif" font-size="17" fill="#555555">01    /    FILES FOR THIS SUBMISSION</text>
-<rect x="68" y="470" width="472" height="128" fill="#f1f1f1" stroke="#555555" stroke-dasharray="7 5"/>
-<text x="94" y="513" font-family="Arial,sans-serif" font-size="21" fill="#202020">Drop PDFs, Excel files or scans here</text>
-<rect x="94" y="535" width="170" height="50" fill="#ffffff" stroke="#202020" stroke-dasharray="none"/>
-<text x="112" y="566" font-family="Arial,sans-serif" font-size="19" fill="#202020">Choose files</text>
-<text x="68" y="645" font-family="Arial,sans-serif" font-size="22" fill="#202020">Application.pdf</text>
-<text x="68" y="676" font-family="Arial,sans-serif" font-size="18" fill="#555555">Application   ·   6 pages</text>
-<text x="68" y="734" font-family="Arial,sans-serif" font-size="22" fill="#202020">Schedule.xlsx</text>
-<text x="68" y="765" font-family="Arial,sans-serif" font-size="18" fill="#555555">Building schedule   ·   1 location</text>
-<rect x="68" y="797" width="173" height="50" fill="#ffffff" stroke="#202020" stroke-dasharray="none"/>
-<text x="86" y="828" font-family="Arial,sans-serif" font-size="19" fill="#202020">Replace file</text>
-<rect x="259" y="797" width="202" height="50" fill="#ffffff" stroke="#202020" stroke-dasharray="none"/>
-<text x="277" y="828" font-family="Arial,sans-serif" font-size="19" fill="#202020">Recheck files</text>
-<rect x="586" y="407" width="570" height="465" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="610" y="444" font-family="Arial,sans-serif" font-size="17" fill="#555555">02    /    REVIEW EXTRACTED DETAILS</text>
-<text x="610" y="496" font-family="Arial,sans-serif" font-size="27" fill="#202020">Confirm the building value</text>
-<text x="610" y="531" font-family="Arial,sans-serif" font-size="19" fill="#555555">18 Mill Road    /    Printing workshop</text>
-<rect x="610" y="561" width="253" height="116" fill="#ffffff" stroke="#202020" stroke-dasharray="none"/>
-<text x="625" y="600" font-family="Arial,sans-serif" font-size="23" fill="#202020">○  $2,000,000</text>
-<text x="626" y="643" font-family="Arial,sans-serif" font-size="18" fill="#555555">Application · p. 3</text>
-<rect x="879" y="561" width="253" height="116" fill="#ffffff" stroke="#202020" stroke-dasharray="none"/>
-<text x="894" y="600" font-family="Arial,sans-serif" font-size="23" fill="#202020">○  $3,000,000</text>
-<text x="895" y="643" font-family="Arial,sans-serif" font-size="18" fill="#555555">Schedule · row 8</text>
-<text x="610" y="718" font-family="Arial,sans-serif" font-size="20" fill="#202020">Select the correct value before submitting.</text>
-<text x="610" y="778" font-family="Arial,sans-serif" font-size="22" fill="#202020">Missing five-year claims history</text>
-<text x="610" y="817" font-family="Arial,sans-serif" font-size="19" fill="#555555">You can submit without it. We may follow up.</text>
-<rect x="44" y="895" width="1112" height="215" fill="#f1f1f1" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="68" y="932" font-family="Arial,sans-serif" font-size="17" fill="#555555">03    /    SUBMISSION CHECK</text>
-<text x="68" y="976" font-family="Arial,sans-serif" font-size="23" fill="#202020">Business and contact details confirmed</text>
-<text x="68" y="1012" font-family="Arial,sans-serif" font-size="18" fill="#555555">Verified email and WhatsApp number with country code on file.</text>
-<text x="68" y="1067" font-family="Arial,sans-serif" font-size="20" fill="#202020">1 blocker   /   Confirm the building value to enable Submit.</text>
-<rect x="875" y="931" width="250" height="50" fill="#ffffff" stroke="#202020" stroke-dasharray="none"/>
-<text x="893" y="962" font-family="Arial,sans-serif" font-size="19" fill="#202020">Save draft</text>
-<rect x="875" y="1005" width="250" height="50" fill="#dddddd" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="893" y="1036" font-family="Arial,sans-serif" font-size="19" fill="#555555">Submit   ·   Locked</text>
+<rect x="0" y="0" width="1200" height="1200" fill="#f8f9fd" stroke="#bbc6da" stroke-dasharray="none"/>
+<rect x="0" y="0" width="1200" height="76" fill="#172039" stroke="#172039" stroke-dasharray="none"/>
+<text x="44" y="44" font-family="Arial,sans-serif" font-size="23" fill="#ffffff">Tarnfield     ·     Broker Portal</text>
+<text x="44" y="142" font-family="Arial,sans-serif" font-size="38" fill="#172039">Prepare a property submission</text>
+<text x="46" y="184" font-family="Arial,sans-serif" font-size="21" fill="#46536a">Property application     /     Draft saved</text>
+<rect x="44" y="219" width="1112" height="166" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="256" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Business details</text>
+<text x="68" y="298" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Legal business name</text>
+<rect x="68" y="311" width="435" height="49" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="81" y="341" font-family="Arial,sans-serif" font-size="19" fill="#172039">Cedar Lane Printworks LLC</text>
+<text x="525" y="298" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Coverage</text>
+<rect x="525" y="311" width="270" height="49" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="538" y="341" font-family="Arial,sans-serif" font-size="19" fill="#172039">Property</text>
+<text x="819" y="298" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Requested start date</text>
+<rect x="819" y="311" width="311" height="49" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="832" y="341" font-family="Arial,sans-serif" font-size="19" fill="#172039">March 1, 2027</text>
+<rect x="44" y="407" width="520" height="465" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="444" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Files for this submission</text>
+<rect x="68" y="470" width="472" height="128" fill="#edf1ff" stroke="#46536a" stroke-dasharray="7 5"/>
+<text x="94" y="513" font-family="Arial,sans-serif" font-size="21" fill="#172039">Drop PDFs, Excel files or scans here</text>
+<rect x="94" y="535" width="170" height="50" fill="#ffffff" stroke="#172039" stroke-dasharray="none"/>
+<text x="112" y="566" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Choose files</text>
+<text x="68" y="645" font-family="Arial,sans-serif" font-size="22" fill="#172039">Application.pdf</text>
+<text x="68" y="676" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Application   ·   6 pages</text>
+<text x="68" y="734" font-family="Arial,sans-serif" font-size="22" fill="#172039">Schedule.xlsx</text>
+<text x="68" y="765" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Building schedule   ·   1 location</text>
+<rect x="68" y="797" width="173" height="50" fill="#ffffff" stroke="#172039" stroke-dasharray="none"/>
+<text x="86" y="828" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Replace file</text>
+<rect x="259" y="797" width="202" height="50" fill="#ffffff" stroke="#172039" stroke-dasharray="none"/>
+<text x="277" y="828" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Recheck files</text>
+<rect x="586" y="407" width="570" height="465" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="610" y="444" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Review extracted details</text>
+<text x="610" y="496" font-family="Arial,sans-serif" font-size="27" fill="#914000">Confirm the building value</text>
+<text x="610" y="531" font-family="Arial,sans-serif" font-size="19" fill="#46536a">18 Mill Road    /    Printing workshop</text>
+<rect x="610" y="561" width="253" height="116" fill="#ffffff" stroke="#172039" stroke-dasharray="none"/>
+<text x="625" y="600" font-family="Arial,sans-serif" font-size="23" fill="#172039">○  $2,000,000</text>
+<text x="626" y="643" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Application · p. 3</text>
+<rect x="879" y="561" width="253" height="116" fill="#ffffff" stroke="#172039" stroke-dasharray="none"/>
+<text x="894" y="600" font-family="Arial,sans-serif" font-size="23" fill="#172039">○  $3,000,000</text>
+<text x="895" y="643" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Schedule · row 8</text>
+<text x="610" y="718" font-family="Arial,sans-serif" font-size="20" fill="#172039">Select the correct value before submitting.</text>
+<text x="610" y="778" font-family="Arial,sans-serif" font-size="22" fill="#914000">Missing five-year claims history</text>
+<text x="610" y="817" font-family="Arial,sans-serif" font-size="19" fill="#46536a">You can submit without it. We may follow up.</text>
+<rect x="44" y="895" width="1112" height="215" fill="#edf1ff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="932" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Submission check</text>
+<text x="68" y="976" font-family="Arial,sans-serif" font-size="23" fill="#006758">Business and contact details confirmed</text>
+<text x="68" y="1012" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Verified email and WhatsApp number with country code on file.</text>
+<text x="68" y="1067" font-family="Arial,sans-serif" font-size="20" fill="#914000">1 blocker   /   Confirm the building value to enable Submit.</text>
+<rect x="875" y="931" width="250" height="50" fill="#ffffff" stroke="#172039" stroke-dasharray="none"/>
+<text x="893" y="962" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Save draft</text>
+<rect x="875" y="1005" width="250" height="50" fill="#dce2ed" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="893" y="1036" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Submit   ·   Locked</text>
 </svg>

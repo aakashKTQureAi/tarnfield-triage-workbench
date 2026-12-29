@@ -1,50 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-label="Verify flagged evidence">
-<rect x="0" y="0" width="1200" height="1200" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<rect x="0" y="0" width="1200" height="76" fill="#202020" stroke="#202020" stroke-dasharray="none"/>
-<text x="44" y="44" font-family="Arial,sans-serif" font-size="23" fill="#ffffff">TARNFIELD    /    UNDERWRITING ASSISTANT</text>
-<text x="914" y="43" font-family="Arial,sans-serif" font-size="17" fill="#ffffff">WIREFRAME     03   /   05</text>
-<text x="44" y="142" font-family="Arial,sans-serif" font-size="38" fill="#202020">Verify flagged evidence</text>
-<text x="46" y="184" font-family="Arial,sans-serif" font-size="21" fill="#555555">TF-1042     /     Cedar Lane Printworks LLC     /     Property     /     18 Mill Road     /     $3M insured value</text>
-<text x="44" y="1166" font-family="Arial,sans-serif" font-size="16" fill="#555555">DESIGN DRAFT     /     SYNTHETIC CASE     /     CONTROLS ARE ILLUSTRATIVE</text>
-<rect x="44" y="217" width="1112" height="153" fill="#f1f1f1" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="68" y="254" font-family="Arial,sans-serif" font-size="17" fill="#555555">INTERNAL ONLY     /     MODEL SIGNALS</text>
-<text x="68" y="294" font-family="Arial,sans-serif" font-size="20" fill="#202020">Evidence confidence</text>
-<text x="68" y="334" font-family="Arial,sans-serif" font-size="29" fill="#202020">0.62</text>
-<rect x="155" y="315" width="200" height="13" fill="#ffffff" stroke="#555555" stroke-dasharray="none"/>
-<rect x="155" y="315" width="124" height="13" fill="#202020" stroke="#202020" stroke-dasharray="none"/>
-<text x="426" y="294" font-family="Arial,sans-serif" font-size="20" fill="#202020">Guideline fit</text>
-<text x="426" y="334" font-family="Arial,sans-serif" font-size="29" fill="#202020">Unavailable</text>
-<text x="770" y="294" font-family="Arial,sans-serif" font-size="20" fill="#202020">Review status</text>
-<text x="770" y="331" font-family="Arial,sans-serif" font-size="26" fill="#202020">Evidence gap</text>
-<rect x="44" y="394" width="530" height="706" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="68" y="431" font-family="Arial,sans-serif" font-size="17" fill="#555555">EVIDENCE     /     SUBMISSION V1</text>
-<text x="68" y="480" font-family="Arial,sans-serif" font-size="26" fill="#202020">Building value confirmed</text>
-<rect x="68" y="518" width="233" height="111" fill="#f1f1f1" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="82" y="558" font-family="Arial,sans-serif" font-size="22" fill="#202020">$2,000,000</text>
-<text x="82" y="596" font-family="Arial,sans-serif" font-size="18" fill="#555555">Application · p. 3</text>
-<rect x="317" y="518" width="233" height="111" fill="#f1f1f1" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="331" y="558" font-family="Arial,sans-serif" font-size="22" fill="#202020">$3,000,000</text>
-<text x="331" y="596" font-family="Arial,sans-serif" font-size="18" fill="#555555">Schedule · row 8</text>
-<text x="68" y="675" font-family="Arial,sans-serif" font-size="20" fill="#202020">Broker confirmed $3M at submission.</text>
-<text x="68" y="718" font-family="Arial,sans-serif" font-size="18" fill="#555555">Both original sources retained.</text>
-<text x="68" y="809" font-family="Arial,sans-serif" font-size="24" fill="#202020">Claims report</text>
-<text x="68" y="852" font-family="Arial,sans-serif" font-size="20" fill="#202020">No report found in submitted files.</text>
-<text x="68" y="896" font-family="Arial,sans-serif" font-size="19" fill="#555555">Fit cannot be assessed from this evidence.</text>
-<rect x="68" y="1004" width="210" height="50" fill="#ffffff" stroke="#202020" stroke-dasharray="none"/>
-<text x="86" y="1035" font-family="Arial,sans-serif" font-size="19" fill="#202020">View case history</text>
-<rect x="596" y="394" width="560" height="706" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="620" y="431" font-family="Arial,sans-serif" font-size="17" fill="#555555">1 OPEN FLAG     /     ASSISTANT REVIEW</text>
-<text x="620" y="482" font-family="Arial,sans-serif" font-size="27" fill="#202020">Missing claims history</text>
-<text x="620" y="532" font-family="Arial,sans-serif" font-size="21" fill="#202020">Verify whether a current five-year report</text>
-<text x="620" y="566" font-family="Arial,sans-serif" font-size="21" fill="#202020">is available before requesting it.</text>
-<text x="620" y="646" font-family="Arial,sans-serif" font-size="19" fill="#555555">Broker-facing question</text>
-<rect x="620" y="664" width="512" height="161" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="638" y="707" font-family="Arial,sans-serif" font-size="20" fill="#202020">Please provide five years of claims history</text>
-<text x="638" y="741" font-family="Arial,sans-serif" font-size="20" fill="#202020">in a report issued within the last 90 days.</text>
-<text x="620" y="877" font-family="Arial,sans-serif" font-size="19" fill="#555555">Requesting details alerts the broker by email</text>
-<text x="620" y="908" font-family="Arial,sans-serif" font-size="19" fill="#555555">and WhatsApp. Replies stay on this case.</text>
-<rect x="620" y="1004" width="219" height="50" fill="#ffffff" stroke="#202020" stroke-dasharray="none"/>
-<text x="638" y="1035" font-family="Arial,sans-serif" font-size="19" fill="#202020">Record findings</text>
-<rect x="850" y="1004" width="282" height="50" fill="#202020" stroke="#202020" stroke-dasharray="none"/>
+<rect x="0" y="0" width="1200" height="1200" fill="#f8f9fd" stroke="#bbc6da" stroke-dasharray="none"/>
+<rect x="0" y="0" width="1200" height="76" fill="#172039" stroke="#172039" stroke-dasharray="none"/>
+<text x="44" y="44" font-family="Arial,sans-serif" font-size="23" fill="#ffffff">Tarnfield     ·     Underwriting Assistant</text>
+<text x="44" y="142" font-family="Arial,sans-serif" font-size="38" fill="#172039">Verify flagged evidence</text>
+<text x="46" y="184" font-family="Arial,sans-serif" font-size="21" fill="#46536a">TF-1042     /     Cedar Lane Printworks LLC     /     Property     /     18 Mill Road     /     $3M insured value</text>
+<rect x="44" y="217" width="1112" height="153" fill="#edf1ff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="254" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Internal assessment</text>
+<text x="68" y="294" font-family="Arial,sans-serif" font-size="20" fill="#172039">Evidence confidence</text>
+<text x="68" y="334" font-family="Arial,sans-serif" font-size="29" fill="#172039">0.62</text>
+<rect x="155" y="315" width="200" height="13" fill="#ffffff" stroke="#46536a" stroke-dasharray="none"/>
+<rect x="155" y="315" width="124" height="13" fill="#007467" stroke="#007467" stroke-dasharray="none"/>
+<text x="426" y="294" font-family="Arial,sans-serif" font-size="20" fill="#172039">Guideline fit</text>
+<text x="426" y="334" font-family="Arial,sans-serif" font-size="29" fill="#914000">Unavailable</text>
+<text x="770" y="294" font-family="Arial,sans-serif" font-size="20" fill="#172039">Review status</text>
+<text x="770" y="331" font-family="Arial,sans-serif" font-size="26" fill="#914000">Evidence gap</text>
+<rect x="44" y="394" width="530" height="706" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="431" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Evidence · submission v1</text>
+<text x="68" y="480" font-family="Arial,sans-serif" font-size="26" fill="#006758">Building value confirmed</text>
+<rect x="68" y="518" width="233" height="111" fill="#edf1ff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="82" y="558" font-family="Arial,sans-serif" font-size="22" fill="#172039">$2,000,000</text>
+<text x="82" y="596" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Application · p. 3</text>
+<rect x="317" y="518" width="233" height="111" fill="#edf1ff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="331" y="558" font-family="Arial,sans-serif" font-size="22" fill="#172039">$3,000,000</text>
+<text x="331" y="596" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Schedule · row 8</text>
+<text x="68" y="675" font-family="Arial,sans-serif" font-size="20" fill="#172039">Broker confirmed $3M at submission.</text>
+<text x="68" y="718" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Both original sources retained.</text>
+<text x="68" y="809" font-family="Arial,sans-serif" font-size="24" fill="#172039">Claims report</text>
+<text x="68" y="852" font-family="Arial,sans-serif" font-size="20" fill="#172039">No report found in submitted files.</text>
+<text x="68" y="896" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Fit cannot be assessed from this evidence.</text>
+<rect x="68" y="1004" width="210" height="50" fill="#ffffff" stroke="#172039" stroke-dasharray="none"/>
+<text x="86" y="1035" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">View case history</text>
+<rect x="596" y="394" width="560" height="706" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="620" y="431" font-family="Arial,sans-serif" font-size="17" fill="#914000">Open flag</text>
+<text x="620" y="482" font-family="Arial,sans-serif" font-size="27" fill="#914000">Missing claims history</text>
+<text x="620" y="532" font-family="Arial,sans-serif" font-size="21" fill="#172039">Verify whether a current five-year report</text>
+<text x="620" y="566" font-family="Arial,sans-serif" font-size="21" fill="#172039">is available before requesting it.</text>
+<text x="620" y="646" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Broker-facing question</text>
+<rect x="620" y="664" width="512" height="161" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="638" y="707" font-family="Arial,sans-serif" font-size="20" fill="#172039">Please provide five years of claims history</text>
+<text x="638" y="741" font-family="Arial,sans-serif" font-size="20" fill="#172039">in a report issued within the last 90 days.</text>
+<text x="620" y="877" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Requesting details alerts the broker by email</text>
+<text x="620" y="908" font-family="Arial,sans-serif" font-size="19" fill="#46536a">and WhatsApp. Replies stay on this case.</text>
+<rect x="620" y="1004" width="219" height="50" fill="#ffffff" stroke="#172039" stroke-dasharray="none"/>
+<text x="638" y="1035" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Record findings</text>
+<rect x="850" y="1004" width="282" height="50" fill="#533aca" stroke="#533aca" stroke-dasharray="none"/>
 <text x="868" y="1035" font-family="Arial,sans-serif" font-size="19" fill="#ffffff">Request broker details</text>
 </svg>

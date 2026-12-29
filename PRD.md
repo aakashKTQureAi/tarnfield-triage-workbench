@@ -85,7 +85,7 @@ Follow the page’s typography, color palette, spacing, controls and interaction
 
 ### Proposed portal wireframes
 
-[Editable Excalidraw board](wireframes/portal.excalidraw) · Five grayscale screens explore the layout before applying the Lyzr visual reference. The controls are illustrative. All documents, scores, values and terms are synthetic examples, with no pricing rule implied.
+[Editable Excalidraw board](wireframes/portal.excalidraw) · Five screens propose a mixed theme inspired by the Lyzr reference. A dark header anchors light panels. Violet highlights actions, teal marks progress and the confidence meter, and amber highlights warnings. Text labels keep meaning clear without color. The controls are illustrative. All documents, scores, values and terms are synthetic examples, with no pricing rule implied.
 
 - **Broker** — [Upload, check and submit](wireframes/broker-draft.svg) · [Track a case and reply](wireframes/broker-track.svg)
 - **Underwriting Assistant** — [Verify a flag and request clarification](wireframes/assistant-review.svg)

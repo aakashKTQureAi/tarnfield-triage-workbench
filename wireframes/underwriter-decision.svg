@@ -1,56 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-label="Record a human decision">
-<rect x="0" y="0" width="1200" height="1200" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<rect x="0" y="0" width="1200" height="76" fill="#202020" stroke="#202020" stroke-dasharray="none"/>
-<text x="44" y="44" font-family="Arial,sans-serif" font-size="23" fill="#ffffff">TARNFIELD    /    UNDERWRITER</text>
-<text x="914" y="43" font-family="Arial,sans-serif" font-size="17" fill="#ffffff">WIREFRAME     04   /   05</text>
-<text x="44" y="142" font-family="Arial,sans-serif" font-size="38" fill="#202020">Record a human decision</text>
-<text x="46" y="184" font-family="Arial,sans-serif" font-size="21" fill="#555555">TF-1042     /     Cedar Lane Printworks LLC     /     Property     /     18 Mill Road     /     $3M insured value</text>
-<text x="44" y="1166" font-family="Arial,sans-serif" font-size="16" fill="#555555">DESIGN DRAFT     /     SYNTHETIC CASE     /     CONTROLS ARE ILLUSTRATIVE</text>
-<rect x="44" y="217" width="1112" height="153" fill="#f1f1f1" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="68" y="254" font-family="Arial,sans-serif" font-size="17" fill="#555555">INTERNAL ONLY     /     MODEL SIGNALS</text>
-<text x="68" y="294" font-family="Arial,sans-serif" font-size="20" fill="#202020">Evidence confidence</text>
-<text x="68" y="334" font-family="Arial,sans-serif" font-size="29" fill="#202020">0.93</text>
-<rect x="155" y="315" width="200" height="13" fill="#ffffff" stroke="#555555" stroke-dasharray="none"/>
-<rect x="155" y="315" width="186" height="13" fill="#202020" stroke="#202020" stroke-dasharray="none"/>
-<text x="426" y="294" font-family="Arial,sans-serif" font-size="20" fill="#202020">Guideline fit</text>
-<text x="426" y="334" font-family="Arial,sans-serif" font-size="29" fill="#202020">0.86</text>
-<text x="770" y="294" font-family="Arial,sans-serif" font-size="20" fill="#202020">Review status</text>
-<text x="770" y="331" font-family="Arial,sans-serif" font-size="26" fill="#202020">Ready for decision</text>
-<rect x="44" y="394" width="535" height="570" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="68" y="431" font-family="Arial,sans-serif" font-size="17" fill="#555555">01    /    EVIDENCE AND ADVICE</text>
-<text x="68" y="481" font-family="Arial,sans-serif" font-size="25" fill="#202020">No outstanding warnings</text>
-<text x="68" y="535" font-family="Arial,sans-serif" font-size="20" fill="#202020">Assistant verified the updated report.</text>
-<text x="68" y="578" font-family="Arial,sans-serif" font-size="19" fill="#555555">Claims history · 5 years, issued 12 days ago</text>
-<text x="68" y="614" font-family="Arial,sans-serif" font-size="18" fill="#555555">Schedule · row 8    /    Broker confirmed $3M</text>
-<text x="68" y="708" font-family="Arial,sans-serif" font-size="23" fill="#202020">Model recommendation    /    Quote</text>
-<text x="68" y="754" font-family="Arial,sans-serif" font-size="19" fill="#202020">Demo guide matches the occupancy and state.</text>
-<text x="68" y="790" font-family="Arial,sans-serif" font-size="19" fill="#202020">No guide exception identified.</text>
-<rect x="68" y="870" width="208" height="50" fill="#ffffff" stroke="#202020" stroke-dasharray="none"/>
-<text x="86" y="901" font-family="Arial,sans-serif" font-size="19" fill="#202020">Inspect evidence</text>
-<rect x="601" y="394" width="555" height="570" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="625" y="431" font-family="Arial,sans-serif" font-size="17" fill="#555555">02    /    YOUR DECISION     ·     UNSAVED</text>
-<text x="625" y="476" font-family="Arial,sans-serif" font-size="23" fill="#202020">●  Quote          ○  Decline          ○  Refer</text>
-<text x="625" y="519" font-family="Arial,sans-serif" font-size="18" fill="#555555">Standard authority up to $10M</text>
-<text x="625" y="573" font-family="Arial,sans-serif" font-size="17" fill="#555555">Offered coverage</text>
-<rect x="625" y="586" width="239" height="49" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="638" y="616" font-family="Arial,sans-serif" font-size="19" fill="#202020">Building</text>
-<text x="884" y="573" font-family="Arial,sans-serif" font-size="17" fill="#555555">Limit</text>
-<rect x="884" y="586" width="245" height="49" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="897" y="616" font-family="Arial,sans-serif" font-size="19" fill="#202020">$3,000,000</text>
-<text x="625" y="678" font-family="Arial,sans-serif" font-size="17" fill="#555555">Premium</text>
-<rect x="625" y="691" width="239" height="49" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="638" y="721" font-family="Arial,sans-serif" font-size="19" fill="#202020">$8,400</text>
-<text x="884" y="678" font-family="Arial,sans-serif" font-size="17" fill="#555555">Deductible</text>
-<rect x="884" y="691" width="245" height="49" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="897" y="721" font-family="Arial,sans-serif" font-size="19" fill="#202020">$5,000</text>
-<text x="625" y="783" font-family="Arial,sans-serif" font-size="17" fill="#555555">Conditions</text>
-<rect x="625" y="796" width="504" height="49" fill="#ffffff" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="638" y="826" font-family="Arial,sans-serif" font-size="19" fill="#202020">None</text>
-<text x="625" y="902" font-family="Arial,sans-serif" font-size="18" fill="#555555">Override requires a free-text explanation.</text>
-<rect x="44" y="986" width="1112" height="137" fill="#f1f1f1" stroke="#bcbcbc" stroke-dasharray="none"/>
-<text x="68" y="1023" font-family="Arial,sans-serif" font-size="17" fill="#555555">03    /    REQUIRED RATIONALE</text>
-<text x="68" y="1059" font-family="Arial,sans-serif" font-size="20" fill="#202020">I verified the schedule and current claims report.</text>
-<text x="68" y="1093" font-family="Arial,sans-serif" font-size="20" fill="#202020">The risk fits the demo guide and my authority.</text>
-<rect x="883" y="1029" width="249" height="50" fill="#202020" stroke="#202020" stroke-dasharray="none"/>
+<rect x="0" y="0" width="1200" height="1200" fill="#f8f9fd" stroke="#bbc6da" stroke-dasharray="none"/>
+<rect x="0" y="0" width="1200" height="76" fill="#172039" stroke="#172039" stroke-dasharray="none"/>
+<text x="44" y="44" font-family="Arial,sans-serif" font-size="23" fill="#ffffff">Tarnfield     ·     Underwriter</text>
+<text x="44" y="142" font-family="Arial,sans-serif" font-size="38" fill="#172039">Record a human decision</text>
+<text x="46" y="184" font-family="Arial,sans-serif" font-size="21" fill="#46536a">TF-1042     /     Cedar Lane Printworks LLC     /     Property     /     18 Mill Road     /     $3M insured value</text>
+<rect x="44" y="217" width="1112" height="153" fill="#edf1ff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="254" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Internal assessment</text>
+<text x="68" y="294" font-family="Arial,sans-serif" font-size="20" fill="#172039">Evidence confidence</text>
+<text x="68" y="334" font-family="Arial,sans-serif" font-size="29" fill="#172039">0.93</text>
+<rect x="155" y="315" width="200" height="13" fill="#ffffff" stroke="#46536a" stroke-dasharray="none"/>
+<rect x="155" y="315" width="186" height="13" fill="#007467" stroke="#007467" stroke-dasharray="none"/>
+<text x="426" y="294" font-family="Arial,sans-serif" font-size="20" fill="#172039">Guideline fit</text>
+<text x="426" y="334" font-family="Arial,sans-serif" font-size="29" fill="#172039">0.86</text>
+<text x="770" y="294" font-family="Arial,sans-serif" font-size="20" fill="#172039">Review status</text>
+<text x="770" y="331" font-family="Arial,sans-serif" font-size="26" fill="#006758">Ready for decision</text>
+<rect x="44" y="394" width="535" height="570" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="431" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Evidence and advice</text>
+<text x="68" y="481" font-family="Arial,sans-serif" font-size="25" fill="#006758">No outstanding warnings</text>
+<text x="68" y="535" font-family="Arial,sans-serif" font-size="20" fill="#172039">Assistant verified the updated report.</text>
+<text x="68" y="578" font-family="Arial,sans-serif" font-size="19" fill="#46536a">Claims history · 5 years, issued 12 days ago</text>
+<text x="68" y="614" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Schedule · row 8    /    Broker confirmed $3M</text>
+<text x="68" y="708" font-family="Arial,sans-serif" font-size="23" fill="#172039">Model recommendation    /    Quote</text>
+<text x="68" y="754" font-family="Arial,sans-serif" font-size="19" fill="#172039">Demo guide matches the occupancy and state.</text>
+<text x="68" y="790" font-family="Arial,sans-serif" font-size="19" fill="#172039">No guide exception identified.</text>
+<rect x="68" y="870" width="208" height="50" fill="#ffffff" stroke="#172039" stroke-dasharray="none"/>
+<text x="86" y="901" font-family="Arial,sans-serif" font-size="19" fill="#4934bc">Inspect evidence</text>
+<rect x="601" y="394" width="555" height="570" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="625" y="431" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Your decision     ·     unsaved</text>
+<text x="625" y="476" font-family="Arial,sans-serif" font-size="23" fill="#172039">●  Quote          ○  Decline          ○  Refer</text>
+<text x="625" y="519" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Standard authority up to $10M</text>
+<text x="625" y="573" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Offered coverage</text>
+<rect x="625" y="586" width="239" height="49" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="638" y="616" font-family="Arial,sans-serif" font-size="19" fill="#172039">Building</text>
+<text x="884" y="573" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Limit</text>
+<rect x="884" y="586" width="245" height="49" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="897" y="616" font-family="Arial,sans-serif" font-size="19" fill="#172039">$3,000,000</text>
+<text x="625" y="678" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Premium</text>
+<rect x="625" y="691" width="239" height="49" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="638" y="721" font-family="Arial,sans-serif" font-size="19" fill="#172039">$8,400</text>
+<text x="884" y="678" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Deductible</text>
+<rect x="884" y="691" width="245" height="49" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="897" y="721" font-family="Arial,sans-serif" font-size="19" fill="#172039">$5,000</text>
+<text x="625" y="783" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Conditions</text>
+<rect x="625" y="796" width="504" height="49" fill="#ffffff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="638" y="826" font-family="Arial,sans-serif" font-size="19" fill="#172039">None</text>
+<text x="625" y="902" font-family="Arial,sans-serif" font-size="18" fill="#46536a">Override requires a free-text explanation.</text>
+<rect x="44" y="986" width="1112" height="137" fill="#edf1ff" stroke="#bbc6da" stroke-dasharray="none"/>
+<text x="68" y="1023" font-family="Arial,sans-serif" font-size="17" fill="#46536a">Required rationale</text>
+<text x="68" y="1059" font-family="Arial,sans-serif" font-size="20" fill="#172039">I verified the schedule and current claims report.</text>
+<text x="68" y="1093" font-family="Arial,sans-serif" font-size="20" fill="#172039">The risk fits the demo guide and my authority.</text>
+<rect x="883" y="1029" width="249" height="50" fill="#533aca" stroke="#533aca" stroke-dasharray="none"/>
 <text x="901" y="1060" font-family="Arial,sans-serif" font-size="19" fill="#ffffff">Record decision</text>
 </svg>
