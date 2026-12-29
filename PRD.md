@@ -19,10 +19,13 @@ Tarnfield wants agents to prepare submissions while people retain decision autho
 
 The [editable system diagram](system.excalidraw) shows these responsibilities. The following draft specs propose how to meet them. Their acceptance criteria remain open for discussion.
 
+- [Auditor case review](specs/auditor/README.md)
 - [Portal roles and access](specs/access/README.md)
 - [Broker authentication](specs/broker-authentication/README.md)
 - [Broker submission template](specs/broker-template/README.md)
 - [Broker upload and draft review](specs/broker-upload/README.md)
+- [Clarification history](specs/clarification/README.md)
+
 - [Broker notifications](specs/notifications/README.md)
 - [Broker outcome release](specs/broker-outcome/README.md)
 - [Broker case status](specs/broker-status/README.md)
@@ -50,20 +53,33 @@ The workbench shows [one panel for one submission at a time](specs/intake/README
 
 ### Portal roles and access
 
-The project owner approved [four portal roles](specs/access/README.md) for the POC.
+The project owner approved [five portal roles](specs/access/README.md) for the POC.
 
 - **Broker** is the general portal user and can work only with their own drafts and cases.
 - **Underwriting Assistant** reviews exceptions, verifies evidence and requests clarification.
 - **Underwriter** makes human quote, decline and referral decisions within the applicable authority level. Senior and Chief Underwriting Officer (CUO) are levels within this role.
 - **System Admin** has portal-wide administrative access to create and approve accounts and manage role permissions and authorizations. Administrative access alone grants no underwriting authority.
+- **Auditor** reconstructs case history for audit review.
 
 Once both email and mobile are verified, the broker immediately receives Broker access without administrator approval. Brokers cannot grant themselves staff roles or permissions. System Admins control staff access. The project owner chose immediate access because delays on time-sensitive submissions could send brokers to competitors.
 
+### Auditor case review
+
+The Auditor role is confirmed. Under the [proposed permissions](specs/auditor/README.md), a System Admin grants read-only access to cases within an assigned audit scope. Auditors could reconstruct the evidence available at decision time, model recommendation or abstention, human decision and rationale, and whether the outcome was released to the broker. They could not edit cases, make decisions, send outcomes or change access. Export and the method for defining audit scope remain open.
+
+### Write-once audit log
+
+The project owner requires an [append-only audit log](specs/audit/README.md). Only authorized system processes may append new events. No portal role, including System Admin, can edit or delete an event.
+
+**Correction design.** Append a new event linked to the original, recording the actor, time and reason. Preserve the original event and the evidence available at each decision using stable references to specific document versions.
+
+One [case timeline](specs/clarification/README.md) spans the original submission, each clarification request, broker reply, versioned evidence and reassessment, then the human decision and any later broker release. Every round retains the original case and assignment without advancing the rotation. An authorized auditor can reconstruct the sequence in one place.
+
 ### Visual and interaction design
 
-The project owner selected the original Lyzr challenge page at `lyzr-reimagination-role.alpha.site` as the visual reference for all four portal roles. No formal style guide was supplied.
+The project owner selected the original Lyzr challenge page at `lyzr-reimagination-role.alpha.site` as the visual reference for all five portal roles. No formal style guide was supplied.
 
-Follow the page’s typography, color palette, spacing, controls and interaction patterns across broker forms, assistant review, underwriting decisions and admin settings. During design review, compare representative screens from each role against the reference and check that shared controls behave consistently, including focus, validation and confirmation states.
+Follow the page’s typography, color palette, spacing, controls and interaction patterns across broker forms, assistant review, underwriting decisions, admin settings and auditor review. During design review, compare representative screens from each role against the reference and check that shared controls behave consistently, including focus, validation and confirmation states.
 
 ### Broker authentication
 
@@ -190,7 +206,7 @@ The project owner chose a side-by-side comparison in the single-case panel. For 
 
 Solid green shapes show confirmed practices and requirements. Dashed blue shapes show the POC design, including outbound alerts and same-case portal replies. The sequence is a draft. In particular, the team still needs to decide which warnings need staff follow-up and what the policy system should receive.
 
-![Broker signup, login, draft checks, submission blockers, warnings, round-robin assignment, assistant flags, evidence confidence and guideline fit, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, broker outcome release, audit record and proposed policy handoff](workflow.svg)
+![Broker signup, login, draft checks, submission blockers, warnings, round-robin assignment, assistant flags, evidence confidence and guideline fit, email and WhatsApp alerts, portal reply, underwriting authority, human decisions, broker outcome release, audit record, proposed scoped auditor review and policy handoff](workflow.svg)
 
 ## Client discovery
 

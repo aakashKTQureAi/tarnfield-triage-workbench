@@ -14,6 +14,8 @@ Both channels are outbound only. The broker reads the question and replies in th
 
 These channels apply to clarification requests only. [Final outcome release](../broker-outcome/README.md) requires explicit underwriter action. Its notification channels remain open.
 
+For every [clarification round](../clarification/README.md), append the request, reply, evidence references and reassessment to the original case history. Repeated exchanges never create another case or consume an assignment turn.
+
 ## Proposed alert and preferences
 
 Use a minimal alert such as “Action needed on your submission. Sign in to the broker portal to respond.” Include a link to the case that requires authentication and an ownership check even after login. Keep documents, disputed values, internal notes, evidence confidence, guideline fit, rules, risk assessments, recommendations and outcomes out of the alert.

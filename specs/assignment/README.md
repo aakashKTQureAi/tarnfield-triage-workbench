@@ -17,6 +17,8 @@ On final [broker portal submission](../broker-upload/README.md), advance the rot
 - Reopening a case or receiving a broker clarification does not consume another turn.
 - Assignment to an underwriter cannot authorize a quote above their limit. Guide exceptions still require human referral.
 
+- In the [two-round example](../clarification/README.md), keep the owner unchanged and reserve the next turn for the next new submission.
+
 ## System impact and verification plan
 
 The [workflow](../../workflow.excalidraw) places assignment after portal submission and before preparation. Submit four portal cases with three underwriters. Insert a broker reply between cases two and three and confirm case three still goes to C. Include a $12M risk assigned to a standard underwriter and a guide exception below $10M. Verify senior quote authority for the first and mandatory referral for the second. No implementation has been tested.

@@ -1,6 +1,6 @@
 # Portal roles and access
 
-[Approved POC design](../../PRD.md#portal-roles-and-access) · Four roles. Verified brokers receive immediate access. System Admins control staff access.
+[Approved POC design](../../PRD.md#portal-roles-and-access) · Five roles. Verified brokers receive immediate access. System Admins control staff access.
 
 ## User need
 
@@ -14,6 +14,11 @@ Brokers need private access to their own cases. Insurer staff need the permissio
 | Underwriting Assistant | Review [exceptions](../assistant-flags/README.md), verify evidence and request [clarification](../notifications/README.md) | Cannot finalize a quote, decline or referral as an assistant |
 | Underwriter | Review assigned or authorized escalated cases and make human decisions | Apply the guide, mandatory referrals and [authority limits](../triage/README.md) |
 | System Admin | Administer the portal across accounts, create and approve accounts, manage role permissions and authorizations | Administrative scope alone cannot authorize a quote, decline or referral |
+| [Auditor](../auditor/README.md) | Proposed read-only review of assigned case histories | No edits, decisions, broker sends or access changes |
+
+Under the proposal, System Admins grant audit scope. The scoping mechanism and export policy remain open.
+
+**Confirmed audit restriction.** No role can edit or delete [audit events](../audit/README.md), including System Admin. Administrative permissions cannot grant an exception. Only authorized system processes append events.
 
 Self-registration grants only the Broker role, immediately after both email and mobile verification succeed. Neither contact alone suffices. No admin approval applies to brokers. A broker cannot elevate their own permissions or create staff accounts.
 
@@ -25,6 +30,8 @@ An authorized System Admin or explicitly permitted stakeholder can review the [c
 
 ## Acceptance examples and verification plan
 
+- Attempt to edit and delete an existing audit event under each of the five roles. All attempts must fail without changing the original, including after an administrative permission change.
+- Under the proposed Auditor permissions, verify access to an assigned case and denial for an unassigned case.
 - Use two broker profiles. Verify each can open only its own cases, including through direct links. Neither sees staff notes, scores or recommendations.
 - Have an assistant verify a flag and request evidence. Verify the assistant cannot finalize the underwriting decision.
 - Escalate a $12M risk to senior authority and a $51M risk to CUO authority within the same Underwriter role. Check both [model signals](../review-routing/README.md) remain visible through authorized escalation.
