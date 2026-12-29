@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarnfield · Submission workbench</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/portal.css">
+<script src="/assets/portal.js" defer></script>
+<body class="{{ 'locked' if not u else '' }}">
+{% if u %}
+<aside>
+<header><span class="logo">T</span>Tarnfield</header>
+<small>{{ u.role }}</small>
+<nav>
+{% if u.role=='Admin' %}
+<a href="/">Staff access</a><a href="/?dataset=1">Training examples</a>
+{% else %}
+{% if u.role=='Broker' %}<a class="new" href="/?new">＋ New submission</a>{% endif %}
+<small>Submissions</small>
+{% for c in cases %}<a href="/?case={{c.id}}" class="{{'active' if row and row.id==c.id}}">{{c.body.name}}<em>{{c.body.stage}}</em></a>{% else %}<p>No submissions yet</p>{% endfor %}
+{% endif %}
+</nav>
+<div class="sandbox"><p>{{'Local demo · Synthetic cases only' if local else 'Tarnfield · Secure workspace'}}</p>
+<form method="post" action="/"><button name="op" value="logout">Log out</button></form></div>
+</aside>
+<main>
+<div class="bar"><span>Commercial insurance　 /　 <b>{{u.role}}</b></span><div class="row tools">
+{% if u.role in tiers or u.role=='Assistant' %}
+<details class="menu"><summary aria-label="Notifications">Alerts ({{alerts|length}})</summary>
+<div class="popup"><h2>Notifications</h2>{% for a in alerts %}<a href="/?case={{a.cid}}">{{a.message}} · {{a.cid}}</a>{% else %}All caught up{% endfor %}</div></details>
+{% endif %}
+<details class="menu"><summary><span class="avatar">{{u.name[0]}}</span>{{u.name}} ▾</summary>
+<div class="popup"><b>{{u.role}}</b>{{u.email}}<p>{{u.phone}}</p>
+<form method="post" action="/"><button name="op" value="logout">Log out</button></form></div></details>
+</div></div>
+<section>{% block content %}{% endblock %}</section></main>
+{% else %}{% block entry %}{% endblock %}{% endif %}
+</body></html>
