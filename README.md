@@ -10,6 +10,12 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory prototype
 
 The server only serves static files. Use synthetic data. Reloading, changing scenario or clicking Reset discards edits. The demo holds one submission in memory. It never uploads documents, sends messages or makes live underwriting decisions. The role switcher simulates different views without security enforcement.
 
+## Sign in and try the accounts
+
+Select a sample profile, request the demo code and enter **246810**. The top-right menu shows the active profile and Log out. Use the staff bell to open a case update and mark it read. Changing roles is a testing shortcut. Logging out preserves the current scenario in memory so you can sign back in during a walkthrough. Reloading clears it.
+
+To test invitations, choose System admin, enter a fictional staff name, work email and role, then select Simulate invitation. Open the signup link in the sample email, add a fictional mobile number and complete the code step. Approve the new account. Log out and replace the sample email and mobile with the invited details to test the new account before reloading.
+
 ## Try the four examples
 
 | Scenario | Actions | Expected result |

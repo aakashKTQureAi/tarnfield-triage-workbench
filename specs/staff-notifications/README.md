@@ -13,3 +13,5 @@ A draft has no alerts. Submit the flagged sample, open the assistant bell and se
 ## System impact
 
 Use shared case events and separate read state. The demo resets these with the scenario. Production needs per-recipient persistence and authorization, including the appropriate authority level.
+
+Chrome verified per-role unread counts, opening one notification without losing an unsaved note, and new activity after the reply.

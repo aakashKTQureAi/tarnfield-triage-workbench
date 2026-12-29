@@ -8,7 +8,7 @@ Try the broker and staff experience with repeatable sample submissions. Keep the
 
 ## Scope
 
-A local browser-only website models the five roles. The role switcher and example scenarios replace authentication for this walkthrough. No network submission, actual file processing, AI inference, broker contact, policy creation or training occurs. Use synthetic data only.
+A local browser-only website models the five roles. Sign-in, registration, the profile menu and staff notifications are simulated. A role switcher allows testing all views. No network submission, actual file processing, AI inference, broker contact, policy creation or training occurs. Use synthetic data only.
 
 ## Behavior
 
@@ -35,7 +35,7 @@ Confirm layout and workflow before implementing server-side functionality.
 
 ## Local verification results
 
-Five automated tests passed with Node and Chrome. Checked independent fixtures, exact authority boundaries, private drafts, role navigation, reset, missing-report reply, quote visibility before and after release, decline, both referral scenarios, admin filtering, selected counts and phone-width overflow in staff and broker views. The Actions file passed actionlint locally. Remote CI and deployment are untested.
+Eight automated tests passed with Node and Chrome. Checked independent fixtures, exact authority boundaries, private drafts, role navigation, reset, missing-report reply, quote visibility before and after release, decline, both referral scenarios, admin filtering, selected counts and phone-width overflow in staff and broker views. The Actions file passed actionlint locally. Remote CI and deployment are untested.
 
 The first review uses static HTML, CSS and JavaScript modules. All values and authority decisions are synthetic. Scenarios drive results even if file names or business data change. No real accounts, persistent records, upload parsing, notifications or external integrations are active. Owner review remains pending.
 

@@ -17,3 +17,5 @@ Invalid codes keep the workspace hidden. Correct codes open the matching role. A
 ## System impact
 
 The prototype provides the session UI. [Broker verification](../broker-authentication/README.md) and [staff invitations](../staff-invitations/README.md) describe production requirements.
+
+Chrome verified duplicate-address rejection, broker signup on mobile, incorrect codes, active profile and logout. The local code is fixed for testing. Logout preserves the in-memory scenario for the next sample profile.

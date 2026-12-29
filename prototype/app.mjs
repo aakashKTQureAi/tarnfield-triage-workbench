@@ -280,8 +280,9 @@ function click(event) {
   if(a.startsWith('role')) {role=Number(a.slice(4));window.scrollTo(0,0);$('#notice').textContent=''}
   if(a.startsWith('alert-')){
     seen.add(role+'-'+a.slice(6))
+    $('#alerts').innerHTML=alerts()
     screen.scrollIntoView()
-    return render()
+    return
   }
   if(a==='access'||a==='dataset') tab=a==='dataset'
   if(a.startsWith('preview')) {const u=staff[a.slice(7)];u.preview=!u.preview}
@@ -370,7 +371,7 @@ function profile() {
 }
 /** @main Show the local login for a selected demo role index. Reset pending sign-in. Returns nothing. */
 function login(index=0) {
-  pending=null;signed=null
+  pending=null;signed=null;$('#notice').textContent=''
   document.body.classList.add('locked')
   const user=identity(index)
   $('#entryContent').innerHTML=`<span class="badge">Demo mode</span><h1>Sign in</h1><p>Choose a sample profile or enter your demo details.</p>
@@ -398,6 +399,7 @@ function authenticate(event) {
     return
   }
   if(data.code!=='246810') return notify('Incorrect demo code. Please try again.')
+  $('#notice').textContent=''
   signed=pending;role=roles.indexOf(signed.role);pending=null;tab=false
   document.body.classList.remove('locked')
   $('#entryContent').replaceChildren()
