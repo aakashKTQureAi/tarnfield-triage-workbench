@@ -6,5 +6,5 @@
 <article><h2>Reply to underwriting</h2>
 <form class="stack" method="post" action="/" enctype="multipart/form-data">{{key()}}
 <textarea name="note" placeholder="Your reply" required></textarea>{{upload('Updated documents')}}<button class="primary" name="op" value="reply">Send reply</button></form></article>
-{% elif s.sent %}<article><h2>{{s.reviews[-1].choice}}</h2><p>{{s.sent}}</p></article>
+{% elif s.sent %}<article><h2>{{s.reviews[-1].choice}}</h2><p class="keep-lines">{{s.sent}}</p></article>
 {% elif s.stage=='Decision made' %}<article><p>Awaiting release of your decision.</p></article>{% endif %}

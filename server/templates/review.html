@@ -15,10 +15,10 @@
 {% elif s.review_needed %}<article>Waiting for {{'broker reply' if s.stage=='Action needed' else 'assistant verification'}}.</article>
 {% elif s.stage=='Under review' and u.role==tiers[s.level] %}{% include 'decision.html' %}{% endif %}
 {% for r in s.reviews %}<article><small>{{r.tier}} · {{r.actor}} · {{r.time[:16]}}</small>
-<h2>{{r.choice}} {{'→ '+r.destination if r.destination else '· Current decision'}}</h2><p>{{r.reason}}</p><p>Evidence · {{r.evidence}}</p>
+<h2>{{r.choice}} {{'→ '+r.destination if r.destination else '· Current decision'}}</h2><p>{{r.reason}}</p>{% if r.evidence %}<h3>Evidence references</h3><p class="keep-lines">{{r.evidence}}</p>{% endif %}
 {% for file in s.files if file.id in r.files %}<a href="/evidence/{{file.id}}" target="_blank" rel="noopener">v{{file.version}} · {{file.name}}</a> {% endfor %}
-{% for k,v in r.terms.items() %}<p>{{k|title}} · {{v}}</p>{% endfor %}</article>{% endfor %}
-{% if s.sent %}<article><h2>Released to broker</h2><p>{{s.sent}}</p></article>
+{% for k,v in r.terms.items() %}<p class="keep-lines">{{k|title}} · {{v}}</p>{% endfor %}</article>{% endfor %}
+{% if s.sent %}<article><h2>Released to broker</h2><p class="keep-lines">{{s.sent}}</p></article>
 {% elif s.stage=='Decision made' and u.email==s.reviews[-1].actor %}
 <article><h2>Review before release</h2><p>The broker can see only the status until you send.</p>
 <form action="/" method="post" class="stack">{{key()}}

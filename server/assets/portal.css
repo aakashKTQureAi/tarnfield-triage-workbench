@@ -27,3 +27,6 @@ fieldset{padding:0;border:none;margin:0}
 .building-row>.row{justify-content:flex-end}
 .building-feedback{color:#864913}
 .building-feedback:empty{display:none}
+
+.full-field{grid-column:1/-1}
+.keep-lines{white-space:pre-wrap}
