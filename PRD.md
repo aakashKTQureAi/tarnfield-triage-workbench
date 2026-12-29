@@ -83,6 +83,16 @@ The project owner selected the original Lyzr challenge page at `lyzr-reimaginati
 
 Follow the page’s typography, color palette, spacing, controls and interaction patterns across broker forms, assistant review, underwriting decisions, admin settings and auditor review. During design review, compare representative screens from each role against the reference and check that shared controls behave consistently, including focus, validation and confirmation states.
 
+### Proposed portal wireframes
+
+[Editable Excalidraw board](wireframes/portal.excalidraw) · Five grayscale screens explore the layout before applying the Lyzr visual reference. The controls are illustrative. All documents, scores, values and terms are synthetic examples, with no pricing rule implied.
+
+- **Broker** — [Upload, check and submit](wireframes/broker-draft.svg) · [Track a case and reply](wireframes/broker-track.svg)
+- **Underwriting Assistant** — [Verify a flag and request clarification](wireframes/assistant-review.svg)
+- **Underwriter** — [Review evidence and record a decision](wireframes/underwriter-decision.svg) · [Review and release the message](wireframes/underwriter-release.svg)
+
+The examples show one case at different stages. The broker confirms the $3M value before submitting. Staff request missing claims history. After the reply, the underwriter records a quote before separately choosing Send. Auditor and System Admin layouts are planned for a later pass.
+
 ### Broker authentication
 
 The project owner approved [signup with email and mobile number](specs/broker-authentication/README.md). Verify both contacts separately. For subsequent sign-ins, the broker enters both identifiers and then a one-time code sent to the registered mobile. The code verifies phone access only. A separate one-time email verification link at signup is proposed.
