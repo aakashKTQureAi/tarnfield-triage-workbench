@@ -239,3 +239,51 @@ function submit(event) {
   }
   render()
 }
+/** @helper Apply a label, staff form or filter by form ID and submitted fields. No return. */
+function manage(id,data) {
+  if(id==='label'){
+    const tag=data.tag.trim()
+    if(!state.labels.includes(tag)){
+      library.add(tag);state.labels.push(tag);log('Label added',tag)
+      for(const e of examples) if(e.id===state.id&&!e.tags.includes(tag)) e.tags.push(tag)
+    }
+  }
+  if(id==='staff') staff.push({name:data.person,role:data.permission,active:false})
+  if(id==='filter'){
+    if(data.from&&data.to&&data.from>data.to) return notify('Choose a valid date range.')
+    filter=data
+    for(const e of examples) e.selected=false
+  }
+}
+/** @main Route a click event to a local screen or explicit simulation. No return value. */
+function click(event) {
+  const a=event.target.closest('button')?.dataset.action
+  if(!a) return
+  if(a.startsWith('role')) {role=Number(a.slice(4));window.scrollTo(0,0);$('#notice').textContent=''}
+  if(a==='access'||a==='dataset') tab=a==='dataset'
+  if(a.startsWith('approve')) {const u=staff[a.slice(7)];u.active=!u.active}
+  if(a==='clearFilter') manage('filter',{category:'All',from:'',to:''})
+  if(['all','none','decline'].includes(a)) for(const e of matches()) e.selected=a==='all'&&e.status==='Approved'
+  if(a==='train'||a==='evaluate'||a==='decline'){
+    const ids=[]
+    for(const e of matches()) if(e.selected&&e.status==='Approved') ids.push(e.id)
+    feedback=a==='train'?'Simulated run · '+ids.join(', '):a==='evaluate'?'Evaluation preview only.':'Training declined.'
+    notify(feedback)
+  }
+  render()
+}
+/** @main Apply changed fields, sample filenames or admin row controls from the browser event. Returns nothing. */
+function change({target:t}) {
+  const k=t.name
+  if(t.type==='file'){for(const f of t.files) state.files.push(f.name)}
+  else if(t.type==='checkbox') examples[t.dataset.index].selected=t.checked
+  else if(k.startsWith('user')) staff[k.slice(4)].role=t.value
+  else if(k.startsWith('status')) Object.assign(examples[k.slice(6)],{status:t.value,selected:false})
+  else if(k.startsWith('tags')) {examples[k.slice(4)].tags=t.value.split(', ');for(const tag of examples[k.slice(4)].tags) library.add(tag)}
+  else if(['draft','decision'].includes(t.form?.id)){
+    state[k]=t.value
+    if(!['coverage','choice'].includes(k)) return
+    if(k==='coverage') state.value=sample(state.n).value
+  }else return
+  render()
+}
