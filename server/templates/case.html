@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% macro key() %}{% if row %}<input type="hidden" name="cid" value="{{row.id}}"><input type="hidden" name="version" value="{{row.version}}">{% endif %}{% endmacro %}
+{% macro upload(label) %}<label>{{label}}<input type="file" name="files" multiple accept=".pdf,.xlsx,.png,.jpg,.jpeg"></label><p>PDF, XLSX, PNG or JPEG · 5 MB per file. Reuse a filename to replace an older version.</p>{% endmacro %}
+{% macro field(name,title,default='') %}<label>{{title}}<input name="{{name}}" value="{{s.get(name,default)}}"></label>{% endmacro %}
+{% block content %}
+{% if not row and u.role!='Broker' %}<h1>Submission workbench</h1><article>No cases awaiting your review.</article>
+{% else %}
+<div class="row lead"><div><small>{{row.id if row else 'Broker portal'}}</small><h1>{{s.name or 'Prepare a submission'}}</h1></div><span class="badge">{{s.stage or 'New draft'}}</span></div>
+{% if not row or s.stage=='Draft' %}{% include 'draft.html' %}
+{% else %}
+<div class="grid"><div>
+{% if u.role=='Broker' %}{% include 'track.html' %}{% else %}{% include 'review.html' %}{% endif %}
+{% if u.role=='Auditor' %}<article><h2>Read-only history</h2><div class="track">
+{% for e in events %}<div><small>{{e.created.strftime('%d %b %Y · %H:%M %Z')}}</small>
+<h3>{{e.kind}}</h3><p>{{e.actor}} · {{e.snapshot.role}}</p>
+{% if e.snapshot.case %}{% for file in e.snapshot.case.files %}<a href="/evidence/{{file.id}}" target="_blank" rel="noopener">v{{file.version}} · {{file.name}}</a> {% endfor %}{% endif %}
+<details><summary>Recorded details</summary><pre>{{e.snapshot|tojson(indent=2)}}</pre></details></div>{% endfor %}</div></article>{% endif %}
+</div><div>{% include 'evidence.html' %}</div></div>
+{% endif %}{% endif %}
+{% endblock %}
