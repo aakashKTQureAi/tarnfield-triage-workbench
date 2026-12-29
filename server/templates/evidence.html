@@ -1,0 +1,22 @@
+<article><h2>Submission details</h2>
+<p>{{s.coverage}} · {{s.category or 'Uncategorized'}} · {{s.start}}</p>
+<p>{{s.address}} · {{s.locations}}</p><p>{{s.operations}}</p>
+{% if s.building %}<p>Building · {{s.building}} USD</p>{% endif %}
+{% if s.limits %}<p>Limits · {{s.limits}} / {{s.aggregate}} · {{s.exposure}}</p>{% endif %}<p>{{s.notes}}</p>
+{% if u.role!='Broker' %}<p>Broker · {{s.contact_info.name}} · {{s.agency}} · {{row.broker}} · {{s.contact_info.phone}}</p>
+<p>Assigned to {{row.owner_email}}</p>{% endif %}</article>
+<article><h2>Evidence and versions</h2>
+{% for d in s.files if u.role!='Broker' or d.role=='Broker' %}
+<div class="cardline"><small>v{{d.version}} · {{'Previous' if d.old else d.role}}</small>
+<h3><a target="_blank" rel="noopener" href="/evidence/{{d.id}}">{{d.name}} ↗</a></h3>
+{% if u.role!='Broker' %}<p>{{d.actor}}</p>
+<details><summary>Evidence details</summary><p>{{d.facts.notes}}</p>
+{% for v in d.facts['values'] %}<p>{{v.amount}} · {{v.source}}</p>{% endfor %}</details>{% endif %}</div>
+{% else %}<p>No attachments.</p>{% endfor %}</article>
+{% if u.role!='Broker' %}
+<article><h2>Internal labels</h2>
+{% for tag in s.labels %}<span class="chip">{{tag}}</span>{% endfor %}
+{% if u.role!='Auditor' %}<form action="/" method="post" class="stack">{{key()}}
+<input list="labels" placeholder="Add or reuse label" name="tag" maxlength="60" required>
+<datalist id="labels">{% for tag in labels %}<option>{{tag}}</option>{% endfor %}</datalist>
+<button name="op" value="label">Add label</button></form>{% endif %}</article>{% endif %}
