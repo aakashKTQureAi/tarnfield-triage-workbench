@@ -1,4 +1,5 @@
 """Maintain one durable embedding task per example and model version."""
+import asyncio
 from .db import DB,connect
 from .embedding_provider import configured_model,embed
 
@@ -41,3 +42,13 @@ def maintain_embeddings() -> bool:
         else:
             db.execute("update precedent_embeddings set vector=%s where example_id=%s and model=%s",(vector,*key))
         return True
+
+
+async def embedding_worker() -> None:
+    """@main Process queued embeddings independently of broker delivery. Back off after database errors."""
+    while True:
+        try:
+            worked=await asyncio.to_thread(maintain_embeddings)
+            await asyncio.sleep(1 if worked else 5)
+        except Exception:
+            await asyncio.sleep(15)

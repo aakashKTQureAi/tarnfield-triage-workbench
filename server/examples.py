@@ -1,6 +1,8 @@
 from psycopg.types.json import Jsonb
 from .db import DB,Row,require,uid
 from .records import event,save
+from .embedding_provider import configured_model
+from .embedding_queue import enqueue
 
 def capture(db:DB,row:Row,review:Row,f:Row) -> None:
     """@helper Save an abstention or contested recommendation with the original review snapshot. No automatic training."""
@@ -41,7 +43,13 @@ def moderate(db:DB,user:Row,f:Row) -> None:
                            where s.result->>'mode'='train' and e.cid=%s limit 1""",(cid,)).fetchone()
         require(not used,"This case was already selected for training.",409)
         db.execute("insert into evaluation_holdouts(cid,actor) values(%s,%s) on conflict do nothing",(cid,user["email"]))
-    db.execute("update examples set status=%s,tags=%s where id=%s",(f["status"],tags,f["example"]))
+    description=f.get("search_description")
+    require(description is None or len(description)<=1000,"Keep the search description to 1,000 characters",422)
+    db.execute("""update examples set status=%s,tags=%s,search_description=coalesce(%s,search_description)
+                  where id=%s""",(f["status"],tags,description,f["example"]))
+    model=configured_model()
+    if model and f["status"]=="Approved":
+        enqueue(db,model,f["example"])
     event(db,user,"Example reviewed",{"example":f["example"],"status":f["status"],"tags":tags,
                                       "holdout":bool(f.get("holdout"))})
 

@@ -6,6 +6,7 @@ from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from .db import LOCAL,connect,initialize,require
 from .worker import worker
+from .embedding_queue import embedding_worker
 from .auth import current
 from .views import workspace,page
 from .download import document
@@ -16,12 +17,13 @@ async def lifespan(app:FastAPI) -> AsyncIterator[None]:
     if not LOCAL and not os.getenv("BASE_URL","").startswith("https://"):
         raise RuntimeError("Configure HTTPS BASE_URL or start local demo")
     initialize()
-    task=asyncio.create_task(worker())
+    tasks=[asyncio.create_task(worker()),asyncio.create_task(embedding_worker())]
     try:
         yield
     finally:
-        task.cancel()
-        await asyncio.gather(task,return_exceptions=True)
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks,return_exceptions=True)
 
 app=FastAPI(lifespan=lifespan,docs_url=None,redoc_url=None,openapi_url=None)
 
