@@ -6,7 +6,7 @@ from typing import Any
 from fastapi import Request
 from fastapi.responses import Response
 from fastapi.templating import Jinja2Templates
-from .db import Row,DB,ROLES,LOCAL,DEMO
+from .db import Row,DB,ROLES,LOCAL,DEMO,reviewer_mode
 from .records import get_case,visible
 from .intake import values
 from .roles import labels
@@ -17,7 +17,7 @@ templates=Jinja2Templates(directory="server/templates")
 def page(request:Request,name:str,**fields:Any) -> Response:
     """@helper Return escaped server-rendered HTML for a template and context, with environment-appropriate demo cues."""
     return templates.TemplateResponse(request=request,name=name+".html",context=dict(
-        local=LOCAL,roles=ROLES,demo=DEMO,tiers=TIERS,**fields))
+        local=LOCAL,roles=ROLES,demo=DEMO,tiers=TIERS,reviewer_sandbox=reviewer_mode(),**fields))
 
 def workspace(request:Request,db:DB,user:Row) -> Response:
     """@main Resolve authorized case, alerts and timeline for a signed-in request. Return only the caller's rendered view."""

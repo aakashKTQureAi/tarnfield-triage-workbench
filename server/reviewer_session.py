@@ -1,9 +1,11 @@
 """Keep role switching confined to a validated reviewer session."""
+from urllib.parse import urlencode
 from fastapi import Request
 from fastapi.responses import RedirectResponse
 from .auth import current
 from .db import DB,LOCAL,ROLES,Row,require,reviewer_identity,reviewer_mode,uid
 from .reviewer_credentials import access_tag,digest
+from .records import visible
 
 
 def get_reviewer_access(db:DB,request:Request) -> Row:
@@ -26,7 +28,7 @@ def current_user(db:DB,request:Request) -> Row:
     return current(db,token)
 
 
-def choose_role(db:DB,request:Request,role:str) -> RedirectResponse:
+def choose_role(db:DB,request:Request,role:str,cid:str) -> RedirectResponse:
     """@main Switch to a fixed demo identity and rotate the role session without granting general role escalation."""
     access=get_reviewer_access(db,request)
     require(access and role in ROLES)
@@ -37,6 +39,11 @@ def choose_role(db:DB,request:Request,role:str) -> RedirectResponse:
                (request.cookies.get("session",""),access["token"]))
     db.execute("insert into sessions(token,email,expires,reviewer_access_token) values(%s,%s,%s,%s)",
                (token,email,access["expires"],access["token"]))
-    response=RedirectResponse("/",303)
+    target="/"
+    if cid and role!="Admin":
+        case=db.execute("select * from cases where id=%s",(cid,)).fetchone()
+        if case and visible({"role":role,"email":email},case):
+            target+="?"+urlencode({"case":cid})
+    response=RedirectResponse(target,303)
     response.set_cookie("session",token,httponly=True,samesite="strict",secure=not LOCAL,max_age=28800)
     return response
