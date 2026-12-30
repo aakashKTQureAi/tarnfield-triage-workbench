@@ -32,3 +32,25 @@ def evaluate_retrieval(db:DB,user:Row,f:Row) -> str:
     assert saved is not None
     event(db,user,"Retrieval comparison",{"case":cid,"model":model,"run":saved["id"]})
     return f"/?dataset=1&retrieval={saved['id']}#retrieval-evaluation"
+
+
+def grade_retrieval(db:DB,user:Row,f:Row) -> str:
+    """@main Save blind candidate grades once, then expose source rankings and their scores."""
+    require(user["role"]=="Admin")
+    run=f.get("retrieval","")
+    require(run.isdigit() and len(run)<19,"Choose a retrieval run",422)
+    saved=db.execute("select result from samples where id=%s and result->>'mode'='Retrieval' for update",(run,)).fetchone()
+    require(saved,"Retrieval run unavailable",404)
+    assert saved is not None
+    result=saved["result"]
+    require("grades" not in result,"Retrieval run already graded",409)
+    grades={r["alias"]:f.get(r["alias"],"") for r in result["candidates"]}
+    require(grades and all(v in ("Useful","Partly useful","Misleading") for v in grades.values()),
+            "Grade each candidate before revealing the rankings.",422)
+    result["grades"]=grades
+    result["metrics"]={kind:{"useful":sum(grades[alias]=="Useful" for alias in result[kind]),
+                             "misleading":sum(grades[alias]=="Misleading" for alias in result[kind])}
+                       for kind in ("keywords","hybrid")}
+    db.execute("update samples set result=%s where id=%s",(Jsonb(result),run))
+    event(db,user,"Retrieval relevance graded",{"run":run,"metrics":result["metrics"]})
+    return f"/?dataset=1&retrieval={run}#retrieval-evaluation"

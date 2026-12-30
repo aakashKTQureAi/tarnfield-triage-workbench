@@ -3,6 +3,7 @@ from fastapi.responses import Response
 from .db import DB,Row,require
 from .training import filtered
 from .analytics import summarize
+from .embedding_provider import configured_model
 
 def admin(request:Request,db:DB,user:Row,q:Row) -> Response:
     """@helper Load staff, policy delivery and optional dataset information for a verified administrator."""
@@ -15,10 +16,18 @@ def admin(request:Request,db:DB,user:Row,q:Row) -> Response:
     dataset="dataset" in q
     staff=db.execute("select * from people where role!='Broker' order by name").fetchall()
     examples=filtered(db,q) if dataset else []
-    runs=db.execute("select * from samples order by id desc limit 10").fetchall()
+    runs=db.execute("select * from samples where result->>'mode'<>'Retrieval' order by id desc limit 10").fetchall()
+    holdouts=db.execute("""select c.id,c.body->>'name' as name,c.body->>'coverage' as coverage
+        from evaluation_holdouts h join cases c on c.id=h.cid order by h.created desc""").fetchall() if dataset else []
+    history=db.execute("""select id,created,result->>'case' as case_id from samples
+        where result->>'mode'='Retrieval' order by id desc limit 10""").fetchall() if dataset else []
+    run=q.get("retrieval","")
+    retrieval=db.execute("select id,result from samples where id=%s and result->>'mode'='Retrieval'",
+                         (run,)).fetchone() if dataset and run.isdigit() and len(run)<19 else None
     categories={"Contested","Override","No recommendation","Historical","Staff draft edits","Released decision"}
     for r in db.execute("select tags from examples"):
         categories.update(r["tags"])
     jobs=db.execute("select cid,kind,status,attempts,receipt from jobs order by due desc limit 20").fetchall()
     return page(request,"admin",u=user,staff=staff,dataset=dataset,examples=examples,
-                runs=runs,categories=sorted(categories),q=q,jobs=jobs,alerts=[])
+                runs=runs,categories=sorted(categories),q=q,jobs=jobs,alerts=[],holdouts=holdouts,
+                retrieval_history=history,retrieval=retrieval,embedding_enabled=bool(configured_model()))

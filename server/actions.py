@@ -7,6 +7,7 @@ from .decision import decide
 from .examples import add_label,moderate
 from .training import run
 from .jobs import release
+from .retrieval_eval import evaluate_retrieval,grade_retrieval
 
 def action(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],selected:list[str]) -> str:
     """@main Dispatch a validated session form inside its transaction. Return the destination after enforcing access."""
@@ -17,6 +18,10 @@ def action(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],selected:list[str])
     if op in ("invite","staff"):
         staff_change(db,user,f)
         return "/"
+    if op=="compare_retrieval":
+        return evaluate_retrieval(db,user,f)
+    if op=="grade_retrieval":
+        return grade_retrieval(db,user,f)
     if op in ("moderate","train","evaluate","import"):
         if op=="moderate":
             moderate(db,user,f)
