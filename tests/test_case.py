@@ -10,6 +10,8 @@ def test_handoff(client):
     submitted=client.post("/",data=draft)
     assert submitted.status_code==200
     assert "Underwriting assistant review" in submitted.text
+    assert 'aria-label="In progress"' in submitted.text
+    assert f'href="/?case={cid}" class="active" aria-current="page"' in submitted.text
     assert client.post("/",data=draft).status_code==409
     with connect() as db:
         row=db.execute("select * from cases where id=%s",(cid,)).fetchone()
@@ -54,6 +56,7 @@ def test_handoff(client):
     assert "Your submission outcome is available · "+cid in client.get("/").text
     released=client.get("/?case="+cid).text
     assert "Complete · Outcome released" in released
+    assert 'aria-label="Decisions"' in released
     assert "Premium: $650" in released and "Premium: $999" not in released
     assert "Your submission outcome is available · "+cid not in client.get("/").text
     login(client,5)
