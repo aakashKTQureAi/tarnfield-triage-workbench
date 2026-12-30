@@ -16,7 +16,7 @@ Proposed monthly baseline in USD before tax, messaging, extra compute or overage
 
 - [Render](https://render.com/hosting/web-apps) static Next.js export and always-on FastAPI service at $7. Validate static export and memory under load.
 - [Supabase Pro](https://supabase.com/pricing) from $25 for Postgres and private uploads. Avoid inactivity pauses.
-- Start with a proposed $5 AI allowance. Keep the key server-side. Track usage, limit per account, reserve estimated maximum cost before calls and alert before exhaustion. Require approval for increases. Preserve drafts and report an unavailable assessment if blocked.
+- Start with a proposed $5 AI allowance. Use [Gemma via OpenRouter pay-as-you-go](../ai-provider/README.md#provider-and-cost-decisions). Keep the key server-side. Track usage, limit per account, reserve estimated maximum cost before calls and alert before exhaustion. Require approval for increases. Preserve drafts and report an unavailable assessment if blocked.
 
 The $37 estimate assumes one billing month and adequate quotas. Check billing dates, credentials and remaining AI capacity before submission and regularly during review. Additional billing periods may apply. No automatic cancellation or purchase is scheduled.
 

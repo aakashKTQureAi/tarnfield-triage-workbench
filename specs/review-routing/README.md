@@ -1,6 +1,6 @@
 # AI review routing
 
-[Project owner decision](../../PRD.md#review-routing) · Two signals agreed. The routing sequence below awaits confirmation. OpenAI is planned. No model has been selected.
+[Project owner decision](../../PRD.md#review-routing) · Two signals agreed. The routing sequence below awaits confirmation. Gemma via OpenRouter is selected for the demo. See the [provider and prompt spec](../ai-provider/README.md). Backend integration remains pending.
 
 ## User need
 

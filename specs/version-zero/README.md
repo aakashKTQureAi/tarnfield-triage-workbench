@@ -14,7 +14,7 @@ Server-rendered HTML reuses the prototype design and calls the same FastAPI appl
 
 - Exercise two brokers, two assigned underwriters, assistants, senior and CUO authority, scoped evidence retrieval, release, admin and auditor access.
 - Process a synthetic document, preserve replacements and block disputed values. Treat missing AI credentials as unavailable on the staff panel.
-- Review external delivery status independently from the broker release. Keep the OpenAI credential in server settings only.
+- Review external delivery status independently from the broker release. Keep the inference credential in server settings only.
 
 ## System impact and verification
 
@@ -32,6 +32,6 @@ See the [runbook](../../README.md), [architecture](../../system.excalidraw) and 
 
 ## Tested locally
 
-The local test launcher passed 31 Python checks and mypy. An isolated Chrome run created Excel evidence, escalated a $12M case, released the senior quote and read it from the broker account. Eight prototype checks passed separately. Provider tests use mocks. The real AI API, notifications, hosted database and insurer API have no verified delivery in this build. Owner testing is pending.
+The local test launcher passed 31 Python checks and mypy. An isolated Chrome run created Excel evidence, escalated a $12M case, released the senior quote and read it from the broker account. Eight prototype checks passed separately. Provider tests use mocks. Standalone Gemma text calls passed. Integrated AI, notifications, hosted database and insurer API still need verification. See the [AI provider spec](../ai-provider/README.md). Owner testing is pending.
 
 The broker’s sample buttons use a left-aligned row with a 12 px gap. The Chrome walkthrough checks the desktop gap and wrapping at 390 px.

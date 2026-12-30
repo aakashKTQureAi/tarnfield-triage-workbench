@@ -38,6 +38,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Reusable case labels](specs/case-labels/README.md)
 - [AI flags for assistant review](specs/assistant-flags/README.md)
 - [AI review routing](specs/review-routing/README.md)
+- [AI provider, costs and exact prompts](specs/ai-provider/README.md)
 - [Underwriter decision panel](specs/decision-panel/README.md)
 - [Property guide for the demo](specs/property-guide/README.md) (draft)
 - [Appetite and human decision](specs/triage/README.md)
@@ -155,7 +156,7 @@ Each flag explains the issue, cites the evidence or names what is missing, and s
 
 ### Review routing
 
-The project owner chose two separate internal model signals, each on a 0–1 scale. **Evidence confidence** measures how confident the model is that the material evidence is complete and reliable enough to assess. **Guideline fit** measures how closely the risk matches the underwriting guide. Higher fit is more favorable. It says nothing about certainty. Never average the signals or interpret them as calibrated probabilities. OpenAI is planned and the model remains undecided.
+The project owner chose two separate internal model signals, each on a 0–1 scale. **Evidence confidence** measures how confident the model is that the material evidence is complete and reliable enough to assess. **Guideline fit** measures how closely the risk matches the underwriting guide. Higher fit is more favorable. It says nothing about certainty. Never average the signals or interpret them as calibrated probabilities. Gemma via OpenRouter is selected for the demo. The current backend still uses its original OpenAI adapter.
 
 **Case panel visibility.** Underwriting assistants, the assigned underwriter and authorized higher-level reviewers must see both signals together throughout escalation. Show unavailable fit explicitly, distinct from a valid zero. Keep both signals out of broker views and alerts.
 
@@ -170,6 +171,14 @@ With sufficient evidence and no flags, the proposal applies the earlier bands to
 | 0.8 < fit ≤ 1 | Positive | Human underwriter directly |
 
 The assigned underwriter sees all warnings at submission. Neither signal overrides mandatory referrals or authority limits. Only an authorized human underwriter can quote, decline or refer.
+
+### AI model and spending decisions
+
+Use **Gemma 4 26B A4B through OpenRouter pay-as-you-go** for the hosted demo. It passed standalone structured text tests, supports images for the planned scan test, and had lower listed rates than the OpenAI models compared. OpenRouter lets us require schema support from the provider and compare GLM 5.3 Flash through the same API. Keep GLM a comparison candidate. The discussion estimate for 100 submissions was about $0.06 for Gemma, $0.08 for GLM and $0.20 for GPT-6 Luna before fees, using the same assumed token volume. [Decision, assumptions and observed costs](specs/ai-provider/README.md)
+
+Prioritize local parsing of spreadsheets and searchable PDFs. Use vision when scans require it. Bound inputs, outputs and calls, track provider usage, and compare models on cost per usable result, evidence accuracy and schema validity. Keep deterministic routing constraints and human underwriting authority.
+
+The [extraction prompt](specs/ai-provider/README.md#extraction-smoke-test) checks a synthetic $3M value and missing claims report. The [corrected assessment prompt](specs/ai-provider/README.md#corrected-case-assessment-prompt) separates confidence from fit, requires evidence-backed flags, and treats incomplete claims history as a warning that allows submission and triggers assistant review. The owner added the corrected prompt in `score()`. Live retest, scan validation and OpenRouter adapter integration remain pending.
 
 ### Property guide for the demo
 
