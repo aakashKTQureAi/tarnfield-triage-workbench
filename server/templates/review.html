@@ -14,6 +14,10 @@
 <details class="assessment-details">
 <summary>Assessment details</summary>
 <small>{{s.mode}}</small>
+{% if s.precedent_comparison %}
+<p>Compared {{s.precedent_comparison.examples|length}} approved prior decisions. Initial recommendation: {{s.precedent_comparison.baseline.choice}}.</p>
+<p>{{s.precedent_comparison.baseline.reason}}</p>
+{% endif %}
 {% if s.summary %}<p>{{s.summary}}</p>{% endif %}
 {% if s.reasons %}<ul>{% for reason in s.reasons %}<li>{{reason}}</li>{% endfor %}</ul>{% endif %}
 </details>

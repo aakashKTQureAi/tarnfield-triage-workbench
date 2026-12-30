@@ -5,6 +5,7 @@ from .intake import details,validate
 from .documents import attach
 from .records import event,save
 from .assessment import assess
+from .precedent_review import compare_precedents
 from .roles import assign,alert
 
 def draft(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],row:Row|None=None) -> str:
@@ -25,12 +26,13 @@ def draft(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],row:Row|None=None) -
         validate(s,f)
         s["contact_info"]={k:user[k] for k in ("name","email","phone")}
         assess(s)
-        if s["mode"]!="Local checks":
+        s["original_advice"]=s["advice"]
+        compare_precedents(db,row,user["email"])
+        if s["mode"]!="Local checks" and not s.get("precedent_comparison"):
             from .analysis import explain
             explain(s,user["email"])
         row["owner_email"]=assign(db)
         s["stage"]="Under review"
-        s["original_advice"]=s["advice"]
         from .staff_drafts import prepare_staff_draft
         prepare_staff_draft(s,user["email"])
         event(db,user,"Submitted",{"case":s},row["id"])

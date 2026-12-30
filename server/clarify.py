@@ -5,6 +5,7 @@ from .assessment import assess
 from .advice import advise
 from .staff_drafts import prepare_staff_draft
 from .staff_feedback import capture_staff_changes
+from .precedent_review import compare_precedents
 from .documents import attach
 from psycopg.types.json import Jsonb
 
@@ -22,6 +23,7 @@ def clarify(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
         save(db,user,row,"Broker reply")
         assess(s)
         s["review_needed"]=True
+        s.pop("precedent_comparison",None)
         advise(s)
         prepare_staff_draft(s,user["email"])
         alert(db,row,"Assistant","Broker replied. Recheck evidence.")
@@ -43,6 +45,7 @@ def clarify(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
         s["finding"]=f["note"]
         s["review_needed"]=False
         advise(s)
+        compare_precedents(db,row,user["email"])
         prepare_staff_draft(s,user["email"])
         alert(db,row,row["owner_email"],"Assistant review complete")
         save(db,user,row,"Evidence verified")
