@@ -23,12 +23,16 @@ adjust()
 function selection({target}){
   if(!document.querySelector('#run')) return
   let count=0
+  let holdout=false
   for(const input of document.querySelectorAll('[name=selected]:enabled')){
     if(target.id==='all'||target.id==='clear') input.checked=target.id==='all'
-    if(input.checked) count++
+    if(input.checked){
+      count++
+      holdout ||= input.dataset.holdout==='yes'
+    }
   }
   document.querySelector('#count').textContent=count+' selected'
-  for(const button of document.querySelectorAll('#run button[name=op]')) button.disabled=!count
+  for(const button of document.querySelectorAll('#run button[name=op]')) button.disabled=!count||(button.value==='train'&&holdout)
 }
 document.addEventListener('click',selection)
 document.addEventListener('change',selection)

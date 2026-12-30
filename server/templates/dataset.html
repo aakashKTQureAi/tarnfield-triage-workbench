@@ -15,20 +15,27 @@
 {% for c in categories %}<option {{'selected' if c==q.category}}>{{c}}</option>{% endfor %}</select></label>
 <footer><button>Apply and clear selection</button><a href="/?dataset=1">Reset</a></footer></form></article>
 <article><h2>Review and approve</h2><p>Saving an example clears the selection. No training runs automatically.</p>
-{% for e in examples %}<div class="cardline"><label class="choice"><input type="checkbox" form="run" name="selected" value="{{e.id}}" {{'disabled' if e.status!='Approved'}}>
-{{e.cid or 'Imported'}} · {{e.added}} · {{e.reason}} · {{e.outcome}}</label>
+{% for e in examples %}<div class="cardline"><label class="choice"><input type="checkbox" form="run" name="selected" value="{{e.id}}" data-holdout="{{'yes' if e.holdout else 'no'}}" {{'disabled' if e.status!='Approved'}}>
+{{e.cid or 'Imported'}} · {{e.added}} · {{e.reason}} · {{e.outcome}}{% if e.holdout %} · Evaluation only{% endif %}</label>
 <details><summary>{{e.status}} · Inspect original</summary>
-<p>{{e.data.review.reason}}</p>
+{% if e.reason=='Staff draft edits' %}
+<dl>{% for field,change in e.data.review.changes.items() %}
+<dt>{{field|capitalize}} · {{change.kind}}</dt>
+<dd class="keep-lines">AI draft: {{change.before or 'Blank'}}</dd>
+<dd class="keep-lines">Staff submission: {{change.after or 'Blank'}}</dd>
+{% endfor %}</dl>
+{% else %}<p>{{e.data.review.reason}}</p>{% endif %}
 {% for file in e.data.case.files %}<a href="/evidence/{{file.id}}" target="_blank" rel="noopener">{{file.name}}</a> {% endfor %}
 <pre>{{e.data.review|tojson(indent=2)}}</pre></details>
 <form method="post" action="/" class="fields"><input type="hidden" name="example" value="{{e.id}}">
 <label>Labels<input name="tags" value="{{e.tags|join(', ')}}"></label>
+{% if e.cid and not e.holdout %}<label class="choice"><input type="checkbox" name="holdout">Reserve this case for evaluation only</label>{% endif %}
 <div class="row"><select name="status">{% for r in ['Approved','Excluded','Unreviewed'] %}<option {{'selected' if e.status==r}}>{{r}}</option>{% endfor %}</select>
 <button name="op" value="moderate">Save review</button></div></form></div>{% else %}<p>No matching examples yet.</p>{% endfor %}
 <form method="post" action="/" id="run">
 {% for key in ['start','end','category'] %}<input type="hidden" name="{{key}}" value="{{q.get(key,'')}}">{% endfor %}
 <footer><button type="button" id="all">Select all eligible</button><button type="button" id="clear">Clear selection</button><strong id="count">0 selected</strong></footer>
-<p>Evaluate historical agreement or train an offline word-frequency baseline. No changes to live scoring.</p>
-<footer><button name="op" value="evaluate" disabled>Evaluate only</button><button name="op" value="train" disabled class="primary">Train offline candidate</button></footer>
+<p>Evaluate approved examples, or prepare training inputs. Staff draft edits supply a curated dataset. The offline word-frequency baseline uses decision examples.</p>
+<footer><button name="op" value="evaluate" disabled>Evaluate only</button><button name="op" value="train" disabled class="primary">Prepare offline training</button></footer>
 </form></article>
 <article><h2>Offline runs</h2>{% for r in runs %}<details><summary>{{r.created}} · {{r.result.mode}}</summary><pre>{{r.result|tojson(indent=2)}}</pre></details>{% endfor %}</article>
