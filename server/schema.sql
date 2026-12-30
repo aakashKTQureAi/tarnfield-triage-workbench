@@ -61,3 +61,9 @@ create table if not exists embedding_reconciliation(
 create table if not exists live_retrieval_settings(
  singleton boolean primary key default true check(singleton), hybrid_disabled boolean not null default false);
 insert into live_retrieval_settings(singleton) values(true) on conflict do nothing;
+
+create table if not exists reviewer_access(
+ token text primary key, credential text not null, expires timestamptz not null);
+alter table sessions add column if not exists reviewer_access_token text references reviewer_access(token) on delete cascade;
+create table if not exists reviewer_login_attempts(
+ client text primary key, attempts integer not null, resets timestamptz not null);
