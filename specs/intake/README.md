@@ -18,7 +18,7 @@ Agents prepare an application and broker schedule for review. Flag [building val
 
 - Staff review the submitted files together in one panel.
 - A submitted multi-file batch creates one submission with all selected files and advances the underwriter rotation exactly once.
-- Show only the current submission in the panel, with no queue or manual assignment controls.
+- Show one submission at a time. In the sidebar, separate workspace destinations from submission links and group visible cases by stage. Each link includes a short case ID and stage. Keep the current destination highlighted.
 - Keep both internal signals visible to assistants, the assigned underwriter and authorized higher-level reviewers through escalation. Distinguish unavailable fit from numeric zero.
 - At submission, show every outstanding warning to the assigned underwriter without waiting for assistant review. Surface the same warnings to the assistant for preparation.
 - Given newly discovered differing values on the application and schedule, show both with their sources and leave the discrepancy unresolved pending broker confirmation.

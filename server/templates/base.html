@@ -8,24 +8,7 @@
 <script src="/assets/autosave.js" defer></script>
 <body class="{{ 'locked' if not u else '' }}">
 {% if u %}
-<aside>
-<header><span class="logo">T</span>Tarnfield</header>
-<small>{{ u.role }}</small>
-<nav>
-{% if u.role in tiers or u.role in ('Admin','Assistant') %}
-<a href="/?analytics=1" {% if request.query_params.get('analytics')=='1' %}class="active" aria-current="page"{% endif %}>Case analytics</a>
-{% endif %}
-{% if u.role=='Admin' %}
-<a href="/">Staff access</a><a href="/?dataset=1">Training examples</a>
-{% else %}
-{% if u.role=='Broker' %}<a class="new" href="/?new">＋ New submission</a>{% endif %}
-<small>Submissions</small>
-{% for c in cases %}<a href="/?case={{c.id}}" class="{{'active' if row and row.id==c.id}}">{{c.body.name}}<em>{{c.id[-5:]}} · {{c.body.stage}}</em></a>{% else %}<p>No submissions yet</p>{% endfor %}
-{% endif %}
-</nav>
-<div class="sandbox"><p>{{'Local demo · Synthetic cases only' if local else 'Tarnfield · Secure workspace'}}</p>
-<form method="post" action="/"><button name="op" value="logout">Log out</button></form></div>
-</aside>
+{% include 'sidebar.html' %}
 <main>
 <div class="bar"><span>Commercial insurance　 /　 <b>{{u.role}}</b></span><div class="row tools">
 {% if u.role in tiers or u.role in ('Assistant','Broker') %}

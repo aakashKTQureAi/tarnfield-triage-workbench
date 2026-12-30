@@ -1,0 +1,42 @@
+<aside class="workspace-sidebar">
+<header><span class="logo">T</span><div>Tarnfield<small>{{u.role}}</small></div></header>
+<nav class="sidebar-nav" aria-label="Workspace">
+{% set analytics=request.query_params.get('analytics')=='1' and (u.role in tiers or u.role in ('Admin','Assistant')) %}
+{% set dataset='dataset' in request.query_params %}
+{% if u.role!='Auditor' %}
+<div class="sidebar-section" role="group" aria-labelledby="workspace-links">
+<small id="workspace-links">Workspace</small>
+<div class="sidebar-links">
+{% if u.role in tiers or u.role in ('Admin','Assistant') %}
+<a href="/?analytics=1" {% if analytics %}class="active" aria-current="page"{% endif %}>Case analytics</a>
+{% endif %}
+{% if u.role=='Admin' %}
+<a href="/" {% if not analytics and not dataset %}class="active" aria-current="page"{% endif %}>Staff access</a>
+<a href="/?dataset=1" {% if dataset and not analytics %}class="active" aria-current="page"{% endif %}>Training examples</a>
+{% elif u.role=='Broker' %}
+<a href="/?new" {% if not row %}class="active" aria-current="page"{% endif %}>＋ New submission</a>
+{% endif %}
+</div></div>{% endif %}
+{% if u.role!='Admin' %}
+<div class="sidebar-section" role="group" aria-labelledby="submission-links">
+<small id="submission-links">Submissions</small>
+{% set groups=[
+ ('In progress',cases|rejectattr('body.stage','in',['Draft','Decision made','Archived'])|list),
+ ('Drafts',cases|selectattr('body.stage','equalto','Draft')|list),
+ ('Decisions',cases|selectattr('body.stage','equalto','Decision made')|list),
+ ('Archived',cases|selectattr('body.stage','equalto','Archived')|list)] %}
+{% for title,submissions in groups if submissions %}
+<div class="sidebar-group" role="group" aria-label="{{title}}">
+<span class="sidebar-group-title">{{title}}</span>
+<div class="sidebar-links">
+{% for c in submissions %}
+<a href="/?case={{c.id}}" {% if not analytics and row and row.id==c.id %}class="active" aria-current="page"{% endif %}>{{c.body.name}}
+<span class="sidebar-case-meta">{{c.id[-5:]}} · {{c.body.stage}}</span></a>
+{% endfor %}
+</div></div>
+{% else %}<p class="sidebar-empty">No submissions yet</p>{% endfor %}
+</div>{% endif %}
+</nav>
+<div class="sandbox"><p>{{'Local demo · Synthetic cases only' if local else 'Tarnfield · Secure workspace'}}</p>
+<form method="post" action="/"><button name="op" value="logout">Log out</button></form></div>
+</aside>

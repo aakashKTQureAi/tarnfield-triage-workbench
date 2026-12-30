@@ -67,7 +67,7 @@ Final portal submission creates one case and triggers [round-robin assignment](s
 
 The project owner retired the [simulated email intake proposal](specs/simulated-email/README.md) because the portal already supports broker intake.
 
-The workbench shows [one panel for one submission at a time](specs/intake/README.md). Agents prepare every submission. Any confirmed category of AI flag requires assistant review. Additional score-based routing remains proposed. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The panel has no queue or manual assignment controls.
+The workbench shows [one panel for one submission at a time](specs/intake/README.md). Agents prepare every submission. Any confirmed category of AI flag requires assistant review. Additional score-based routing remains proposed. Human underwriters decide whether to quote, decline or refer. Initial assignment does not change quote limits or mandatory referrals. The sidebar separates workspace links from scoped submissions, grouped by stage. Assignment occurs on submission.
 
 ### Portal roles and access
 
