@@ -35,8 +35,8 @@ def moderate(db:DB,user:Row,f:Row) -> None:
     if f.get("holdout"):
         db.execute("lock table examples in share row exclusive mode")
         example=db.execute("select cid from examples where id=%s",(f["example"],)).fetchone()
-        require(example and example["cid"],"Choose a case-linked example",422)
-        cid=example["cid"]
+        cid=example and example["cid"]
+        require(cid,"Choose a case-linked example",422)
         used=db.execute("""select 1 from samples s join examples e on e.id=any(s.choices)
                            where s.result->>'mode'='train' and e.cid=%s limit 1""",(cid,)).fetchone()
         require(not used,"This case was already selected for training.",409)

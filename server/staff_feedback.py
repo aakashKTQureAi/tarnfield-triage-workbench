@@ -13,7 +13,7 @@ def capture_staff_changes(db:DB,user:Row,row:Row,f:Row) -> None:
     if f.get("revision")=="yes" or original is None:
         return
     require(f.get("staff_draft_id")==draft["id"],"The staff draft changed. Reload before saving.",409)
-    keys=("note",)
+    keys:tuple[str,...]=("note",)
     if op=="decision":
         keys=("choice","reason","source")
         if f["choice"]=="Quote":
