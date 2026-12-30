@@ -5,8 +5,8 @@ from .extract import read_pages
 from .facts import facts
 from .vision import enrich
 
-def attach(db:DB,user:Row,row:Row,uploads:list[tuple[str,bytes]]) -> None:
-    """@helper Validate and append immutable file versions to a locked case. Abort all changes if parsing fails."""
+def attach(db:DB,user:Row,row:Row,uploads:list[tuple[str,bytes]],*,allow_ai:bool=True) -> None:
+    """@helper Validate and append immutable file versions, optionally enhancing parsed facts with AI."""
     s=row["body"]
     require(len(s["files"])+len(uploads)<=40,"Limit of 40 documents per case",422)
     for name,data in uploads:
@@ -17,7 +17,9 @@ def attach(db:DB,user:Row,row:Row,uploads:list[tuple[str,bytes]]) -> None:
             raise
         except Exception as exc:
             raise HTTPException(422,"Cannot read file. Use PDF, XLSX, PNG or JPEG.") from exc
-        extracted=enrich(user["email"],data,mime,lines,facts(lines))
+        extracted=facts(lines)
+        if allow_ai:
+            extracted=enrich(user["email"],data,mime,lines,extracted)
         did=uid()
         db.execute("""insert into documents(id,cid,actor,filename,mime,content,facts)
                  values(%s,%s,%s,%s,%s,%s,%s)""",(did,row['id'],user['email'],name,mime,data,Jsonb(extracted)))

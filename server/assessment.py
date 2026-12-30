@@ -4,8 +4,8 @@ from .db import Row
 from .facts import recent
 from .intake import values
 
-def assess(s:Row) -> None:
-    """@main Recompute warnings and independent evidence and fit signals from active evidence. Mutates case without deciding."""
+def assess(s:Row,*,allow_ai:bool=True) -> None:
+    """@main Recompute warnings and independent signals from active evidence. Optionally skip model calls for fixture setup."""
     docs=[d for d in s["files"] if not d.get("old") and d["role"]=="Broker"]
     warnings=[]
     if not any(recent(d["facts"]) for d in docs):
@@ -20,7 +20,7 @@ def assess(s:Row) -> None:
             warnings.append(d["name"]+" · Prior fire. Ask for repair evidence.")
         warnings.extend(d["name"]+" · "+flag for flag in f.get("flags",[]))
     s["exception"]=s.get("exception_requested",False) or any(d["facts"]["exception"] for d in docs)
-    ai=score(s,docs) if docs and s.get("contact_info") else {}
+    ai=score(s,docs) if allow_ai and docs and s.get("contact_info") else {}
     s["mode"]="OpenAI + checks" if ai else "Local checks"
     s["confidence"]=ai.get("confidence")
     fit=ai.get("fit")
