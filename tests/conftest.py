@@ -9,13 +9,21 @@ def client():
     """@helper Start a test lifespan with explicit test database and all outbound services disabled. Yield HTTP client."""
     assert os.environ.get("TEST_DATABASE_URL"),"Set TEST_DATABASE_URL to an isolated database"
     os.environ.update(LOCAL_DEMO="1",DATABASE_URL=os.environ["TEST_DATABASE_URL"],ENABLE_AI="0")
-    from server.main import app
+    from asyncio import Event
+    from server import main
     from server.db import connect
-    with TestClient(app,headers={"origin":"http://testserver"}) as browser:
-        with connect() as db:
-            db.execute("delete from challenges where attempts=5 and email=any(%s)",
-                       ([f"user{i}@example.test" for i in range(9)],))
-        yield browser
+
+    async def idle_delivery():
+        """@helper Leave worker attempts to the tests that control job execution."""
+        await Event().wait()
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(main,"worker",idle_delivery)
+        with TestClient(main.app,headers={"origin":"http://testserver"}) as browser:
+            with connect() as db:
+                db.execute("delete from challenges where attempts=5 and email=any(%s)",
+                           ([f"user{i}@example.test" for i in range(9)],))
+            yield browser
 
 def login(client,index):
     """@helper Replace test client session using the selected fixture account and one-time local challenge. Return token."""

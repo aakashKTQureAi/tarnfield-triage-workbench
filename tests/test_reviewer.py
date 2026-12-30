@@ -59,3 +59,38 @@ def test_reviewer_credentials_rotate_and_throttle(reviewer,monkeypatch):
     for _ in range(11):
         assert client.post("/",data=credentials).status_code==401
     assert client.post("/",data=credentials).status_code==429
+
+
+def test_preexisting_cases_seed_once(reviewer,monkeypatch):
+    """@main Verify the six starter cases, evidence bytes, role filtering and repeat startup behavior."""
+    from server import assessment,documents
+    from server.db import connect
+    from server.extract import read_pages
+    from server.reviewer_cases import seed_reviewer_cases
+
+    def no_ai(*args):
+        """@helper Fail if fixture creation attempts to call a model."""
+        raise AssertionError("Pre-existing cases must use local checks")
+
+    monkeypatch.setattr(assessment,"score",no_ai)
+    monkeypatch.setattr(documents,"enrich",no_ai)
+    seed_reviewer_cases()
+    seed_reviewer_cases()
+    with connect() as db:
+        rows=db.execute("select id,body from cases where id like 'TF-DEMO-%' order by id").fetchall()
+        files=db.execute("select id,cid,filename,content from documents where cid like 'TF-DEMO-%'").fetchall()
+    assert len(rows)==6 and all(r["body"]["pre_existing"] for r in rows)
+    assert len(files)==19 and rows[3]["body"]["stage"]=="Draft" and rows[4]["body"]["stage"]=="Action needed"
+    assert rows[2]["body"]["advice"]=="Refer" and rows[5]["body"]["exception"]
+    assert rows[5]["body"]["advice"]=="Refer"
+    assert {v["name"] for v in rows[0]["body"]["files"]}=={"Broker application.pdf","Risk schedule.xlsx","Loss runs.xlsx"}
+    pdfs=[d for d in files if d["filename"].endswith(".pdf")]
+    assert len(pdfs)==6 and all("SYNTHETIC BROKER PACKET" in read_pages(d["content"])[1][0] for d in pdfs)
+    client,credentials=reviewer
+    application=next(d for d in pdfs if d["cid"]=="TF-DEMO-01")
+    url="/evidence/"+application["id"]
+    assert client.get(url).status_code==403
+    client.post("/",data=credentials)
+    page=client.post("/",data=dict(op="reviewer_role",role="Broker"))
+    assert "Pre-existing cases" in page.text
+    assert client.get(url).content==application["content"]
