@@ -16,6 +16,9 @@ def test_examples(client):
     selection=dict(op="train",selected=example,category="Historical")
     assert client.post("/",data=selection).status_code==409
     assert client.post("/",data=dict(op="moderate",example=example,tags="Shop",status="Approved")).status_code==200
+    page=client.get("/?dataset=1").text
+    assert '<details name="dataset-review">' in page and "Original evidence and rationale" in page
+    assert "Run history" in page and 'id="live-retrieval-settings"' not in page
     assert client.post("/",data={**selection,"category":"wrong"}).status_code==409
     assert "candidate" in client.post("/",data=selection).text
     assert "agreements" in client.post("/",data={**selection,"op":"evaluate"}).text

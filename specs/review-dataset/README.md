@@ -32,6 +32,10 @@ Confirmed behavior combines automatic labels, reviewer-managed categories and fi
 - Authorized reviewers may add or update descriptive categories such as Claims history, Valuation or Occupancy. Record the change, reviewer and time separately from source evidence. Editing categories cannot alter automatic labels, the original reason, human outcome, training target or approval.
 - The Case labels filter offers automatic labels and descriptive categories, including [staff labels](../case-labels/README.md) on captured cases. Match any one of the case’s labels against the chosen category. Preserve original attribution when a reviewer updates a category. Match the chosen label **and** the date range. All categories removes only the label restriction. Apply the same selection reset rules to either filter. If editing a label would hide a selected case, confirm clearing the selection before saving or cancel the edit.
 
+## Training workspace
+
+Review examples opens to compact rows showing the case reference, date added, capture reason, outcome and review status. Open one row at a time to edit its review and disclose the original evidence. Bulk selection and run actions sit above the rows. Case search holds live retrieval controls and held-out comparisons. Run history shows completed offline training and evaluation runs.
+
 ## Date filter and selection
 
 Confirmed controls include date filtering, individual multi-select and Select all. Proposed behavior for the [training screen](../../wireframes/admin-dataset.svg) follows.

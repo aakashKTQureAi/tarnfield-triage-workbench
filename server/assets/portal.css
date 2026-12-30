@@ -131,3 +131,40 @@ fieldset{padding:0;border:none;margin:0}
 .sidebar-links a{flex:0 0 auto;min-width:0;max-width:240px}
 .sidebar-group a{width: min(240px, 100%)}
 }
+
+.dataset-tabs,.dataset-selection,.dataset-action-group,.dataset-filter-actions,.dataset-review-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dataset-tabs{margin-top:14px;border-bottom:1px solid var(--line)}
+.dataset-tabs a{padding:8px 10px;border-bottom:2px solid transparent;color:var(--mute)}
+.dataset-tabs a[aria-current=page]{border-color:var(--teal);color:var(--teal);font-weight:700}
+.dataset-filters{display:grid;grid-template-columns:repeat(2,minmax(110px,1fr)) minmax(150px,1.2fr) auto;align-items:end;gap:12px;margin-top:14px}
+.dataset-selection{justify-content:space-between;margin-top:16px;padding:10px 0;border-block:1px solid var(--line)}
+.dataset-action-group{gap:7px}
+#count,.dataset-help{color:var(--mute);font-size:12px}
+.dataset-list{margin-top:6px}
+.dataset-example{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;gap:8px;border-bottom:1px solid var(--line)}
+.dataset-example:last-child{border-bottom:0}
+.dataset-example>input{margin:17px 0 0}
+.dataset-example>details{margin:0;min-width:0}
+.dataset-example-summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:9px 8px;color:var(--ink);border-radius:8px}
+.dataset-example-summary::-webkit-details-marker{display:none}
+.dataset-example-summary:hover,.dataset-example>details[open]>summary{background:#f2f7f8}
+.dataset-example>details[open]>summary{margin:0}
+.dataset-identity,.dataset-example-context{display:grid;min-width:0}
+.dataset-identity b,.dataset-example-context{overflow-wrap:anywhere}
+.dataset-identity time,.dataset-example-context>span+span{color:var(--mute);font-size:12px}
+.dataset-review-status{border-radius:5px;padding:3px 7px;background:#eef2f7;color:#435571;font-size:12px}
+.dataset-review-status[data-status=Approved]{background:#e2f4ee;color:#006556}
+.dataset-review-status[data-status=Excluded]{background:#f7eee9;color:#784a37}
+.dataset-review-label{color:var(--teal);font-size:13px}
+.dataset-review-body{padding:12px 8px 16px}
+.dataset-review-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dataset-review-actions{justify-content:flex-end}
+.dataset-holdout{display:flex;align-items:center;gap:6px;margin-right:auto}
+.dataset-source{margin:14px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+@media(max-width:740px){
+.dataset-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dataset-example-summary{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+.dataset-example-context{grid-area:2/1}
+.dataset-review-label{grid-area:2/2;justify-self:end}
+}
+@media(max-width:400px){.dataset-review-form{grid-template-columns:minmax(0,1fr)}}
