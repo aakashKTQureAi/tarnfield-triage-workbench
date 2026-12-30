@@ -34,3 +34,5 @@ create table if not exists samples(
 create table if not exists counters(id text primary key, amount int default 0);
 create table if not exists evaluation_holdouts(
  cid text primary key references cases, actor text references people, created timestamptz default now());
+create index if not exists approved_example_operations on examples
+ using gin(to_tsvector('simple',coalesce(data->'case'->>'operations',''))) where status='Approved';
