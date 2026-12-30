@@ -8,7 +8,7 @@
 
 - Submit the live link and put the dedicated reviewer email and password in the challenge form’s **Add a test account** section. The submission owner shares the credentials.
 - Reviewers open the existing sign-in page, enter the test credentials once and pick a demo role. They can switch between Broker, Underwriting assistant, Underwriter, Senior underwriter, Chief Underwriting Officer, Auditor and System Admin from the profile menu. The selected case stays open if the new role can read it.
-- The test account requires neither a personal phone number nor an SMS or email challenge. Broker sample cases and new synthetic submissions use the same backend workflow. Email, WhatsApp and policy deliveries are simulated in the reviewer environment.
+- The test account requires neither a personal phone number nor an SMS or email challenge. Reviewers can open [six labeled pre-existing cases](../pre-existing-cases/README.md), try an editable sample, or start a synthetic submission. All use the same backend workflow. Email, WhatsApp and policy deliveries are simulated in the reviewer environment.
 - Demo data is shared by reviewers using that deployment. Staff identities are fixed so a reviewer acting as demo admin cannot disable another demo role. Normal application deployments retain their own sign-in and permissions.
 
 ## Hosting and access controls

@@ -31,6 +31,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Case archiving](specs/case-archiving/README.md)
 - [Case analytics dashboard](specs/case-analytics/README.md)
 - [Reviewer test account](specs/reviewer-access/README.md)
+- [Pre-existing reviewer cases](specs/pre-existing-cases/README.md)
 - [Broker outcome release](specs/broker-outcome/README.md)
 - [Broker case status](specs/broker-status/README.md)
 - [Round-robin assignment](specs/assignment/README.md)
@@ -365,7 +366,7 @@ The project owner requires small runnable increments on `main`. Each increment i
 
 ### Reviewer test account
 
-The project owner chose a dedicated [reviewer test account](specs/reviewer-access/README.md) in the submission form instead of a separate access-code page. Reviewers enter the supplied credentials on the existing sign-in page and switch among the fixed demo roles in the isolated reviewer workspace. No personal verification is needed. The app separates test data and simulates outbound communications and policy handoff. Keep access working for a month. Local implementation is complete and hosted verification is pending.
+The project owner chose a dedicated [reviewer test account](specs/reviewer-access/README.md) in the submission form instead of a separate access-code page. Reviewers enter the supplied credentials on the existing sign-in page and switch among the fixed demo roles in the isolated reviewer workspace. No personal verification is needed. The app separates test data and simulates outbound communications and policy handoff. Keep access working for a month. Local implementation is complete and hosted verification is pending. The workspace includes [six pre-existing cases](specs/pre-existing-cases/README.md) with original synthetic broker documents. Reviewers can also create new submissions.
 
 ### Submission checklist
 
