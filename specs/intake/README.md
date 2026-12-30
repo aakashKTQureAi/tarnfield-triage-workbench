@@ -39,3 +39,7 @@ See the [system diagram](../../system.excalidraw). The MVP uses [round robin](..
 The backend reads bounded document content and source references. Real OCR quality requires provider testing. Scanned documents without vision are flagged. See the [backend verification report](../version-zero/README.md).
 
 Evidence details show extracted findings and source references first. The raw text excerpt opens separately. Original file links remain available.
+
+## Document formats
+
+The project owner chose PDF and PNG or JPEG images for the current document increment. Searchable PDFs are read locally. Unreadable scanned PDFs remain attached for manual review on the OpenRouter path. Eligible PNG and JPEG scans can be sent to Gemma. Word formats are deferred. Existing Excel broker schedules remain supported.
