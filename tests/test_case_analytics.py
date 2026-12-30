@@ -1,4 +1,6 @@
 """Verify dashboard routing and role-scoped preview rendering."""
+import re
+
 import pytest
 
 from conftest import login
@@ -27,3 +29,20 @@ def test_case_analytics_hidden(client, role):
     response = client.get("/?analytics=1")
     assert "Case analytics" not in response.text
     assert "Assignment by stage" not in response.text
+
+@pytest.mark.parametrize("role,key,count", [(6,"active",11),(6,"archived",4),(1,"released",0),(2,"waiting",2)])
+def test_analytics_drilldown(client, role, key, count):
+    """@main Verify case rows match the selected count and show an assignee within the role scope."""
+    login(client, role)
+    page = client.get("/?analytics=1&case_filter=" + key).text
+    section = re.search(r'<article id="analytics-cases".*?</article>',page,re.S)
+    assert section
+    listed = section.group(0)
+    assert listed.count('<th scope="row">') == count
+    assert ("Assigned underwriter" in listed) is bool(count)
+    if key == "active":
+        assert "<td>Archived</td>" not in listed and "<td>Released</td>" not in listed
+    if key == "archived":
+        assert listed.count("<td>Archived</td>") == count
+    if role == 2:
+        assert all(value == "A. Reed" for value in re.findall(r'<td>([^<]+)</td></tr>',listed))

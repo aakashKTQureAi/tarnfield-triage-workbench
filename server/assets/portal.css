@@ -76,3 +76,8 @@ fieldset{padding:0;border:none;margin:0}
 .analytics-table td,.analytics-table th{text-align:left}
 .analytics-table th[scope=row]{color:var(--ink)}
 @media(max-width:900px){.analytics-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.analytics-metrics article{margin-top:8px}}
+.analytics-metric-link{display:block;height:100%;border-radius:5px}
+.analytics-metric-link span{display:block;font-size:12px;margin-top:4px}
+.analytics-stage{color:var(--ink);border-radius:4px}
+.analytics-stage:hover,.analytics-stage[aria-current=page],.analytics-metric-link[aria-current=page]{background:#ecf6f5;text-decoration:none}
+#analytics-cases{scroll-margin-top:16px}

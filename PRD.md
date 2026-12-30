@@ -331,7 +331,7 @@ Reviewers randomly sample files to reconstruct available information and decisio
 
 ### Case analytics
 
-Underwriting assistants and underwriters can see case analytics for their authorized scope. System Admin can see portal-wide counts. The dashboard shows submitted, active and archived cases, distinct submitting brokers, and stage counts by assigned underwriter. Drafts are excluded. The local interface uses labeled sample data until live aggregation is connected. [Analytics spec and backend contract](specs/case-analytics/README.md)
+Underwriting assistants and underwriters can see case analytics for their authorized scope. System Admin can see portal-wide counts. The dashboard shows submitted, active and archived cases, distinct submitting brokers, and stage counts by assigned underwriter. Select a stage bar or case total to list matching submissions with their assigned underwriter. Drafts are excluded. The local interface uses labeled sample data until live aggregation is connected. [Analytics spec and backend contract](specs/case-analytics/README.md)
 
 ## Delivery and assessment
 
