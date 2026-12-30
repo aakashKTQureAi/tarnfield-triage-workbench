@@ -30,4 +30,4 @@ Use the existing OpenRouter key and opt in with `ENABLE_EMBEDDINGS=1`. Override 
 
 ## Verification and system impact
 
-Integration tests cover retries, description changes and immediate exclusion, model and coverage isolation, semantic matches without keyword overlap, authorization and blind grading. A bounded synthetic request validated the current default OpenRouter model. See the [editable system diagram](../../system.excalidraw). Retrieval quality on a representative batch of insurer-approved cases remains unmeasured.
+Provider tests cover model defaults and overrides, API parameters, normalization, malformed vectors and the daily call cap. Integration tests cover retries, description changes and immediate exclusion, model and coverage isolation, semantic matches without keyword overlap, authorization and blind grading. A bounded synthetic request validated the current default OpenRouter model. See the [editable system diagram](../../system.excalidraw). Retrieval quality on a representative batch of insurer-approved cases remains unmeasured.
