@@ -1,6 +1,6 @@
 # AI review routing
 
-[Project owner decision](../../PRD.md#review-routing) · Two signals agreed. Direct underwriting requires evidence confidence strictly above 0.90 for valid AI assessments, subject to the checks below. Gemma via OpenRouter is selected for the demo. See the [provider and prompt spec](../ai-provider/README.md). The local OpenRouter text assessment has passed a live synthetic submission.
+[Project owner decision](../../PRD.md#review-routing) · Two signals agreed. Direct underwriting requires evidence confidence strictly above 0.98 for valid AI assessments, subject to the checks below. Gemma via OpenRouter is selected for the demo. See the [provider and prompt spec](../ai-provider/README.md). The local OpenRouter text assessment has passed a live synthetic submission.
 
 ## User need
 
@@ -31,7 +31,7 @@ Any [post-submission flag](../assistant-flags/README.md) requires assistant revi
 
 After [assignment](../assignment/README.md), show all warnings immediately to the assigned underwriter. Keep review flags separate from both model signals.
 
-1. Assess evidence first. If confidence is 0.90 or lower, or material evidence is insufficient, send the case to the assistant for review and [clarification](../notifications/README.md), then human underwriting. Mark fit unavailable when the risk cannot be assessed. An apparent extreme fit cannot bypass this check.
+1. Assess evidence first. If confidence is 0.98 or lower, or material evidence is insufficient, send the case to the assistant for review and [clarification](../notifications/README.md), then human underwriting. Mark fit unavailable when the risk cannot be assessed. An apparent extreme fit cannot bypass this check.
 2. With sufficient evidence, use the previous directional bands for fit only. The middle band adds assistant review. Both outer bands go directly to human underwriting.
 ## Manual flow when AI is unavailable
 
@@ -41,7 +41,7 @@ Every path preserves warnings, ownership, [mandatory referrals and authority lim
 
 ## Acceptance examples
 
-Assume no flags in this table. “Sufficient” means evidence confidence strictly above 0.90. Repeat the outer bands with any confirmed flag and expect assistant review before the underwriter.
+Assume no flags in this table. “Sufficient” means evidence confidence strictly above 0.98. Repeat the outer bands with any confirmed flag and expect assistant review before the underwriter.
 
 | Evidence | Fit | Expected path |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ Assume no flags in this table. “Sufficient” means evidence confidence strict
 
 ## Verification plan
 
-Check unrounded confidence at 0.8999, 0.90 and 0.9001 with no flags and fit 0.95. The first two route to assistant review. An unresolved flag still requires assistant review above the cutoff. Compare unrounded fit at both boundaries. With sufficient evidence, a fit of 0.1 and confidence of 1 must stay negative. A fit of 0.95 with a guide exception still requires human referral. A $12M risk still exceeds standard quote authority. Verify warnings remain visible on all paths.
+Check unrounded confidence at 0.9799, 0.98 and 0.9801 with no flags and fit 0.95. The first two route to assistant review. An unresolved flag still requires assistant review above the cutoff. Compare unrounded fit at both boundaries. With sufficient evidence, a fit of 0.1 and confidence of 1 must stay negative. A fit of 0.95 with a guide exception still requires human referral. A $12M risk still exceeds standard quote authority. Verify warnings remain visible on all paths.
 
 ## System impact and open questions
 
@@ -63,4 +63,4 @@ See the [workflow](../../workflow.excalidraw). Which evidence is material for ea
 
 ## Version 0 status
 
-The local build uses a strict confidence threshold above 0.90 and tests the inclusive fit boundaries. Without an AI result the workbench abstains from a fit-based disposition and keeps authority checks active. See the [backend verification report](../version-zero/README.md).
+The local build uses a strict confidence threshold above 0.98 and tests the inclusive fit boundaries. Without an AI result the workbench abstains from a fit-based disposition and keeps authority checks active. See the [backend verification report](../version-zero/README.md).

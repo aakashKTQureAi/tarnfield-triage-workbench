@@ -9,7 +9,7 @@ def test_comparison_on_submission(client,monkeypatch):
 
     def signals(*args):
         """@helper Return sufficient evidence and favorable original fit."""
-        return dict(confidence=.96,fit=.94,flags=[],reasons=["Current schedule supports the initial assessment."])
+        return dict(confidence=.99,fit=.94,flags=[],reasons=["Current schedule supports the initial assessment."])
 
     def comparison(*args):
         """@helper Simulate the second model response once a precedent has been selected."""

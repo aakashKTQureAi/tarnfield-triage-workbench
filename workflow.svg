@@ -83,7 +83,7 @@
 <text x="843" y="350.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Staff only, including authorized</text>
 <text x="843" y="378.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">reviewers through escalation</text>
 <text x="867" y="458.14" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#334da2">Proposed routing</text>
-<text x="867" y="490.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Confidence &gt; 0.90 to bypass</text>
+<text x="867" y="490.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Confidence &gt; 0.98 to bypass</text>
 <text x="867" y="522.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Cannot assess? Fit unavailable.</text>
 <text x="867" y="552.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#183153">Zero means low fit.</text>
 <g transform="translate(0 270)">

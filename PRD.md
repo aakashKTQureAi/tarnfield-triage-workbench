@@ -175,7 +175,7 @@ The project owner chose two separate internal model signals, each on a 0–1 sca
 
 **Case panel visibility.** Underwriting assistants, the assigned underwriter and authorized higher-level reviewers must see both signals together throughout escalation. Show unavailable fit explicitly, distinct from a valid zero. Keep both signals out of broker views and alerts.
 
-**Confirmed [review order](specs/review-routing/README.md).** With a valid AI assessment, direct underwriting requires evidence confidence strictly above 0.90, no unresolved flags and an assessable fit. Exactly 0.90 still goes to the assistant. When assessment is impossible, mark fit unavailable. The manual fallback continues to use local checks when AI is unavailable.
+**Confirmed [review order](specs/review-routing/README.md).** With a valid AI assessment, direct underwriting requires evidence confidence strictly above 0.98, no unresolved flags and an assessable fit. Exactly 0.98 still goes to the assistant. When assessment is impossible, mark fit unavailable. The manual fallback continues to use local checks when AI is unavailable.
 
 For cases meeting the confidence and evidence requirements, apply the fit bands independently.
 

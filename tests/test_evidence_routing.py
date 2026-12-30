@@ -5,7 +5,7 @@ from server import assessment
 
 
 @pytest.mark.parametrize("confidence,flags,assistant",[
-    (.8999,[],True),(.90,[],True),(.9001,[],False),(.99,["Unresolved discrepancy"],True),
+    (.9799,[],True),(.98,[],True),(.9801,[],False),(.99,["Unresolved discrepancy"],True),
 ])
 def test_direct_routing(monkeypatch,confidence,flags,assistant):
     """@main Compare the unrounded threshold and protect required review for flagged evidence."""
