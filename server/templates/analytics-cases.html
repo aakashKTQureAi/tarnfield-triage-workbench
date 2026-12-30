@@ -1,0 +1,12 @@
+<article id="analytics-cases" tabindex="-1">
+<div class="row"><h2>{{stats.drilldown.label}} · {{stats.drilldown.cases|length}}</h2>
+<a href="/?analytics=1">Clear filter</a></div>
+{% if stats.drilldown.cases %}
+<div class="analytics-table"><table>
+<thead><tr><th scope="col">Submission</th><th scope="col">Stage</th><th scope="col">Assigned underwriter</th></tr></thead>
+<tbody>{% for case in stats.drilldown.cases %}
+<tr><th scope="row">{{case.name}}</th><td>{{case.stage}}</td><td>{{case.assignee or 'Unassigned'}}</td></tr>
+{% endfor %}</tbody>
+</table></div>
+{% else %}<p>No cases match this filter.</p>{% endif %}
+</article>
