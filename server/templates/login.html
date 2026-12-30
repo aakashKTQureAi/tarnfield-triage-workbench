@@ -7,9 +7,10 @@
 <path d="M0 196H540M12 196V96L74 70l62 26v100M74 70v126M22 112l40-16v100M89 100l34 14v82M137 196V39L221 7l80 32v157M221 7v189M151 52l55-21v165M239 31l45 20v145M302 196v-85l65-31v116M367 111l65-31v116M432 111l65-31v116M497 111l43-20"/>
 <path stroke-dasharray="3 7" stroke-width="19" d="M181 58v130M261 58v130M339 125v63M402 125v63M465 125v63"/></svg></div>
 <div class="auth"><div id="entryContent">
-<span class="badge">{{'Local demo · Synthetic data only' if local else 'Tarnfield portal'}}</span>
+<span class="badge">{{'Reviewer demo · Synthetic data only' if reviewer_sandbox else 'Local demo · Synthetic data only' if local else 'Tarnfield portal'}}</span>
 {% if notice %}<div class="warn">{{notice}}</div>{% endif %}
-{% if challenge %}
+{% if reviewer_sandbox %}{% include 'reviewer-login.html' %}
+{% elif challenge %}
 <h1>Verify your details</h1><p>Codes expire in 10 minutes.</p>
 <p>Fields marked with * are required.</p>
 <form method="post" action="/" class="stack"><input type="hidden" name="challenge" value="{{challenge}}">

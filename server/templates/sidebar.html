@@ -38,6 +38,6 @@
 {% else %}<p class="sidebar-empty">No submissions yet</p>{% endfor %}
 </div>{% endif %}
 </nav>
-<div class="sandbox"><p>{{'Local demo · Synthetic cases only' if local else 'Tarnfield · Secure workspace'}}</p>
+<div class="sandbox"><p>{{'Reviewer demo · Synthetic cases only' if reviewer_sandbox else 'Local demo · Synthetic cases only' if local else 'Tarnfield · Secure workspace'}}</p>
 <form method="post" action="/"><button name="op" value="logout">Log out</button></form></div>
 </aside>

@@ -16,7 +16,9 @@
 <div class="popup"><h2>Notifications</h2>{% for a in alerts %}<a href="/?case={{a.cid}}">{{a.message}} · {{a.cid}}</a>{% else %}All caught up{% endfor %}</div></details>
 {% endif %}
 <div id="account"><details class="menu"><summary><span class="avatar">{{u.name[0]}}</span>{{u.name}}<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="#485d73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-<div class="popup"><b>{{u.role}}</b>{{u.email}}<p>{{u.phone}}</p>
+<div class="popup"><b>{{u.role}}</b>{% if reviewer_sandbox %}
+<a href="/?choose_role=1{% if row %}&amp;case={{row.id|urlencode}}{% endif %}">Switch demo role</a>
+{% else %}{{u.email}}<p>{{u.phone}}</p>{% endif %}
 <form method="post" action="/"><button name="op" value="logout">Log out</button></form></div></details></div>
 </div></div>
 <section>{% block content %}{% endblock %}</section></main>

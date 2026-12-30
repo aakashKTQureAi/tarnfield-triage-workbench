@@ -1,0 +1,20 @@
+{% if reviewer_ready %}
+<h1>Choose a demo role</h1>
+<p>Switch roles from your profile at any time to follow a submission through the workbench.</p>
+<form method="post" action="/" class="stack">
+<input type="hidden" name="return_case" value="{{request.query_params.get('case','')}}">
+<label>Demo role<select name="role" required>
+{% for role,label in [('Broker','Broker'),('Assistant','Underwriting assistant'),('Underwriter','Underwriter'),('Senior','Senior underwriter'),('CUO','Chief Underwriting Officer'),('Auditor','Auditor'),('Admin','System admin')] %}
+<option value="{{role}}">{{label}}</option>
+{% endfor %}</select></label>
+<button class="primary" name="op" value="reviewer_role">Open workbench</button>
+</form>
+{% else %}
+<h1>Sign in</h1>
+<p>Use the provided test account to open the reviewer workspace.</p>
+<form method="post" action="/" class="stack">
+<label>Email address<input required type="email" name="email" autocomplete="username"></label>
+<label>Password<input required type="password" name="password" autocomplete="current-password"></label>
+<button class="primary" name="op" value="reviewer_login">Sign in</button>
+</form>
+{% endif %}
