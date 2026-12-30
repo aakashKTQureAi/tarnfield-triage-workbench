@@ -1,9 +1,10 @@
 """Prepare private staff drafts from a fixed case snapshot and a bounded model response."""
 import os
 from pydantic import BaseModel
-from .advice import next_tier
+from .advice import TIERS,next_tier
 from .analysis import generate
-from .db import Row,uid
+from .db import DB,Row,require,uid
+from .records import save
 
 
 class StaffText(BaseModel):
@@ -41,3 +42,16 @@ def prepare_staff_draft(s:Row,actor:str) -> None:
            else os.getenv("OPENAI_MODEL","gpt-5.4-mini"))
     s["staff_draft"]={"id":uid(),"fields":fields,"evidence":documents,"provider":provider,
                       "model":model,"prompt_version":"staff-draft-v1"}
+
+
+def retry_staff_draft(db:DB,user:Row,row:Row) -> None:
+    """@main Request a missing draft for this locked case as the current reviewer. Save the attempt without advancing it."""
+    s=row["body"]
+    role="Assistant" if s["review_needed"] else TIERS[s["level"]]
+    require(user["role"]==role and s["stage"]=="Under review")
+    require(not s.get("staff_draft"),"A draft already exists. Refresh to review it.",409)
+    prepare_staff_draft(s,user["email"])
+    if s.get("staff_draft"):
+        save(db,user,row,"Staff draft prepared")
+    else:
+        require(False,"AI draft unavailable. Go back to continue with manual entry.",503)

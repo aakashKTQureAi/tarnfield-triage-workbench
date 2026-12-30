@@ -5,6 +5,7 @@ from .documents import attach
 from .records import save
 from .roles import alert
 from .examples import capture
+from .staff_drafts import prepare_staff_draft
 
 def decide(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
     """@main Enforce authority on a scoped locked case. Append one immutable review and route it without releasing it."""
@@ -46,6 +47,8 @@ def decide(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
         s["tiers"].append(TIERS[target])
         alert(db,row,TIERS[target],"Referral awaiting your review")
         advise(s)
+        prepare_staff_draft(s,user["email"])
     else:
+        s.pop("staff_draft",None)
         s["stage"]="Decision made"
     save(db,user,row,"Decision revised" if revising else choice)

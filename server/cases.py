@@ -31,6 +31,8 @@ def draft(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],row:Row|None=None) -
         row["owner_email"]=assign(db)
         s["stage"]="Under review"
         s["original_advice"]=s["advice"]
+        from .staff_drafts import prepare_staff_draft
+        prepare_staff_draft(s,user["email"])
         event(db,user,"Submitted",{"case":s},row["id"])
         alert(db,row,row["owner_email"],"New submission assigned")
         if s["review_needed"]:

@@ -37,6 +37,9 @@ def action(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],selected:list[str])
             draft(db,user,f,files,row)
         elif op=="label":
             add_label(db,user,row,f["tag"])
+        elif op=="prepare_draft":
+            from .staff_drafts import retry_staff_draft
+            retry_staff_draft(db,user,row)
         elif op=="decision":
             decide(db,user,row,f,files)
         elif op=="send":

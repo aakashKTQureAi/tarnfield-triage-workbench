@@ -3,6 +3,7 @@ from .records import save
 from .roles import alert
 from .assessment import assess
 from .advice import advise
+from .staff_drafts import prepare_staff_draft
 from .documents import attach
 from psycopg.types.json import Jsonb
 
@@ -21,6 +22,7 @@ def clarify(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
         assess(s)
         s["review_needed"]=True
         advise(s)
+        prepare_staff_draft(s,user["email"])
         alert(db,row,"Assistant","Broker replied. Recheck evidence.")
         save(db,user,row,"Reassessment")
         return
@@ -39,5 +41,6 @@ def clarify(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
         s["finding"]=f["note"]
         s["review_needed"]=False
         advise(s)
+        prepare_staff_draft(s,user["email"])
         alert(db,row,row["owner_email"],"Assistant review complete")
         save(db,user,row,"Evidence verified")
