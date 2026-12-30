@@ -1,48 +1,76 @@
-"""Verify dashboard routing and role-scoped preview rendering."""
+"""Exercise live analytics scope, stage counts and drill-downs against the test database."""
 import re
 
 import pytest
+from psycopg.types.json import Jsonb
 
 from conftest import login
 
 
-@pytest.mark.parametrize("role,scope,case_count", [
-    (6, "Across the portal", 18),
-    (1, "Cases in your review scope", 8),
-    (2, "Cases in your review scope", 10),
-    (3, "Cases in your review scope", 10),
+@pytest.fixture
+def recorded_cases():
+    """@helper Add reporting snapshots and clean them up after the test."""
+    from server.db import connect,uid
+    cases=[("Waiting case","Action needed",2,True,False),("Review case","Under review",7,False,False),
+           ("Private decision","Decision made",2,True,False),("Released case","Decision made",7,False,True),
+           ("Archived case","Archived",2,True,True),("Draft-only case","Draft",None,False,False)]
+    ids=[uid() for _ in cases]
+    with connect() as db:
+        for cid,(name,stage,owner,flagged,sent) in zip(ids,cases):
+            actor=f"user{owner}@example.test" if owner else None
+            review=dict(actor=actor,tier="Underwriter",time="2027-01-01T00:00:00",choice="Decline",
+                        terms={},files=[],reason="Synthetic fixture",destination="")
+            body=dict(name=name,stage=stage,tiers=["Senior"] if flagged else [],flagged=flagged,
+                      sent="released" if sent else "",files=[],total=0,level=0,exception=False,contact_info={},
+                      reviews=[review] if stage=="Decision made" else [],review_needed=stage=="Action needed")
+            db.execute("insert into cases (id,broker,owner_email,body) values (%s,%s,%s,%s)",
+                       (cid,"user0@example.test",f"user{owner}@example.test" if owner else None,Jsonb(body)))
+    yield ids
+    with connect() as db:
+        db.execute("delete from cases where id=any(%s)",(ids,))
+
+
+def test_analytics_stage_totals(recorded_cases):
+    """@main Verify exact totals, distinct brokers, stage precedence and assignment across recorded cases."""
+    from server.analytics import summarize
+    from server.db import connect
+    with connect() as db:
+        rows=db.execute("select * from cases where id=any(%s)",(recorded_cases,)).fetchall()
+        summary=summarize(db,rows,"active")
+        empty=summarize(db,[],"all")
+        invalid=summarize(db,rows,"invalid")
+    assert [summary[k] for k in ("submitted","active","archived","brokers")]==[5,3,1,1]
+    assert [r["count"] for r in summary["stages"]]==[1,1,1,1,1]
+    assert summary["assignments"]==[{"name":"A. Reed","counts":[1,0,1,0,1]},{"name":"Kim Wells","counts":[0,1,0,1,0]}]
+    assert {r["name"] for r in summary["drilldown"]["cases"]}=={"Waiting case","Review case","Private decision"}
+    assert empty["submitted"]==0 and empty["drilldown"]["cases"]==[]
+    assert invalid["drilldown"] is None
+
+
+@pytest.mark.parametrize("role,scope,shows_review,shows_waiting",[
+    (6,"Across the portal",True,True),(1,"Cases in your review scope",False,True),
+    (7,"Cases in your review scope",True,False),(3,"Cases in your review scope",False,True),
 ])
-def test_case_analytics_preview(client, role, scope, case_count):
-    """@main Verify authorized roles can see their labeled preview and assignment table."""
-    login(client, role)
-    response = client.get("/?analytics=1")
-    assert response.status_code == 200
-    assert "Sample data" in response.text and scope in response.text
-    assert f"<strong>{case_count}</strong>" in response.text
-    assert "Submitting brokers" in response.text and "Assignment by stage" in response.text
+def test_analytics_uses_role_scope(client,recorded_cases,role,scope,shows_review,shows_waiting):
+    """@main Verify dashboard totals reconcile with drill-down rows and use the normal case permissions."""
+    login(client,role)
+    response=client.get("/?analytics=1&case_filter=all")
+    assert response.status_code==200 and scope in response.text
+    page=response.text
+    section=re.search(r'<article id="analytics-cases".*?</article>',page,re.S)
+    assert section and "Sample data" not in page
+    listed=section.group(0)
+    total=re.search(r"<h2>Submissions</h2><strong>(\d+)</strong>",page)
+    assert total and int(total.group(1))==listed.count('<th scope="row">')
+    assert ("Review case" in listed) is shows_review
+    assert ("Waiting case" in listed) is shows_waiting
+    assert "Draft-only case" not in listed
+    assert ("<td>Waiting for broker</td><td>A. Reed</td>" in listed) is shows_waiting
 
 
-@pytest.mark.parametrize("role", [0, 5])
-def test_case_analytics_hidden(client, role):
-    """@main Ensure brokers and auditors cannot open the staff dashboard by query string."""
-    login(client, role)
-    response = client.get("/?analytics=1")
-    assert "Case analytics" not in response.text
-    assert "Assignment by stage" not in response.text
-
-@pytest.mark.parametrize("role,key,count", [(6,"active",11),(6,"archived",4),(1,"released",0),(2,"waiting",2)])
-def test_analytics_drilldown(client, role, key, count):
-    """@main Verify case rows match the selected count and show an assignee within the role scope."""
-    login(client, role)
-    page = client.get("/?analytics=1&case_filter=" + key).text
-    section = re.search(r'<article id="analytics-cases".*?</article>',page,re.S)
-    assert section
-    listed = section.group(0)
-    assert listed.count('<th scope="row">') == count
-    assert ("Assigned underwriter" in listed) is bool(count)
-    if key == "active":
-        assert "<td>Archived</td>" not in listed and "<td>Released</td>" not in listed
-    if key == "archived":
-        assert listed.count("<td>Archived</td>") == count
-    if role == 2:
-        assert all(value == "A. Reed" for value in re.findall(r'<td>([^<]+)</td></tr>',listed))
+@pytest.mark.parametrize("role",[0,5])
+def test_case_analytics_hidden(client,role):
+    """@main Ensure broker and auditor requests cannot open the staff dashboard."""
+    login(client,role)
+    page=client.get("/?analytics=1&case_filter=all").text
+    assert "Case analytics" not in page and 'id="analytics-cases"' not in page
