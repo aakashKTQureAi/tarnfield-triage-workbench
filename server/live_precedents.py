@@ -3,6 +3,7 @@ from .db import DB,Row
 from .embedding_provider import configured_model,embed
 from .hybrid_search import fuse,semantic
 from .precedents import retrieve
+from .live_retrieval_settings import hybrid_disabled
 
 
 def has_vectors(db:DB,model:str,coverage:str,cid:str) -> bool:
@@ -16,7 +17,7 @@ def has_vectors(db:DB,model:str,coverage:str,cid:str) -> bool:
 def live_matches(db:DB,cid:str,coverage:str,operations:str) -> tuple[list[Row],str]:
     """@main Return the top five and actual strategy used. Fall back when hybrid search has no usable vectors."""
     model=configured_model()
-    if not model or not operations.strip() or not has_vectors(db,model,coverage,cid):
+    if not model or hybrid_disabled(db) or not operations.strip() or not has_vectors(db,model,coverage,cid):
         return retrieve(db,cid,coverage,operations),"keyword"
     try:
         vector=embed(operations[:1000],model)

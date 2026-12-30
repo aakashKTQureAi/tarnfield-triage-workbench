@@ -10,6 +10,7 @@ def test_live_hybrid_and_fallback(monkeypatch,embedding_fails):
     semantic=[dict(id="semantic",cid=None)]
     monkeypatch.setattr(live_precedents,"configured_model",lambda:"test/model")
     monkeypatch.setattr(live_precedents,"has_vectors",lambda *_:True)
+    monkeypatch.setattr(live_precedents,"hybrid_disabled",lambda *_:False)
     monkeypatch.setattr(live_precedents,"retrieve",lambda *_:keyword)
     monkeypatch.setattr(live_precedents,"semantic",lambda *_:semantic)
 
