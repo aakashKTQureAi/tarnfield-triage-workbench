@@ -4,7 +4,7 @@
 {% set draft=s.get('staff_draft',{}) if not revising else {} %}
 {% set suggested=draft.get('fields',{}).get('decision',{}) %}
 {% if not revising %}{% include 'staff-draft-status.html' %}{% endif %}
-<form id="review-draft" data-account="{{u.email}}" class="stack" method="post" action="/" enctype="multipart/form-data">{{key()}}
+<form id="review-draft" data-account="{{u.email}}" data-review-round="{{s.reviews|length}}:{{revising}}" class="stack" method="post" action="/" enctype="multipart/form-data">{{key()}}
 <input type="hidden" name="staff_draft_id" value="{{draft.get('id','')}}">
 {% if revising %}<input type="hidden" name="revision" value="yes">
 <label>Human decision<select name="choice"><option>{{prior.choice}}</option></select></label>

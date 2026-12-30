@@ -10,6 +10,8 @@ function enableDraftAutosave(form){
   const version=form.elements.namedItem('version')?.value||''
   const status=form.querySelector('[data-autosave-status]')||document.querySelector('#draft-autosave')
   const rows=form.querySelector('#building-rows')
+  const round=form.dataset.reviewRound
+  const initial=Array.from(draftControls(form),field=>({value:field.value,checked:field.checked}))
   const url=new URL(location.href)
   try {
     if(rows&&url.searchParams.has('created')){
@@ -18,6 +20,26 @@ function enableDraftAutosave(form){
       history.replaceState(null,'',url)
     }
     const saved=JSON.parse(sessionStorage.getItem(key)||'null')
+    if(round&&saved?.round===round&&saved.version!==version&&saved.fields.some(field=>field.edited)){
+      const recover=document.createElement('button')
+      recover.type='button'
+      recover.textContent='Restore my edits'
+      status.textContent='This case changed. Review the latest form or restore your unsaved edits.'
+      status.after(recover)
+      // @helper Restore only changed controls from the same review round onto the fresh form.
+      recover.addEventListener('click',()=>{
+        for(const [i,field] of draftControls(form).entries()){
+          const savedField=saved.fields[i]
+          if(!savedField?.edited||field.name!==savedField.name) continue
+          if(field.type==='checkbox') field.checked=savedField.checked
+          else field.value=savedField.value
+        }
+        adjust()
+        recover.remove()
+        save()
+      })
+      form.addEventListener('input',()=>recover.remove(),{once:true})
+    }
     if(saved?.version===version){
       if(rows){
         const template=form.querySelector('#building-template')
@@ -37,9 +59,10 @@ function enableDraftAutosave(form){
   // @helper Snapshot visible and inactive fields and row count. Return no value and report storage failures.
   function save(){
     // @helper Read a form field's name, value and checked state for tab recovery.
-    const fields=Array.from(draftControls(form),({name,value,checked})=>({name,value,checked}))
+    const fields=Array.from(draftControls(form),({name,value,checked},i)=>({name,value,checked,
+      edited:!!round&&(value!==initial[i]?.value||checked!==initial[i]?.checked)}))
     try{
-      sessionStorage.setItem(key,JSON.stringify({version,fields,rows:rows?.children.length}))
+      sessionStorage.setItem(key,JSON.stringify({version,round,fields,rows:rows?.children.length}))
       status.textContent='Edits saved in this tab.'
     }catch{ status.textContent='Auto-save unavailable. Edits may be lost on refresh.' }
   }
