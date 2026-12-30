@@ -35,6 +35,8 @@
 {% if e.outcome in ('Quote','Decline','Refer') and not e.holdout %}
 <label>De-identified search description
 <textarea name="search_description" rows="2" maxlength="1000" placeholder="Describe operations and material risk facts. Omit names, addresses and decision details.">{{e.search_description}}</textarea></label>
+{% if e.status=='Approved' and e.search_description and embedding_states.get(e.id) %}
+<p>Search embedding · {{embedding_states[e.id]}}</p>{% endif %}
 {% endif %}
 {% if e.cid and not e.holdout %}<label class="choice"><input type="checkbox" name="holdout">Reserve this case for evaluation only</label>{% endif %}
 <div class="row"><select name="status">{% for r in ['Approved','Excluded','Unreviewed'] %}<option {{'selected' if e.status==r}}>{{r}}</option>{% endfor %}</select>

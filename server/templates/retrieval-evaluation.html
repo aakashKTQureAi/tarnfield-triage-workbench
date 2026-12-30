@@ -18,6 +18,7 @@
 {% if retrieval %}
 {% set result=retrieval.result %}
 <h3>Comparison for {{result.case[-5:]}}</h3>
+<p>{{result.elapsed_ms}} ms · {{result.vector_matches}} vector matches</p>
 {% if not result.vector_matches %}<p>No indexed vector matches found for this coverage. The hybrid result uses the keyword matches.</p>{% endif %}
 {% if result.candidates %}
 <form class="stack" method="post" action="/">
