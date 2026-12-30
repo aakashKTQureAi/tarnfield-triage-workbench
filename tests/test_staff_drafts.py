@@ -5,12 +5,17 @@ from conftest import create,login
 def test_staff_draft_lifecycle(client,monkeypatch):
     """@main Submit synthetic evidence, edit both staff forms, and reserve the case. Assert stored provenance and access."""
     from server.db import connect
-    from server import staff_drafts
+    from server import assessment,staff_drafts
 
     def suggestion(*args):
         """@helper Return fixed narrative fields for the test model call."""
         return dict(finding="Claims history is missing.",question="Can you send the claims report?",rationale="Checked the supplied schedule.")
 
+    def signals(*args):
+        """@helper Return synthetic assessment data that leaves an evidence gap."""
+        return dict(confidence=0.9,fit=None,flags=["Sample warning"],reasons=["Sample source"])
+
+    monkeypatch.setattr(assessment,"score",signals)
     monkeypatch.setattr(staff_drafts,"generate",suggestion)
     login(client,0)
     submission=create(client,"2000000")
@@ -20,7 +25,11 @@ def test_staff_draft_lifecycle(client,monkeypatch):
         row=db.execute("select * from cases where id=%s",(cid,)).fetchone()
     assert "Can you send the claims report?" not in client.get("/?case="+cid).text
     login(client,1)
-    assert "Can you send the claims report?" in client.get("/?case="+cid).text
+    staff_page=client.get("/?case="+cid).text
+    assert "Can you send the claims report?" in staff_page
+    assert '<article class="ai-panel">' in staff_page and '<h2>AI advisory</h2>' in staff_page
+    assert "Includes flags from the model and evidence checks." in staff_page
+    assert '<details class="assessment-details">' in staff_page and "Sample source" in staff_page
     fields=dict(cid=cid,version=2,staff_draft_id=row["body"]["staff_draft"]["id"])
     finding=dict(**fields,op="verify",note="Claims history unavailable; noted for underwriter.")
     assert client.post("/",data={**finding,"staff_draft_id":"different"}).status_code==409
