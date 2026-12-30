@@ -210,7 +210,7 @@ After the first model assessment, use indexed keyword search to select up to fiv
 
 ### Hybrid case search evaluation
 
-The owner approved [offline hybrid search evaluation](specs/hybrid-case-search/README.md) before changing the live advisory. Approving a de-identified example queues its embedding. A background worker retries failures and reconciles missing or stale vectors daily. Retrieval always rechecks approval, coverage and holdout status. Admins compare keyword and hybrid top-five lists using blind grades on held-out submissions. Live underwriting continues to use keyword retrieval.
+The owner chose [automatic combined search](specs/hybrid-case-search/README.md) when embeddings are configured and eligible vectors are ready. Rank keyword and vector matches together and give the existing second advisory pass at most five candidates. The model identifies the relevant subset before reconsidering its advice. If none are useful, preserve the first recommendation. Disabled or unavailable embeddings fall back to keyword search. Approval, coverage, holdout, human authority and mandatory referral rules still apply. Administrators can compare both rankings offline on held-out submissions.
 
 ### Underwriter decision panel
 
