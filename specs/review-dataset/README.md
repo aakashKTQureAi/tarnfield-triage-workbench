@@ -22,6 +22,8 @@ An [authorized admin or explicitly permitted stakeholder](../access/README.md) r
 
 Collection, extraction and selection cause no direct learning. No automatic training, threshold changes or deployment. Keep [evaluation without training](../insurer-onboarding/README.md) available. The training method remains open.
 
+Authorized admins can add a de-identified search description for approved decision examples. Edits queue a fresh vector and outdated vectors are immediately ineligible. Held-out cases supply evaluation queries and stay excluded from the candidate corpus. See [hybrid case search](../hybrid-case-search/README.md).
+
 ## Automatic and manual labels
 
 Confirmed behavior combines automatic labels, reviewer-managed categories and filtering before selection. The initial vocabulary is proposed.

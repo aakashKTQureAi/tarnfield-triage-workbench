@@ -15,6 +15,8 @@ After the first assessment, use approved prior decisions to challenge the adviso
 - Preserve the initial and revised advice and the selected example IDs in the case and its append-only audit snapshot. Display the revised advisory and put the initial advisory and match count in Assessment details. Keep scores, mandatory referrals and the review ownership rules independent. Skip comparison for unresolved flags, unavailable fit, or a mandatory referral at the current tier. An unavailable provider preserves the baseline.
 - Reviewers may approve examples through Training examples. Imported historical records need a coverage type for case matching. The indexed keyword ranking is the first local approach. Evaluation of effectiveness on insurer-held cases is pending.
 
+[Hybrid search](../hybrid-case-search/README.md) runs separately as an offline evaluation. It shares the candidate eligibility rules with keyword search. Its results do not replace the live top five.
+
 ## Verification
 
 Use a clean synthetic submission to exercise assessment → SQL retrieval → revised advisory → pending human decision. Verify the five-case limit, coverage and approval filtering, privacy of original records, and retention of first-pass advice. Use the [editable system diagram](../../system.excalidraw) for the review flow.

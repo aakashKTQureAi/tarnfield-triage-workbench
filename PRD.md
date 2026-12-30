@@ -42,6 +42,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [AI flags for assistant review](specs/assistant-flags/README.md)
 - [AI review routing](specs/review-routing/README.md)
 - [Similar-case advisory review](specs/precedent-review/README.md)
+- [Hybrid case search evaluation](specs/hybrid-case-search/README.md)
 - [Document readability before submission](specs/document-readability/README.md)
 - [Agent-led broker clarification](specs/agent-follow-up/README.md)
 - [AI provider, costs and exact prompts](specs/ai-provider/README.md)
@@ -206,6 +207,10 @@ The [extraction prompt](specs/ai-provider/README.md#extraction-smoke-test) check
 ### Similar-case advisory review
 
 After the first model assessment, use indexed keyword search to select up to five approved past decisions with matching coverage. Exclude the current case and evaluation holdouts. Use only matching terms and past outcomes as model context. Retain original and revised advice and the selected example references. Skip the second call when there are no matches. The authorized underwriter still records the decision. See the [precedent review spec](specs/precedent-review/README.md).
+
+### Hybrid case search evaluation
+
+The owner approved [offline hybrid search evaluation](specs/hybrid-case-search/README.md) before changing the live advisory. Approving a de-identified example queues its embedding. A background worker retries failures and reconciles missing or stale vectors daily. Retrieval always rechecks approval, coverage and holdout status. Admins compare keyword and hybrid top-five lists using blind grades on held-out submissions. Live underwriting continues to use keyword retrieval.
 
 ### Underwriter decision panel
 

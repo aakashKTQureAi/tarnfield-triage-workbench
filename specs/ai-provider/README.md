@@ -34,6 +34,10 @@ The estimate assumes 10,000 billed input tokens and 2,000 billed output tokens p
 3. Track provider-reported usage and price. The proposed $5 allowance is a planning figure. Version 0 currently counts calls. A hard dollar ceiling requires separate enforcement.
 4. Keep credentials server-side and use strict schemas with local Pydantic validation. Python enforces authority limits and mandatory referrals. The underwriter makes and releases the final decision.
 
+## Embedding model for retrieval evaluation
+
+Use OpenRouter's `openai/text-embedding-3-small` as the first semantic retrieval baseline. It embeds approved de-identified descriptions and offline held-out queries at a separate daily call cap. Gemma continues to handle advisory reasoning. [Model and pricing](https://openrouter.ai/openai/text-embedding-3-small) · [Lifecycle and evaluation](../hybrid-case-search/README.md).
+
 ## Prompt register
 
 ### Extraction smoke test

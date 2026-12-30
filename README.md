@@ -37,6 +37,12 @@ With AI enabled the service can send document text, scans and selected case or d
 
 Without a key, local parsers read supported Excel and text PDF patterns. No invented AI scores are shown. Image-only scans and unknowns require manual verification. The guide is illustrative. No outcome is issued without a person.
 
+### Compare keyword and hybrid search
+
+In `.env`, set `ENABLE_EMBEDDINGS=1` and use your existing `OPENROUTER_API_KEY`. The default `EMBEDDING_MODEL` is `openai/text-embedding-3-small`. `EMBEDDING_DAILY_CALLS` defaults to 50. Restart with `./run-local.sh`.
+
+In **Training examples**, save eligible approved examples with de-identified search descriptions. Reserve another case for evaluation. In **Compare case search**, choose the held-out case and enter its de-identified description. Grade the pooled results to reveal both rankings. See the [hybrid evaluation spec](specs/hybrid-case-search/README.md).
+
 ### Hosted integration checklist
 
 Use a separate private PostgreSQL database or a Supabase database connection with schema creation permission. Keep LOCAL_DEMO unset. Set DATABASE_URL, BASE_URL (HTTPS origin without a trailing slash) and the provider settings from the environment example. Use an empty database. Supply ADMIN_NAME, ADMIN_EMAIL and ADMIN_PHONE to a trusted operator shell, run `python -m server.bootstrap` once, then remove those bootstrap values. Do not seed demo accounts in that database.
