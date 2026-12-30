@@ -1,6 +1,6 @@
 # AI provider, cost and prompts
 
-**Status** — Gemma 4 26B A4B on OpenRouter selected for the hosted demo. Standalone text tests passed. The owner’s case-assessment adapter passed a live synthetic submission in an isolated database. Release verification and scanned-document testing remain open.
+**Status** — Gemma 4 26B A4B on OpenRouter selected for the hosted demo. Standalone text tests passed. The owner’s case-assessment adapter passed a live synthetic submission in an isolated database. Release verification and portal integration for scanned documents remain open.
 
 **Source** — Project owner discussion and live synthetic tests.
 
@@ -86,7 +86,8 @@ The strict schema requires `confidence` from 0 to 1, `fit` from 0 to 1 or null, 
 | Paid Gemma triage with the initial prompt | Valid schema, null fit and missing claims history flag, 198 tokens, $0.00002244 |
 | Corrected prompt | The owner added it to `score()`. Live retest pending. The initial test called the claims report mandatory and prompted the correction. |
 | Backend case assessment and explanation | Two successful live calls, $0.000035268549 total. Staff visibility, broker privacy and simulated 429 fallback passed. |
-| Scanned evidence and GLM comparison | Pending |
+| Synthetic PNG through OpenRouter | Standalone Reading schema passed. Gemma extracted $3,250,000, reported no claims history and marked the scan readable. Cost was $0.00003346983. The source was the document title rather than an explicit page reference. |
+| Scans through the upload workflow, scanned PDFs and GLM comparison | Pending |
 
 For the next increment, verify text first through the broker-to-staff workflow, then test a scan. Confirm flags and model reasons stay internal, a provider failure allows manual review, and the model cannot override referral or authority rules.
 
@@ -95,3 +96,5 @@ For the next increment, verify text first through the broker-to-staff workflow, 
 The [editable architecture](../../system.excalidraw) shows Gemma via OpenRouter as the selected demo path. [infer()](../../server/ai.py#L29) still uses the OpenAI Responses API. The owner added an OpenRouter adapter for case assessment and explanation. The staff label identifies OpenRouter or OpenAI when scoring succeeds. The owner confirmed the manual fallback. Local evidence flags continue to route to assistants. Otherwise the assigned underwriter reviews directly. Verify scan formats, output conformance, provider routing and a dollar ceiling before the hosted review.
 
 The legacy mock selects OpenAI explicitly. With the local configuration still selecting OpenRouter, mypy and all 36 tests passed. The new OpenRouter mock verifies strict schema requests, a valid structured response, and fallback for rate limits, invalid responses and truncated output.
+
+For the first scan increment, send one bounded PNG or JPEG as a Chat Completions image content part. Require the existing Reading schema and retain local facts on failure. Preserve original file identity and version. PDF transport and page-specific citations need separate verification.
