@@ -27,7 +27,7 @@ def assess(s:Row) -> None:
     s["reasons"]=ai.get("reasons",[])
     if ai:
         warnings.extend(ai["flags"])
-    if ai and (s["confidence"]<0.8 or fit is None) or not ai and any(d["facts"].get("ai") for d in docs) and s.get("contact_info"):
+    if ai and (s["confidence"]<=0.90 or fit is None) or not ai and any(d["facts"].get("ai") for d in docs) and s.get("contact_info"):
         warnings.append("Verify uncertain evidence or guide applicability.")
     s["fit"]=None if warnings else fit
     if s["fit"] is not None and 0.3<=s["fit"]<=0.8:
