@@ -10,11 +10,7 @@
 {% set revising=can_revise and request.query_params.get('revise')=='1' %}
 {% if revising %}{% set prior=s.reviews[-1] %}{% include 'decision.html' %}
 {% elif s.review_needed and u.role=='Assistant' and s.stage=='Under review' %}
-<article><h2>Verify evidence</h2><form method="post" action="/" class="stack" enctype="multipart/form-data">{{key()}}
-<label>Broker question or internal finding<textarea name="note" required></textarea></label>
-{{upload('Supporting evidence for verification')}}
-<button name="op" value="ask">Request broker details</button>
-<button name="op" value="verify" class="primary">Verify and return to underwriter</button></form></article>
+{% include 'assistant-draft.html' %}
 {% elif s.review_needed %}<article>Waiting for {{'broker reply' if s.stage=='Action needed' else 'assistant verification'}}.</article>
 {% elif s.stage=='Under review' and u.role==tiers[s.level] %}{% include 'decision.html' %}{% endif %}
 {% if s.stage=='Decision made' %}

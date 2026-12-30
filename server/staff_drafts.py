@@ -44,8 +44,8 @@ def prepare_staff_draft(s:Row,actor:str) -> None:
                       "model":model,"prompt_version":"staff-draft-v1"}
 
 
-def retry_staff_draft(db:DB,user:Row,row:Row) -> None:
-    """@main Request a missing draft for this locked case as the current reviewer. Save the attempt without advancing it."""
+def retry_staff_draft(db:DB,user:Row,row:Row) -> bool:
+    """@main Request a missing draft as the current reviewer. Return whether a draft was saved without advancing the case."""
     s=row["body"]
     role="Assistant" if s["review_needed"] else TIERS[s["level"]]
     require(user["role"]==role and s["stage"]=="Under review")
@@ -53,5 +53,5 @@ def retry_staff_draft(db:DB,user:Row,row:Row) -> None:
     prepare_staff_draft(s,user["email"])
     if s.get("staff_draft"):
         save(db,user,row,"Staff draft prepared")
-    else:
-        require(False,"AI draft unavailable. Go back to continue with manual entry.",503)
+        return True
+    return False

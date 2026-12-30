@@ -39,7 +39,8 @@ def action(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],selected:list[str])
             add_label(db,user,row,f["tag"])
         elif op=="prepare_draft":
             from .staff_drafts import retry_staff_draft
-            retry_staff_draft(db,user,row)
+            if not retry_staff_draft(db,user,row):
+                return '/?case='+cid+'&draft_unavailable=1'
         elif op=="decision":
             decide(db,user,row,f,files)
         elif op=="send":

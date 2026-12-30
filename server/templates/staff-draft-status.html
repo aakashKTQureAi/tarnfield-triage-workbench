@@ -1,0 +1,6 @@
+{% if draft %}
+<p><strong>AI draft</strong> · Review the suggested text and confirm it against the evidence before acting.</p>
+{% else %}
+{% if request.query_params.get('draft_unavailable') %}<p role="status">AI draft unavailable. You can complete the form manually.</p>{% endif %}
+<form method="post" action="/">{{key()}}<button name="op" value="prepare_draft">Prepare AI draft</button></form>
+{% endif %}
