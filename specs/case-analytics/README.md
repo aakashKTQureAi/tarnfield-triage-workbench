@@ -1,6 +1,6 @@
 # Case analytics dashboard
 
-**Status** — Owner-confirmed analytics for underwriting assistants and underwriters. System Admin also has a portal-wide view. The local frontend preview uses labeled sample data. Live aggregation is pending.
+**Status** — Owner-confirmed analytics for underwriting assistants and underwriters. System Admin also has a portal-wide view. Implemented with persisted case records in the local portal.
 
 **PRD** — [Case analytics](../../PRD.md#case-analytics)
 
@@ -16,20 +16,18 @@ Staff can see case volume, review bottlenecks, assignments, archive counts and d
 - Show a table grouped by assigned underwriter and stage. Keep original ownership through assistant review and escalation. Include an Unassigned row if a submitted case has no recorded owner.
 - Admin sees the portal-wide aggregate. Assistants and underwriters, including senior and CUO reviewers, see counts only for cases within their authorized read scope. Broker and Auditor do not see the dashboard. Use display names for staff and avoid listing broker contact information.
 
-## Backend handoff
+## Backend implementation
 
-Use the same case visibility policy as [records.py](../../server/records.py) for underwriting roles. Assemble a typed summary server-side for the analytics query in [views.py](../../server/views.py) and [admin.py](../../server/admin.py), after authentication and role checks. Provide the `analytics_summary` context to [analytics.html](../../server/templates/analytics.html). It takes:
+The dashboard reuses the case visibility policy in [records.py](../../server/records.py) for underwriting roles. [views.py](../../server/views.py) and [admin.py](../../server/admin.py) pass scoped database rows to [analytics.py](../../server/analytics.py). The resulting `analytics_summary` context contains:
 
 - `submitted`, `active`, `archived`, and `brokers` as nonnegative integers.
 - `stages` as an ordered list of `{key, label, count}` entries.
 - `assignments` as a list of `{name, counts}` entries, with counts in the same order as stages.
 
-When `case_filter` is present, validate it against `all`, `active` and the stage keys. Return `drilldown` as `{key, label, cases}` in the summary; each case has `name`, `stage` and `assignee`. Apply the same visibility and stage definitions to the counts and case list.
+A recognized `case_filter` returns a drill-down for all, active or one stage. Each row shares the same stage and access scope as the count and shows a case name, short reference and assignee. An unknown filter leaves totals visible without opening a drill-down.
 
-Map `Action needed` to Waiting for broker and distinguish unreleased decisions from released ones using the recorded send. Keep [archived case](../case-archiving/README.md) counts unavailable until the field exists in live case state. Use an empty summary to report a genuine zero volume. An absent summary leaves the preview or unavailable state visible. Date and reviewer filters can be evaluated after the first live aggregation.
+Action needed maps to Waiting for broker. The recorded send distinguishes released outcomes from decisions awaiting release. Only records with the stored Archived stage count as archived. The [archive action](../case-archiving/README.md) remains pending. A scope with zero submissions displays zero.
 
 ## Acceptance and verification
 
-Local role tests passed for Admin, Assistant, Underwriter and Senior. Broker and Auditor query-string checks confirmed the dashboard is hidden. Chrome opened the preview for Admin and both underwriting roles and checked the 390 px layout. For production aggregation, verify distinct broker counts, no draft inclusion, reconciled stage totals, correct archive and release precedence, and denial of aggregate leakage across staff scopes.
-
-The preview drill-down passed count and assignee tests. Chrome verified the Active cases card and Archived bar on a phone-width viewport. Live case lists await the same backend aggregation.
+Database tests cover drafts, unique broker counts, stage and archive precedence, assignment, empty scopes and invalid filters. Authorized staff see their own case scope and admin sees the portal-wide count. Broker and Auditor access is denied. Chrome verified the live Active cases and Archived drill-downs at 390 px.

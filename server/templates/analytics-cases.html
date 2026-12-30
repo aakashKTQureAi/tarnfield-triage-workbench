@@ -5,7 +5,7 @@
 <div class="analytics-table"><table>
 <thead><tr><th scope="col">Submission</th><th scope="col">Stage</th><th scope="col">Assigned underwriter</th></tr></thead>
 <tbody>{% for case in stats.drilldown.cases %}
-<tr><th scope="row">{{case.name}}</th><td>{{case.stage}}</td><td>{{case.assignee or 'Unassigned'}}</td></tr>
+<tr><th scope="row">{{case.name}} <small>{{case.id[-5:]}}</small></th><td>{{case.stage}}</td><td>{{case.assignee or 'Unassigned'}}</td></tr>
 {% endfor %}</tbody>
 </table></div>
 {% else %}<p>No cases match this filter.</p>{% endif %}

@@ -1,6 +1,7 @@
 from .jobs import broker_message
 from .progress import case_progress
 from .admin import admin
+from .analytics import summarize
 from typing import Any
 from fastapi import Request
 from fastapi.responses import Response
@@ -25,6 +26,9 @@ def workspace(request:Request,db:DB,user:Row) -> Response:
         return admin(request,db,user,q)
     cases=[r for r in db.execute("select * from cases order by created desc") if visible(user,r)]
     alerts=db.execute("select * from alerts where email=%s and not seen order by id desc",(user["email"],)).fetchall()
+    if q.get("analytics")=="1" and user["role"] in [*TIERS,"Assistant"]:
+        summary=summarize(db,cases,q.get("case_filter",""))
+        return page(request,"case",analytics_summary=summary,u=user,cases=cases,row=None,alerts=alerts)
     row=None
     if q.get("case"):
         row=get_case(db,user,q["case"])
