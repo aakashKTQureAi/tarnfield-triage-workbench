@@ -43,6 +43,18 @@ In `.env`, set `ENABLE_EMBEDDINGS=1` and use your existing `OPENROUTER_API_KEY`.
 
 In **Training examples**, save eligible approved examples with de-identified search descriptions. Reserve another case for evaluation. In **Compare case search**, choose the held-out case and enter its de-identified description. Grade the pooled results to reveal both rankings. See the [hybrid evaluation spec](specs/hybrid-case-search/README.md).
 
+### Hosted reviewer test account
+
+On the dedicated Render reviewer service, keep `LOCAL_DEMO` unset and set `REVIEWER_DEMO=1`, `REVIEWER_DATABASE_URL`, `REVIEWER_EMAIL`, `REVIEWER_PASSWORD_SHA256`, `REVIEWER_ACCESS_UNTIL` and the HTTPS `BASE_URL`. Use a timezone-qualified deadline that covers a month. There is no administrator bootstrap in reviewer mode.
+
+Generate the credential privately:
+
+```bash
+python -c 'import hashlib, secrets; p = secrets.token_urlsafe(24); print("Reviewer password:", p); print("REVIEWER_PASSWORD_SHA256=" + hashlib.sha256(p.encode()).hexdigest())'
+```
+
+Store only the digest in Render. Provide the email and original password through **Add a test account**. Sign in from a fresh browser and verify role switching, synthetic case upload, human approval and simulated release. See the [reviewer access spec](specs/reviewer-access/README.md).
+
 ### Hosted integration checklist
 
 Use a separate private PostgreSQL database or a Supabase database connection with schema creation permission. Keep LOCAL_DEMO unset. Set DATABASE_URL, BASE_URL (HTTPS origin without a trailing slash) and the provider settings from the environment example. Use an empty database. Supply ADMIN_NAME, ADMIN_EMAIL and ADMIN_PHONE to a trusted operator shell, run `python -m server.bootstrap` once, then remove those bootstrap values. Do not seed demo accounts in that database.

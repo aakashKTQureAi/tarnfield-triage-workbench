@@ -18,13 +18,13 @@ Proposed monthly baseline in USD before tax, messaging, extra compute or overage
 - Use a separate [Supabase Postgres database](https://supabase.com/docs/guides/database/connecting-to-postgres) for the reviewer environment. The current app stores private document versions in Postgres. Use test data only.
 - Start with a proposed $5 AI allowance. Use [Gemma via OpenRouter pay-as-you-go](../ai-provider/README.md#provider-and-cost-decisions). Keep the key server-side. Track usage, limit per account, reserve estimated maximum cost before calls and alert before exhaustion. Require approval for increases. Preserve drafts and report an unavailable assessment if blocked.
 
-The earlier $37 planning estimate excluded messaging, extra compute and additional billing periods. Confirm current pricing and spending limits before provisioning. Use an always-on paid web service if retaining SMTP. Free Render services can sleep and block SMTP ports. [Render free service limits](https://render.com/docs/free).
+The earlier $37 planning estimate excluded messaging, extra compute and additional billing periods. Confirm current pricing and spending limits before provisioning. Use an always-on web service for the review window. Free Render services can sleep. [Render free service limits](https://render.com/docs/free).
 
 ## Hosted release prerequisites
 
 - Publish a tested release commit. Reconcile local feature commits and the OpenRouter integration before running GitHub CI and using the Render deployment hook.
-- Configure the HTTPS origin, dedicated test database, initial admin and intended reviewer roles. Use the [reviewer access gate](../reviewer-access/README.md) before sign-in. Verify hosted sign-in using the chosen SMTP and SMS providers and keep deployment secrets in the hosting dashboard.
-- Use a separate capped OpenRouter key and app-level call limits. Decide whether broker alerts and policy handoff use demo simulators or verified test providers. The local simulations are tied to local mode today and need a hosted demo path if selected.
+- Configure the HTTPS origin and the [reviewer test account](../reviewer-access/README.md) against a dedicated reviewer database. The app seeds its fixed demo roles and skips personal verification for reviewers. Keep deployment secrets in the hosting dashboard.
+- Use a separate capped OpenRouter key and app-level call limits. Hosted reviewer mode uses simulated notifications and policy handoff. Verify those states are clear to reviewers.
 - Verify the exact hosted build from a separate device, then monitor readiness, provider quotas and reviewer access for one month.
 
 ## Acceptance criteria

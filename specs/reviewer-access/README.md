@@ -1,27 +1,22 @@
-# Reviewer access gate
+# Reviewer test account
 
-**Status** — Requested for the hosted reviewer demo. Proposed behavior is documented here. Implementation and hosted verification are pending.
+**Status** — Owner selected a test account on the existing sign-in page instead of a separate access-code page. Implemented locally. Hosted deployment and reviewer credentials are still pending.
 
-**PRD** — [Reviewer access](../../PRD.md#reviewer-access-before-sign-in)
+**PRD** — [Reviewer test account](../../PRD.md#reviewer-test-account)
 
-## User need
+## Reviewer experience
 
-The project owner wants to email evaluators a code that lets them reach sign-in without allowing casual visitors to start authentication, upload files or consume demo AI credits.
+- Submit the live link and put the dedicated reviewer email and password in the challenge form’s **Add a test account** section. The submission owner shares the credentials.
+- Reviewers open the existing sign-in page, enter the test credentials once and pick a demo role. They can switch between Broker, Underwriting assistant, Underwriter, Senior underwriter, Chief Underwriting Officer, Auditor and System Admin from the profile menu. The selected case stays open if the new role can read it.
+- The test account requires neither a personal phone number nor an SMS or email challenge. Broker sample cases and new synthetic submissions use the same backend workflow. Email, WhatsApp and policy deliveries are simulated in the reviewer environment.
+- Demo data is shared by reviewers using that deployment. Staff identities are fixed so a reviewer acting as demo admin cannot disable another demo role. Normal application deployments retain their own sign-in and permissions.
 
-## Proposed behavior
+## Hosting and access controls
 
-- The hosted link opens an access-code page. Accept a long, random code in a server-validated form over HTTPS. Keep codes out of URLs, the frontend bundle, Git and logs. Prefer individual codes that can be revoked independently. A shared high-entropy invite code is a simpler option if the submission process requires it.
-- After successful entry, grant a short-lived, revocable access session in a Secure, HttpOnly cookie. Keep the existing sign-in and per-role authorization. Treat code access as eligibility to reach sign-in, without granting any case or staff role.
-- Reject direct requests to sign-in, signup, uploads, document routes and paid processing without a valid gate session. Rate-limit failed entry attempts and code issuance paths server-side. Allow health checks to report readiness without disclosing data.
-- Keep reviewer access available for the one-month review window. Apply server-side per-account and shared usage limits plus a dedicated provider key with a credit limit. Preserve manual review when the AI allowance is used up.
+- Enable `REVIEWER_DEMO=1` on the reviewer deployment only, with a dedicated `REVIEWER_DATABASE_URL`. The app uses a separate reviewer schema and fixed synthetic identities. Keep hosted `LOCAL_DEMO` unset and configure an HTTPS `BASE_URL`.
+- Set `REVIEWER_EMAIL`, `REVIEWER_PASSWORD_SHA256` and a timezone-qualified `REVIEWER_ACCESS_UNTIL` covering the one-month window. Generate a dedicated password with at least 192 random bits. For a secret generated with the helper in the README, set the digest in Render and hand the password to the submission owner through a private channel. The environment values must stay out of Git.
+- Limit failed attempts at sign-in. Browser sessions are capped at eight hours and the review deadline. Role changes require a valid reviewer session and rotate the app role session. Logout, credential rotation and expiration revoke access. Case authorization and server-side inference limits still apply.
 
-## Acceptance criteria
+## Verification
 
-- A new browser sees the gate. Direct requests to protected pages and endpoints cannot create accounts, access files or trigger model calls before valid code entry and role sign-in.
-- The emailed code unlocks sign-in from an external device. Verify wrong, repeated, expired and revoked codes, session expiry, logout and role boundaries. Revoke one individual code without interrupting the other reviewers.
-- Exhaust the inference allowance with synthetic data and verify that the app preserves submissions and continues manual processing without additional paid requests.
-- Preserve the existing local demo experience. Verify a reviewer can exercise the full hosted workflow after a service restart and on the final access day.
-
-## System impact
-
-The hosted access boundary precedes authentication. The application still enforces role authorization and model usage limits independently. See the [hosting spec](../hosting/README.md) and [editable architecture](../../system.excalidraw).
+Automated tests use disposable data to check sign-in, role switching, direct-request denial, credential rotation, throttling and a synthetic workflow through broker release and auditor history. Before submitting, verify the exact hosted build from a clean external browser with the submitted credentials and a live synthetic AI request. See the [hosting checklist](../hosting/README.md) and [system design](../../system.excalidraw).
