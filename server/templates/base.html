@@ -12,6 +12,9 @@
 <header><span class="logo">T</span>Tarnfield</header>
 <small>{{ u.role }}</small>
 <nav>
+{% if u.role in tiers or u.role in ('Admin','Assistant') %}
+<a href="/?analytics=1" {% if request.query_params.get('analytics')=='1' %}class="active" aria-current="page"{% endif %}>Case analytics</a>
+{% endif %}
 {% if u.role=='Admin' %}
 <a href="/">Staff access</a><a href="/?dataset=1">Training examples</a>
 {% else %}

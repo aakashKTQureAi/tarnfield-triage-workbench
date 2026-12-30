@@ -29,6 +29,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Broker notifications](specs/notifications/README.md)
 - [Broker clarification reminders](specs/broker-reminders/README.md)
 - [Case archiving](specs/case-archiving/README.md)
+- [Case analytics dashboard](specs/case-analytics/README.md)
 - [Broker outcome release](specs/broker-outcome/README.md)
 - [Broker case status](specs/broker-status/README.md)
 - [Round-robin assignment](specs/assignment/README.md)
@@ -327,6 +328,10 @@ A 22-page PDF appetite guide updated quarterly covers accepted industries, build
 If an auditor revisits a submission six months later, what evidence must they see, especially if a person overrode the recommendation, and what needs to pass into your existing policy system?
 
 Reviewers randomly sample files to reconstruct available information and decision rationale. Staff currently use free-text notes in the policy system, whose API supports creating and reading records. Dana specified neither override requirements nor handoff fields. Six months was a scenario in our question, not a retention rule.
+
+### Case analytics
+
+Underwriting assistants and underwriters can see case analytics for their authorized scope. System Admin can see portal-wide counts. The dashboard shows submitted, active and archived cases, distinct submitting brokers, and stage counts by assigned underwriter. Drafts are excluded. The local interface uses labeled sample data until live aggregation is connected. [Analytics spec and backend contract](specs/case-analytics/README.md)
 
 ## Delivery and assessment
 

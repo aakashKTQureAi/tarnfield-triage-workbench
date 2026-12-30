@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block content %}
-{% if dataset %}{% include 'dataset.html' %}{% else %}
+{% if request.query_params.get('analytics')=='1' %}{% include 'analytics.html' %}{% elif dataset %}{% include 'dataset.html' %}{% else %}
 <h1>Administration</h1>
 <article><h2>Invite staff</h2><p>{{'Local invitation links are displayed below. No messages sent.' if local else 'A signup link will be emailed to the recipient.'}}</p>
 <form method="post" action="/" class="fields"><label>Staff name<input name="name" required></label><label>Work email<input type="email" name="email" required></label>

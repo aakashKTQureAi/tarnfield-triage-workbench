@@ -4,7 +4,8 @@
 {% macro upload(label,input_id=none) %}<label>{{label}}<input type="file" name="files" {% if input_id %}id="{{input_id}}"{% endif %} multiple accept=".pdf,.xlsx,.png,.jpg,.jpeg"></label><p>PDF, XLSX, PNG or JPEG · 5 MB per file. Reuse a filename to replace an older version.</p>{% endmacro %}
 {% macro field(name,title,default='') %}<label>{{title}}<input name="{{name}}" value="{{s.get(name,default)}}"></label>{% endmacro %}
 {% block content %}
-{% if not row and u.role!='Broker' %}<h1>Submission workbench</h1><article>No cases awaiting your review.</article>
+{% if request.query_params.get('analytics')=='1' and (u.role in tiers or u.role=='Assistant') %}{% include 'analytics.html' %}
+{% elif not row and u.role!='Broker' %}<h1>Submission workbench</h1><article>No cases awaiting your review.</article>
 {% else %}
 <div class="row lead"><div><small>{{row.id if row else 'Broker portal'}}</small><h1>{{s.name or 'Prepare a submission'}}</h1></div><span class="badge">{{s.stage or 'New draft'}}</span></div>
 {% if not row or s.stage=='Draft' %}{% include 'draft.html' %}
