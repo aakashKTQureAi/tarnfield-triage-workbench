@@ -92,6 +92,6 @@ For the next increment, verify text first through the broker-to-staff workflow, 
 
 ## System impact and open decisions
 
-The [editable architecture](../../system.excalidraw) shows Gemma via OpenRouter as the selected demo path. [infer()](../../server/ai.py#L29) still uses the OpenAI Responses API. The owner added an OpenRouter adapter for case assessment and explanation. The existing provider label still says OpenAI when OpenRouter succeeds. Verify scan formats, output conformance, provider routing and a dollar ceiling before the hosted review.
+The [editable architecture](../../system.excalidraw) shows Gemma via OpenRouter as the selected demo path. [infer()](../../server/ai.py#L29) still uses the OpenAI Responses API. The owner added an OpenRouter adapter for case assessment and explanation. The staff label identifies OpenRouter or OpenAI when scoring succeeds. The owner confirmed the manual fallback. Local evidence flags continue to route to assistants. Otherwise the assigned underwriter reviews directly. Verify scan formats, output conformance, provider routing and a dollar ceiling before the hosted review.
 
 The legacy mock selects OpenAI explicitly. With the local configuration still selecting OpenRouter, mypy and all 36 tests passed. The new OpenRouter mock verifies strict schema requests, a valid structured response, and fallback for rate limits, invalid responses and truncated output.

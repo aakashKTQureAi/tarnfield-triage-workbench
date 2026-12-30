@@ -1,6 +1,6 @@
 # AI review routing
 
-[Project owner decision](../../PRD.md#review-routing) · Two signals agreed. The routing sequence below awaits confirmation. Gemma via OpenRouter is selected for the demo. See the [provider and prompt spec](../ai-provider/README.md). Backend integration remains pending.
+[Project owner decision](../../PRD.md#review-routing) · Two signals agreed. The routing sequence below awaits confirmation. Gemma via OpenRouter is selected for the demo. See the [provider and prompt spec](../ai-provider/README.md). The local OpenRouter text assessment has passed a live synthetic submission.
 
 ## User need
 
@@ -33,7 +33,9 @@ After [assignment](../assignment/README.md), show all warnings immediately to th
 
 1. Assess evidence first. If material evidence is insufficient, send the case to the assistant for review and [clarification](../notifications/README.md), then human underwriting. Mark fit unavailable when the risk cannot be assessed. An apparent extreme fit cannot bypass this check.
 2. With sufficient evidence, use the previous directional bands for fit only. The middle band adds assistant review. Both outer bands go directly to human underwriting.
-3. For unexpectedly missing, nonnumeric, nonfinite or out-of-range outputs, propose manual review without inventing values. This differs from deliberately unavailable fit due to insufficient evidence.
+## Manual flow when AI is unavailable
+
+The owner confirmed that disabled AI, timeouts, rate limits and rejected model responses continue through manual review. Show the output as unavailable and apply the existing local checks. A local flag such as missing claims history still routes to the underwriting assistant. Otherwise the assigned underwriter reviews directly. Provider failure alone adds no assistant step. A valid response with evidence flags still follows the flagged-case rules.
 
 Every path preserves warnings, ownership, [mandatory referrals and authority limits](../triage/README.md). Only an authorized [Underwriter](../access/README.md) decides to quote, decline or refer. Preserve initial values for [feedback](../scoring-feedback/README.md).
 
@@ -48,8 +50,8 @@ Assume no flags in this table. Repeat the outer bands with any confirmed flag an
 | Sufficient | 0 or 0.2999 | Negative, direct to human underwriter |
 | Sufficient | 0.3, 0.5 or 0.8 | Assistant then human underwriter |
 | Sufficient | 0.8001 or 1 | Positive, direct to human underwriter |
-| Invalid confidence | Any | Proposed manual fallback |
-| Sufficient | Unexpectedly missing or 1.01 | Proposed manual fallback |
+| Invalid confidence | Any | Manual flow using local checks |
+| Sufficient | Unexpectedly missing or 1.01 | Manual flow using local checks |
 
 ## Verification plan
 
@@ -57,7 +59,7 @@ For unflagged examples, use explicit evidence conditions until a cutoff is agree
 
 ## System impact and open questions
 
-See the [workflow](../../workflow.excalidraw). Which evidence is material, and how should the confidence cutoff and equality case work? Which model should be used? Who handles invalid results and direct-case clarification?
+See the [workflow](../../workflow.excalidraw). Which evidence is material, and how should the confidence cutoff and equality case work? Which model should be used? Who handles direct-case clarification?
 
 ## Version 0 status
 
