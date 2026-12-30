@@ -10,7 +10,11 @@ def client():
     assert os.environ.get("TEST_DATABASE_URL"),"Set TEST_DATABASE_URL to an isolated database"
     os.environ.update(LOCAL_DEMO="1",DATABASE_URL=os.environ["TEST_DATABASE_URL"],ENABLE_AI="0")
     from server.main import app
+    from server.db import connect
     with TestClient(app,headers={"origin":"http://testserver"}) as browser:
+        with connect() as db:
+            db.execute("delete from challenges where attempts=5 and email=any(%s)",
+                       ([f"user{i}@example.test" for i in range(9)],))
         yield browser
 
 def login(client,index):
