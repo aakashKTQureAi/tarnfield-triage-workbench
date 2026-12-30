@@ -24,6 +24,8 @@ A general-purpose LLM turns the structured recommendation, its recorded reasons 
 
 The writing step cannot change the recommendation, evidence confidence, guideline fit, mandatory referrals, authority limits or human decision. It cannot invent a fact, reason or citation. If a reason is missing, leave the gap visible. The underwriter supplies their own rationale.
 
+The [AI draft](../staff-form-drafts/README.md) can suggest supported fields. The underwriter reviews or edits their draft, provides their own verification and justification where required, and explicitly records the decision. Quote amounts need authoritative rating or term inputs. The existing release action remains separate.
+
 ## Required decision data
 
 An authorized underwriter must choose an outcome and provide a brief evidence-based rationale. Underwriting assistants verify evidence and handle flags but cannot make the final decision.

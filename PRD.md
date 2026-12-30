@@ -45,6 +45,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Agent-led broker clarification](specs/agent-follow-up/README.md)
 - [AI provider, costs and exact prompts](specs/ai-provider/README.md)
 - [Underwriter decision panel](specs/decision-panel/README.md)
+- [AI-prefilled staff forms](specs/staff-form-drafts/README.md)
 - [Property guide for the demo](specs/property-guide/README.md) (draft)
 - [Appetite and human decision](specs/triage/README.md)
 - [Policy system handoff](specs/policy-handoff/README.md)
@@ -212,6 +213,12 @@ The [decision panel](specs/decision-panel/README.md) recovers in-progress review
 Show the model’s **advisory recommendation** to quote, decline or refer with its reasons. Keep the **human decision** separate and pending until an authorized underwriter records the outcome and rationale. A guide exception requires referral. Quote authority limits apply regardless of the recommendation.
 
 Preserve the evidence used, model recommendation and reasons, human decision, decision-maker and rationale together in the audit record, including when the underwriter disagrees.
+
+### AI-prefilled staff forms
+
+The project owner wants AI to prepare [editable staff forms](specs/staff-form-drafts/README.md) for underwriting assistants and authorized underwriters. Assistants review findings or broker questions and explicitly verify or send. Underwriters review suggested decision details and explicitly record a decision. Releasing a final quote or decline still requires the separate Send action. Unsupported fields stay blank, with manual entry available if AI is unavailable. Existing authority and referral checks still apply.
+
+Automatically capture what staff added, changed or removed from the AI draft when they submit the form. Preserve the original suggestion, accepted human version and evidence provenance. These changes become candidates for evaluation or authorized training review, including when the final outcome stays the same. Candidate review, evaluation and training follow the existing access and selection rules.
 
 ### Required decision data
 

@@ -12,6 +12,8 @@ Automatically capture a contested recommendation when challenged, including a fi
 
 Keep each example linked to its [audit record](../audit/README.md). Retain the original recommendation and reasons or explicit abstention, challenge history, evidence snapshot or stable references, human outcome, decision-maker and verbatim free-text rationale. Include source case, model version when available, event times, review status and who changed it. Keep AI-extracted feedback separate from the source. A pending record cannot train a candidate.
 
+Also capture submitted [staff draft changes](../staff-form-drafts/README.md) as a separate reason, even when model advice is upheld. Preserve original and submitted field values and whether each change was an addition, edit or removal. Assistant examples can be reviewed for assistant tasks without a final underwriting decision. A human decision remains required for a decision example. Review and approve examples for the appropriate task before selection. Keep test holdouts separate from training selections.
+
 ## Review and training
 
 An [authorized admin or explicitly permitted stakeholder](../access/README.md) reviews individual examples. Keep unreviewed, selected and excluded examples distinct. Exclusion leaves audit history intact. Reviewers may decline training entirely. An explicit training action uses only the selected examples for that run. Record the selection and initiating reviewer. An empty selection cannot fall back to all cases.
@@ -31,7 +33,7 @@ Confirmed behavior combines automatic labels, reviewer-managed categories and fi
 Confirmed controls include date filtering, individual multi-select and Select all. Proposed behavior for the [training screen](../../wireframes/admin-dataset.svg) follows.
 
 - Filter by date added to the dataset. From and To include both dates in the displayed local calendar. Either bound can be empty. Reject reversed dates. Clearing both bounds shows all authorized examples.
-- Opening an example allows review and explicit approval or exclusion. Approval alone selects nothing. Only authorized, approved examples with a human decision are eligible. Leave pending, unreviewed and excluded rows visible without selectable controls.
+- Opening an example allows review and explicit approval or exclusion. Approval alone selects nothing. Only authorized examples approved for the selected task are eligible. Decision examples require a human decision. Training excludes held-out cases. Leave pending, unreviewed and excluded rows visible without selectable controls.
 - Check or uncheck individual rows across pages. Show a persistent selected count and Clear selection. Select all names the eligible count and explicitly spans every matching page, or all eligible cases when unfiltered. Capture those IDs at that moment. Later additions and approvals stay unchecked. Unchecking a selected row removes it until explicitly selected again.
 - Keep selection across page changes. Before applying or clearing changed filters with a selection, offer “Clear selection and apply” or “Cancel”. Cancel retains both the prior filters and selection. Never carry hidden selections into a different filter.
 - Let reviewers inspect selected IDs across pages. Before starting, recheck authorization, filter and eligibility. If the set changed, stop and show affected records for reconfirmation. Disable training at zero. Only explicit Start training uses the displayed selection. Clearing, declining and evaluation alone cannot start training.

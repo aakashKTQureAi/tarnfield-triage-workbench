@@ -19,6 +19,8 @@ Do not infer a target label from a correction, the absence of a correction or an
 
 AI extracts what the underwriter verified and why they justified an override from the free-text comment for later evaluation. Store this derived summary separately, linked to the verbatim audit comment. Preserve omissions rather than inventing reasons. [Automatic curation](../review-dataset/README.md) supplies review candidates only. No direct learning occurs.
 
+Use [submitted staff draft changes](../staff-form-drafts/README.md) as evaluation candidates. Preserve whether a change corrects evidence, reflects underwriting judgment or edits wording. The categorization method remains open. Keep the original evidence available at drafting time and separate the held-out cases from cases used for training.
+
 ## Proposed evaluation loop
 
 1. Review evidence sufficiency independently of fit. Evaluate fit against the guide only when assessable. Exclude unavailable fit from numeric fit comparisons.
