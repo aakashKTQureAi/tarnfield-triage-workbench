@@ -1,0 +1,31 @@
+{% set using_sample=analytics_summary is not defined and local %}
+{% set stats=analytics_summary|default(none) %}
+{% if using_sample %}{% from 'analytics-sample.html' import build %}{% set sample=namespace(stats=none) %}{{build(u,sample)}}{% set stats=sample.stats %}{% endif %}
+<div class="row lead"><div><small>Case workbench</small><h1>Case analytics</h1></div>
+{% if using_sample %}<span class="badge">Sample data</span>{% endif %}</div>
+{% if not stats %}
+<article><h2>Analytics unavailable</h2><p>Case totals will appear here once reporting is connected.</p></article>
+{% else %}
+<p>{{'Across the portal' if u.role=='Admin' else 'Cases in your review scope'}}{% if using_sample %} · Example counts{% endif %}</p>
+<div class="analytics-metrics">
+{% for label,count in [('Submissions',stats.submitted),('Active cases',stats.active),('Archived',stats.archived),('Submitting brokers',stats.brokers)] %}
+<article><h2>{{label}}</h2><strong>{{count}}</strong></article>
+{% endfor %}
+</div>
+<article><h2>Submissions by stage</h2>
+<ul class="analytics-stages">
+{% for stage in stats.stages %}
+<li class="analytics-stage"><span>{{stage.label}}</span><meter min="0" max="{{[stats.submitted,1]|max}}" value="{{stage.count}}" aria-label="{{stage.label}}"></meter><b>{{stage.count}}</b></li>
+{% else %}<li>No submissions in scope.</li>{% endfor %}
+</ul></article>
+<article><h2>Assignment by stage</h2><p>Counts are grouped by assigned underwriter.</p>
+{% if stats.assignments %}
+<div class="analytics-table"><table>
+<thead><tr><th scope="col">Assigned underwriter</th>{% for stage in stats.stages %}<th scope="col">{{stage.label}}</th>{% endfor %}</tr></thead>
+<tbody>{% for owner in stats.assignments %}
+<tr><th scope="row">{{owner.name}}</th>{% for count in owner.counts %}<td>{{count}}</td>{% endfor %}</tr>
+{% endfor %}</tbody>
+</table></div>
+{% else %}<p>No assignments in scope.</p>{% endif %}
+</article>
+{% endif %}

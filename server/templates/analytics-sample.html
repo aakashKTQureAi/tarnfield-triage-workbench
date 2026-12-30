@@ -1,0 +1,17 @@
+{% macro build(u, output) %}
+{% if u.role=='Admin' %}
+{% set owners=[{'name':'A. Reed','counts':[1,3,1,1,2]},{'name':'Kim Wells','counts':[2,3,1,2,2]}] %}
+{% set totals=[3,6,2,3,4] %}{% set brokers=7 %}
+{% elif u.role=='Assistant' %}
+{% set owners=[{'name':'A. Reed','counts':[1,2,0,0,1]},{'name':'Kim Wells','counts':[2,1,0,0,1]}] %}
+{% set totals=[3,3,0,0,2] %}{% set brokers=4 %}
+{% else %}
+{% set owners=[{'name':u.name,'counts':[2,3,1,2,2]}] %}
+{% set totals=[2,3,1,2,2] %}{% set brokers=5 %}
+{% endif %}
+{% set labels=['Waiting for broker','Under review','Awaiting release','Released','Archived'] %}
+{% set stats={'submitted':totals|sum,'active':totals[:3]|sum,'archived':totals[4],
+              'brokers':brokers,'stages':[],'assignments':owners} %}
+{% set output.stats=stats %}
+{% for label in labels %}{% set _=stats.stages.append({'label':label,'count':totals[loop.index0]}) %}{% endfor %}
+{% endmacro %}
