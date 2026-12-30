@@ -11,27 +11,20 @@ def keywords(operations:str) -> list[str]:
     return list(dict.fromkeys(term for term in terms if term not in STOPWORDS))[:20]
 
 
-def retrieve(db:DB,cid:str,coverage:str,operations:str) -> list[Row]:
-    """@main Return up to five ranked approved decisions matching coverage and operation keywords."""
+def retrieve(db:DB,cid:str,coverage:str,operations:str,limit:int=5) -> list[Row]:
+    """@main Rank eligible decisions by coverage and keywords. Return five by default, with a wider offline comparison pool."""
     terms=keywords(operations)
     if not coverage or not terms:
         return []
     return db.execute("""
         with search as (select to_tsquery('simple',%s) as query), eligible as (
             select distinct on (coalesce(e.cid,e.id)) e.id,e.cid,e.outcome,e.added,
-                e.data->'case'->>'operations' as operations,
-                ts_rank(to_tsvector('simple',coalesce(e.data->'case'->>'operations','')),search.query) as rank
-            from examples e cross join search
-            left join cases c on c.id=e.cid
-            left join evaluation_holdouts h on h.cid=e.cid
-            where e.status='Approved' and e.outcome in ('Quote','Decline','Refer')
-              and e.data->'case'->>'coverage'=%s and e.cid is distinct from %s and h.cid is null
-              and to_tsvector('simple',coalesce(e.data->'case'->>'operations','')) @@ search.query
-              and (e.reason='Historical' and e.cid is null or
-                   c.body->>'stage'='Decision made' and coalesce(c.body->>'sent','')<>''
-                   and c.body->'reviews'->-1->>'time'=e.data->'review'->>'time'
-                   and c.body->'reviews'->-1->>'choice'=e.outcome)
+                e.operations,e.search_description,
+                ts_rank(to_tsvector('simple',coalesce(e.operations,'')),search.query) as rank
+            from precedent_corpus e cross join search
+            where e.coverage=%s and e.cid is distinct from %s
+              and to_tsvector('simple',coalesce(e.operations,'')) @@ search.query
             order by coalesce(e.cid,e.id),rank desc,e.added desc,e.id
         )
-        select id,cid,outcome,operations from eligible order by rank desc,added desc,id limit 5
-        """,(" | ".join(terms),coverage,cid)).fetchall()
+        select id,cid,outcome,operations,search_description from eligible order by rank desc,added desc,id limit %s
+        """,(" | ".join(terms),coverage,cid,max(1,min(limit,20)))).fetchall()

@@ -36,3 +36,24 @@ create table if not exists evaluation_holdouts(
  cid text primary key references cases, actor text references people, created timestamptz default now());
 create index if not exists approved_example_operations on examples
  using gin(to_tsvector('simple',coalesce(data->'case'->>'operations',''))) where status='Approved';
+
+alter table examples add column if not exists search_description text not null default '';
+create or replace view precedent_corpus as
+ select e.id,e.cid,e.outcome,e.added,e.search_description,
+        e.data->'case'->>'operations' as operations,e.data->'case'->>'coverage' as coverage
+ from examples e
+ left join cases c on c.id=e.cid
+ left join evaluation_holdouts h on h.cid=e.cid
+ where e.status='Approved' and e.outcome in ('Quote','Decline','Refer') and h.cid is null
+   and (e.reason='Historical' and e.cid is null or
+        c.body->>'stage'='Decision made' and coalesce(c.body->>'sent','')<>''
+        and c.body->'reviews'->-1->>'time'=e.data->'review'->>'time'
+        and c.body->'reviews'->-1->>'choice'=e.outcome);
+create table if not exists precedent_embeddings(
+ example_id text references examples(id) on delete cascade, model text, description text not null,
+ vector real[], attempts integer not null default 0, due timestamptz not null default now(),
+ primary key(example_id,model));
+create index if not exists pending_precedent_embeddings
+ on precedent_embeddings(model,due) where vector is null;
+create table if not exists embedding_reconciliation(
+ model text primary key, next_due timestamptz not null);
