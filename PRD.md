@@ -210,7 +210,7 @@ A general-purpose LLM writes the summary and explanation from the structured rec
 
 The [decision panel](specs/decision-panel/README.md) recovers in-progress review fields after refresh in the same tab.
 
-Show the model’s **advisory recommendation** to quote, decline or refer with its reasons. Keep the **human decision** separate and pending until an authorized underwriter records the outcome and rationale. A guide exception requires referral. Quote authority limits apply regardless of the recommendation.
+Show the model’s **advisory recommendation** to quote, decline or refer with its reasons. Use labeled violet panels for AI scores, guidance and draft text. Use neutral styling for manual review and clearly label evidence warnings that may include both model flags and evidence checks. Keep the **human decision** separate and pending until an authorized underwriter records the outcome and rationale. A guide exception requires referral. Quote authority limits apply regardless of the recommendation.
 
 Preserve the evidence used, model recommendation and reasons, human decision, decision-maker and rationale together in the audit record, including when the underwriter disagrees.
 

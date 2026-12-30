@@ -21,7 +21,7 @@
 {% if e.reason=='Staff draft edits' %}
 <dl>{% for field,change in e.data.review.changes.items() %}
 <dt>{{field|capitalize}} · {{change.kind}}</dt>
-<dd class="keep-lines">AI draft: {{change.before or 'Blank'}}</dd>
+<dd class="keep-lines ai-panel ai-callout">AI draft: {{change.before or 'Blank'}}</dd>
 <dd class="keep-lines">Staff submission: {{change.after or 'Blank'}}</dd>
 {% endfor %}</dl>
 {% else %}<p>{{e.data.review.reason}}</p>{% endif %}

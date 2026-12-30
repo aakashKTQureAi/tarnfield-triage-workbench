@@ -20,6 +20,8 @@ Prepare internal form drafts using the case evidence, clarification replies, mod
 - On a successful explicit staff action, capture additions, replacements and removals against that reviewer’s original suggestion. Store both versions, case and evidence references, reviewer and role, action time, and model or prompt version when available. Keep capture private and linked to the case. Save capture in the human action transaction. Reject repeat submissions using the saved case version. Ignore abandoned edits.
 - Route captured changes to [curated review](../review-dataset/README.md). An authorized reviewer may approve an example for an appropriate evaluation or training task. Reserve held-out evaluation cases from training, including other examples from the same case. Training requires explicit selection and start. Draft generation, approval and submission leave model deployment unchanged.
 
+Use a labeled **AI draft** callout and shade only fields populated from the draft. The shading identifies where the field started and stays visible during edits. Blank manual fields and human review and release actions keep their standard styling. In dataset review, use the same visual treatment for the original AI text.
+
 ## Acceptance criteria
 
 - Assistant changes a draft question about claims history and clicks Request broker details. Verify exactly the edited question is sent, and the candidate retains both versions and source references. A discarded draft sends nothing and creates no candidate.

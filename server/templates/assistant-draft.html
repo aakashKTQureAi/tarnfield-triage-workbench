@@ -3,12 +3,12 @@
 {% include 'staff-draft-status.html' %}
 <form id="assistant-finding" data-account="{{u.email}}" data-review-round="{{s.dialog|length}}" method="post" action="/" class="stack" enctype="multipart/form-data">{{key()}}
 <input type="hidden" name="staff_draft_id" value="{{draft.get('id','')}}">
-<label>Internal finding<textarea name="note" rows="4" required>{{draft.fields.verify.note if draft}}</textarea></label>
+<label{% if draft and draft.fields.verify.note %} class="ai-suggestion"{% endif %}>Internal finding<textarea name="note" rows="4" required{% if draft and draft.fields.verify.note %} aria-describedby="ai-draft-note"{% endif %}>{{draft.fields.verify.note if draft}}</textarea></label>
 {{upload('Supporting evidence for verification')}}
 <p data-autosave-status role="status"></p>
 <button name="op" value="verify" class="primary">Verify and return to underwriter</button></form>
 <form id="assistant-question" data-account="{{u.email}}" data-review-round="{{s.dialog|length}}" method="post" action="/" class="stack">{{key()}}
 <input type="hidden" name="staff_draft_id" value="{{draft.get('id','')}}">
-<label>Question for the broker<textarea name="note" rows="4" required>{{draft.fields.ask.note if draft}}</textarea></label>
+<label{% if draft and draft.fields.ask.note %} class="ai-suggestion"{% endif %}>Question for the broker<textarea name="note" rows="4" required{% if draft and draft.fields.ask.note %} aria-describedby="ai-draft-note"{% endif %}>{{draft.fields.ask.note if draft}}</textarea></label>
 <p data-autosave-status role="status"></p>
 <button name="op" value="ask">Request broker details</button></form></article>

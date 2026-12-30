@@ -1,11 +1,30 @@
-<article><div class="row"><h2>Internal assessment</h2><small>{{s.mode}}</small></div>
-<div class="pair"><div>Evidence confidence<strong>{{s.confidence if s.confidence!=none else 'Unavailable'}}</strong>
-{% if s.confidence!=none %}<progress max="1" value="{{s.confidence}}"></progress>{% endif %}</div><div>Guideline fit<strong>{{s.fit if s.fit!=none else 'Unavailable'}}</strong></div></div>
-<p>{{s.summary}}</p>{% for reason in s.reasons %}<p>{{reason}}</p>{% endfor %}
-<h3>Advisory · {{s.advice}}</h3><p>{{s.reason}}</p>
-{% for warning in s.warnings %}<div class="warn">{{warning}}</div>{% endfor %}
+{% set model_assessed=s.summary or s.reasons or s.get('confidence') is not none or s.get('fit') is not none %}
+<article{% if model_assessed %} class="ai-panel"{% endif %}>
+<div class="row assessment-heading">
+<h2>{{'AI advisory' if model_assessed else 'Internal assessment'}}</h2>
+<span class="assessment-outcome">{{"No recommendation" if s.advice=="Abstain" else s.advice}}</span>
+</div>
+{% if s.reason %}<p class="assessment-reason">{{s.reason}}</p>{% endif %}
+{% if model_assessed %}
+<dl class="assessment-scores">
+<div><dt>Evidence confidence</dt><dd>{{s.confidence if s.confidence!=none else 'Unavailable'}}</dd>
+{% if s.confidence!=none %}<progress aria-label="Evidence confidence" max="1" value="{{s.confidence}}"></progress>{% endif %}</div>
+<div><dt>Guideline fit</dt><dd>{{s.fit if s.fit!=none else 'Unavailable'}}</dd></div>
+</dl>
+<details class="assessment-details">
+<summary>Assessment details</summary>
+<small>{{s.mode}}</small>
+{% if s.summary %}<p>{{s.summary}}</p>{% endif %}
+{% if s.reasons %}<ul>{% for reason in s.reasons %}<li>{{reason}}</li>{% endfor %}</ul>{% endif %}
+</details>
+{% else %}<p>AI scores unavailable. Review the evidence and apply the underwriting guidelines.</p>{% endif %}
+</article>
+{% if s.warnings %}<article{% if model_assessed %} class="ai-panel"{% endif %}><h2>Evidence warnings</h2>
+{% if model_assessed %}<p>Includes flags from the model and evidence checks.</p>{% endif %}
+{% for warning in s.warnings %}<div class="warn">{{warning}}</div>{% endfor %}</article>{% endif %}
+{% if s.finding or s.dialog %}<article><h2>Staff findings and clarification</h2>
 {% if s.finding %}<h3>Assistant findings</h3><p>{{s.finding}}</p>{% endif %}
-{% for entry in s.dialog %}<div class="line"><b>{{entry.kind}}</b><p>{{entry.note}}</p></div>{% endfor %}</article>
+{% for entry in s.dialog %}<div class="line"><b>{{entry.kind}}</b><p>{{entry.note}}</p></div>{% endfor %}</article>{% endif %}
 {% set can_revise=s.stage=='Decision made' and not s.sent and u.email==s.reviews[-1].actor and u.role==s.reviews[-1].tier %}
 {% set revising=can_revise and request.query_params.get('revise')=='1' %}
 {% if revising %}{% set prior=s.reviews[-1] %}{% include 'decision.html' %}

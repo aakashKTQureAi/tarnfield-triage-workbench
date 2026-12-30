@@ -81,6 +81,12 @@ Show one visible row per review, including repeat reviews by the same person. In
 
 Underwriters may edit their own authorized drafts before recording a decision or sending a message. Show assistant findings and clarification as read-only through senior and CUO review. The server rejects cross-role changes and deletions and protects finalized records under the [shared case rules](../access/README.md#shared-case-record).
 
+## AI advisory presentation
+
+Use a labeled violet panel with the recommendation and short reason first, followed by two compact score tiles. Keep the provider, longer explanation and model reasons in a collapsed Assessment details section. Keep evidence warnings separate and label the mixed source when model flags and evidence checks are presented together. Display rule-only assessments in a neutral panel with an explicit unavailable message for AI scores. Keep staff findings, decision history and broker release visually distinct from advisory content.
+
+Chrome verified the collapsed panel, expanded reasoning and narrow-screen layout on the synthetic OpenRouter case. The integration suite also verifies the model panel and neutral fallback.
+
 ## Evidence confidence display
 
 On assistant review, underwriter decision and release screens, keep the numeric evidence confidence beside a static horizontal meter. Fill the track in proportion to the 0–1 value. Keep guideline fit separate and both signals private from brokers.

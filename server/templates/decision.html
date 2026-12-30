@@ -8,7 +8,7 @@
 <input type="hidden" name="staff_draft_id" value="{{draft.get('id','')}}">
 {% if revising %}<input type="hidden" name="revision" value="yes">
 <label>Human decision<select name="choice"><option>{{prior.choice}}</option></select></label>
-{% else %}<label>Human decision<select name="choice" required>
+{% else %}<label{% if suggested.choice %} class="ai-suggestion"{% endif %}>Human decision<select name="choice" required{% if suggested.choice %} aria-describedby="ai-draft-note"{% endif %}>
 <option value="">Choose an outcome</option>
 {% if required_tier<=s.level %}{% for choice in ['Quote','Decline'] %}<option {{'selected' if suggested.choice==choice}}>{{choice}}</option>{% endfor %}{% endif %}
 {% if s.level<2 %}<option value="Refer" {{'selected' if suggested.choice=='Refer'}}>Refer to {{tiers[[s.level+1,required_tier]|max]}}</option>{% endif %}
@@ -17,9 +17,9 @@
 {{currency('deductible','Deductible',prior.terms.get('deductible','') if revising else '')}}
 <label class="full-field">Conditions
 <textarea name="conditions" rows="4" required placeholder="Enter quote-specific conditions, one per line, or type None.">{{prior.terms.get('conditions','') if revising}}</textarea></label></fieldset>
-<label>What did you verify and why is this decision justified?<textarea required name="reason">{{prior.reason if revising else suggested.get('reason','')}}</textarea></label>
-<label>Evidence references
-<textarea name="source" rows="4" placeholder="List document names, pages, or spreadsheet rows.">{{prior.evidence if revising else suggested.get('source','')}}</textarea></label>{{upload('Additional evidence')}}
+<label{% if suggested.reason %} class="ai-suggestion"{% endif %}>What did you verify and why is this decision justified?<textarea required name="reason"{% if suggested.reason %} aria-describedby="ai-draft-note"{% endif %}>{{prior.reason if revising else suggested.get('reason','')}}</textarea></label>
+<label{% if suggested.source %} class="ai-suggestion"{% endif %}>Evidence references
+<textarea name="source"{% if suggested.source %} aria-describedby="ai-draft-note"{% endif %} rows="4" placeholder="List document names, pages, or spreadsheet rows.">{{prior.evidence if revising else suggested.get('source','')}}</textarea></label>{{upload('Additional evidence')}}
 <label class="choice"><input type="checkbox" name="contest">Recommendation contested during review</label>
 <p data-autosave-status role="status"></p>
 <button name="op" value="decision" class="primary">{{'Save revised decision' if revising else 'Record decision'}}</button>{% if revising %}<a href="/?case={{row.id}}">Cancel</a>{% endif %}</form></article>
