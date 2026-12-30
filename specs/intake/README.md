@@ -37,3 +37,5 @@ See the [system diagram](../../system.excalidraw). The MVP uses [round robin](..
 ## Version 0 status
 
 The backend reads bounded document content and source references. Real OCR quality requires provider testing. Scanned documents without vision are flagged. See the [backend verification report](../version-zero/README.md).
+
+Evidence details show extracted findings and source references first. The raw text excerpt opens separately. Original file links remain available.

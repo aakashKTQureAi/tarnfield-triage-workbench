@@ -52,3 +52,15 @@ fieldset{padding:0;border:none;margin:0}
 .release-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:20px}
 .revise-button{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border:1px solid #ced7e1;border-radius:8px;font-size:14px}
 .revise-button:hover{background:#ecf6f5;border-color:#519d91;text-decoration:none}
+
+.current-decision{border-color:#b3d8ce}
+.review-meta{font-size:13px}
+.quote-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.quote-terms div{background:#f4f7fa;border-radius:8px;padding:10px 12px}
+.quote-terms dt,.review-history summary span{color:var(--mute);font-size:13px}
+.quote-terms dd{margin:2px 0 0;font-weight:650;overflow-wrap:anywhere}
+.current-decision h3,.review-history h3{margin-top:14px}
+.review-history details,.review-evidence{margin-bottom:0;padding-top:10px;border-top:1px solid var(--line)}
+.review-history summary span{display:block;margin:2px 0 0 12px;font-weight:400}
+.review-files{display:grid;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.review-files a{overflow-wrap:anywhere}

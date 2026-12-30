@@ -112,3 +112,5 @@ The reviewer who recorded an unsent final decision can open Revise decision. The
 Database tests cover revision, stale revision and denial after Send. Chrome verified prefilled values, preservation of the superseded row and the revised message.
 
 Review before release places the outlined Revise decision action beside the primary Send to broker button. Verified in Chrome.
+
+The current decision shows quote terms in a summary grid, with distinct sections for conditions and rationale. Evidence references and versioned files open on demand. Decision history starts collapsed with each previous review separately accessible. Chrome verified the current quote, collapsed history and document links.

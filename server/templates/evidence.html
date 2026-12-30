@@ -4,8 +4,13 @@
 <div class="cardline"><small>v{{d.version}} · {{'Previous' if d.old else d.role}}</small>
 <h3><a target="_blank" rel="noopener" href="/evidence/{{d.id}}">{{d.name}} ↗</a></h3>
 {% if u.role!='Broker' %}<p>{{d.actor}}</p>
-<details><summary>Evidence details</summary><p>{{d.facts.notes}}</p>
-{% for v in d.facts['values'] %}<p>{{v.amount}} · {{v.source}}</p>{% endfor %}</details>{% endif %}</div>
+<details><summary>Evidence details</summary>
+{% for v in d.facts['values'] %}<p><b>Building value</b> · {{v.amount}} USD <small>{{v.source}}</small></p>{% endfor %}
+{% if d.facts.history %}<p>Claims history {% if d.facts.years %}· {{d.facts.years}} years{% endif %}{% if d.facts.issued %} · Issued {{d.facts.issued}}{% endif %}</p>{% endif %}
+{% if d.facts.unreadable %}<p>Check the original file for unreadable fields.</p>{% endif %}
+{% for flag in d.facts.get('flags',[]) %}<p>{{flag}}</p>{% endfor %}
+{% if d.facts.notes %}<details><summary>Extracted text excerpt</summary><pre>{{d.facts.notes}}</pre></details>{% endif %}
+</details>{% endif %}</div>
 {% else %}<p>No attachments.</p>{% endfor %}</article>
 {% if u.role!='Broker' %}
 <article><h2>Internal labels</h2>
