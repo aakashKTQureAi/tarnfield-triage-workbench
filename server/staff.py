@@ -1,12 +1,12 @@
 import os
 from .auth import email_of
-from .db import DB,Row,ROLES,uid,require
+from .db import DB,Row,ROLES,uid,require,reviewer_mode
 from .records import event
 from .messages import mail
 
 def staff_change(db:DB,user:Row,f:Row) -> str:
     """@main Process admin invites, permission changes and suspensions. Revoke stale sessions and return a status."""
-    require(user["role"]=="Admin")
+    require(user["role"]=="Admin" and not reviewer_mode(),"Staff account changes are unavailable in the reviewer workspace.")
     address=email_of(f["email"])
     role=f["role"]
     require(role in ROLES[1:] and address!=user["email"])

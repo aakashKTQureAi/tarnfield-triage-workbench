@@ -1,4 +1,4 @@
-{% if local and not row %}<article><h2>Try a synthetic submission</h2><p>Each example creates an editable draft with real Excel files.</p>
+{% if (local or reviewer_sandbox) and not row %}<article><h2>Try a synthetic submission</h2><p>Each example creates an editable draft with real Excel files.</p>
 <form action="/" method="post"><input type="hidden" name="op" value="sample"><footer class="sample-actions">{% for name in ['Review a conflict','Complete evidence','Senior referral','Guide exception'] %}
 <button name="sample" value="{{name}}">{{name}}</button>{% endfor %}</footer></form></article>{% endif %}
 <form id="broker-draft" data-broker="{{u.email}}" method="post" action="/" enctype="multipart/form-data">{{key()}}

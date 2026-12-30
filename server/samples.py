@@ -2,7 +2,7 @@
 from datetime import date,timedelta
 from io import BytesIO
 from openpyxl import Workbook
-from .db import LOCAL,require,DB,Row
+from .db import LOCAL,require,DB,Row,reviewer_mode
 from .cases import draft
 
 def workbook(rows:list[list[object]]) -> bytes:
@@ -16,7 +16,7 @@ def workbook(rows:list[list[object]]) -> bytes:
 
 def sample(db:DB,user:Row,name:str) -> str:
     """@main Save a named local scenario as a real editable broker draft using generated evidence. Return case ID."""
-    require(LOCAL and user["role"]=="Broker")
+    require((LOCAL or reviewer_mode()) and user["role"]=="Broker")
     values={"Review a conflict":3000000,"Complete evidence":2000000,"Senior referral":12000000,"Guide exception":3000000}
     require(name in values,"Unknown example",422)
     amount=values[name]

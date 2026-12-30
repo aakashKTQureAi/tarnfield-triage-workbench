@@ -1,7 +1,7 @@
 import os
 import httpx
 from psycopg.types.json import Jsonb
-from .db import DB,LOCAL,Row,require
+from .db import DB,LOCAL,Row,require,reviewer_mode
 from .messages import mail,mobile
 from .records import save
 from .roles import alert
@@ -34,7 +34,7 @@ def release(db:DB,user:Row,row:Row) -> None:
 
 def deliver(job:Row) -> str:
     """@helper Deliver a queued alert or read-before-create by case ID. Return a receipt. Raise on unconfirmed delivery."""
-    if LOCAL:
+    if LOCAL or reviewer_mode():
         return "Simulated · "+job["kind"]
     payload=job["payload"]
     if job["kind"]!="policy":
