@@ -1,6 +1,6 @@
 # AI-prefilled staff forms
 
-**Status** — Confirmed requirement. Implementation pending.
+**Status** — Implemented for local Version 0 review.
 **Source** — Project owner discussion.
 **PRD** — [AI-prefilled staff forms](../../PRD.md#ai-prefilled-staff-forms)
 
@@ -17,7 +17,7 @@ Prepare internal form drafts using the case evidence, clarification replies, mod
 - For assistant review, draft findings and suggested broker questions from flags and cited evidence. Let the assistant edit and choose whether to verify or send a question.
 - For authorized underwriting review, prefill supported coverage, evidence references and suggested decision details. Clearly show model advice and draft text. Leave unsupported fields blank. Quote amounts require approved rating inputs or recorded terms. The human supplies their own verification and justification when required.
 - Preserve in-progress staff edits on refresh and reassessment. If new evidence makes the original suggestions stale, surface the change and let the reviewer explicitly load a new draft. If AI is unavailable, open the manual form.
-- On a successful explicit staff action, capture additions, replacements and removals against that reviewer’s original suggestion. Store both versions, case and evidence references, reviewer and role, action time, and model or prompt version when available. Keep capture private and linked to the case. As a proposed design, save capture alongside the human action and deduplicate retries. Ignore abandoned edits.
+- On a successful explicit staff action, capture additions, replacements and removals against that reviewer’s original suggestion. Store both versions, case and evidence references, reviewer and role, action time, and model or prompt version when available. Keep capture private and linked to the case. Save capture in the human action transaction. Reject repeat submissions using the saved case version. Ignore abandoned edits.
 - Route captured changes to [curated review](../review-dataset/README.md). An authorized reviewer may approve an example for an appropriate evaluation or training task. Reserve held-out evaluation cases from training, including other examples from the same case. Training requires explicit selection and start. Draft generation, approval and submission leave model deployment unchanged.
 
 ## Acceptance criteria
@@ -36,9 +36,12 @@ Prepare internal form drafts using the case evidence, clarification replies, mod
 3. In [clarify.py](../../server/clarify.py) and [decision.py](../../server/decision.py), compare the validated submitted fields against the server-held draft after permission and action checks. Capture the change with the successful action. Keep it separate from the original audit entries and the recorded human outcome.
 4. Extend [training.py](../../server/training.py) and the authorized dataset review path to accept draft-change candidates, check eligibility by task, and exclude held-out case IDs from training selections. See the [editable architecture](../../system.excalidraw).
 
-## Verification
+## Local implementation and verification
 
-The existing forms show assessment results and accept manual staff input. AI-prefill and change capture are pending. Once the backend contract is implemented, add unit tests for field comparison and authorization, integration tests for persistence and retry, and browser tests for prefill, manual fallback and explicit actions.
+- [Staff draft generation](../../server/staff_drafts.py) uses the configured provider at submission, broker reply, verification and escalation. Role-scoped forms render the stored snapshot. Older cases have a **Prepare AI draft** action.
+- [Feedback capture](../../server/staff_feedback.py) stores submitted changes as unreviewed examples. [Offline runs](../../server/training.py) count edited fields for evaluation or save a selected staff training set. The existing decision baseline remains separate. Staff model fitting is open.
+- `./run-local.sh test` passed mypy and 62 automated tests. The staff integration test covers both forms, duplicate and stale submissions, broker privacy and a case-wide holdout. A mobile Chrome check verified that an edited assistant question survives refresh and reaches the broker only on request. Both draft types produced validated live OpenRouter suggestions in a disposable database with synthetic inputs.
+- Refresh restores same-version edits. Within the same review round, a changed case version shows the latest draft and offers to restore only the user's edited fields. A broker reply starts a new assistant review with a fresh draft. Local owner verification is pending.
 
 ## Open questions and decisions
 

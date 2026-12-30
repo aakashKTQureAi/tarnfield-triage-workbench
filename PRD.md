@@ -216,6 +216,8 @@ Preserve the evidence used, model recommendation and reasons, human decision, de
 
 ### AI-prefilled staff forms
 
+Implemented in the local portal. Drafts are prepared when a case enters a review step. Existing cases and failed provider attempts can use **Prepare AI draft**. Staff changes are shown under Training examples for admin review. The offline workflow can reserve a case for evaluation or record approved staff example IDs as training inputs. Model fitting for staff drafts remains open.
+
 The project owner wants AI to prepare [editable staff forms](specs/staff-form-drafts/README.md) for underwriting assistants and authorized underwriters. Assistants review findings or broker questions and explicitly verify or send. Underwriters review suggested decision details and explicitly record a decision. Releasing a final quote or decline still requires the separate Send action. Unsupported fields stay blank, with manual entry available if AI is unavailable. Existing authority and referral checks still apply.
 
 Automatically capture what staff added, changed or removed from the AI draft when they submit the form. Preserve the original suggestion, accepted human version and evidence provenance. These changes become candidates for evaluation or authorized training review, including when the final outcome stays the same. Candidate review, evaluation and training follow the existing access and selection rules.
