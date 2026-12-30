@@ -1,0 +1,21 @@
+<p class="review-meta">{{r.tier}} · {{r.actor}} · {{r.time[:16]|replace('T',' ')}} UTC</p>
+{% if r.terms %}
+<dl class="quote-terms">
+{% for key in ['coverage','premium','limits','deductible'] if r.terms.get(key) %}
+<div><dt>{{key|title}}</dt><dd>{{r.terms[key]}}</dd></div>
+{% endfor %}
+</dl>
+{% if r.terms.conditions %}<h3>Conditions</h3><p class="keep-lines">{{r.terms.conditions}}</p>{% endif %}
+{% endif %}
+<h3>Rationale</h3><p class="keep-lines">{{r.reason}}</p>
+{% set documents=s.files|selectattr('id','in',r.files)|list %}
+{% if r.evidence or documents %}
+<details class="review-evidence"><summary>Evidence {% if documents %}· {{documents|length}} files{% endif %}</summary>
+{% if r.evidence %}<p class="keep-lines">{{r.evidence}}</p>{% endif %}
+{% if documents %}<ul class="review-files">
+{% for file in documents %}
+<li><small>v{{file.version}}</small> <a href="/evidence/{{file.id}}" target="_blank" rel="noopener">{{file.name}} ↗</a></li>
+{% endfor %}
+</ul>{% endif %}
+</details>
+{% endif %}

@@ -17,10 +17,13 @@
 <button name="op" value="verify" class="primary">Verify and return to underwriter</button></form></article>
 {% elif s.review_needed %}<article>Waiting for {{'broker reply' if s.stage=='Action needed' else 'assistant verification'}}.</article>
 {% elif s.stage=='Under review' and u.role==tiers[s.level] %}{% include 'decision.html' %}{% endif %}
-{% for r in s.reviews %}<article><small>{{r.tier}} · {{r.actor}} · {{r.time[:16]}}</small>
-<h2>{{r.choice}} {{'→ '+r.destination if r.destination else '· Current decision' if loop.last else '· Superseded'}}</h2><p>{{r.reason}}</p>{% if r.evidence %}<h3>Evidence references</h3><p class="keep-lines">{{r.evidence}}</p>{% endif %}
-{% for file in s.files if file.id in r.files %}<a href="/evidence/{{file.id}}" target="_blank" rel="noopener">v{{file.version}} · {{file.name}}</a> {% endfor %}
-{% for k,v in r.terms.items() %}<p class="keep-lines">{{k|title}} · {{v}}</p>{% endfor %}</article>{% endfor %}
+{% if s.stage=='Decision made' %}
+{% set r=s.reviews[-1] %}
+<article class="current-decision">
+<div class="row"><h2>Current decision</h2><span class="badge">{{r.choice}}</span></div>
+{% include 'review-entry.html' %}
+</article>
+{% endif %}
 {% if s.sent %}<article><h2>Released to broker</h2><p class="keep-lines">{{s.sent}}</p></article>
 {% elif can_revise and not revising %}
 <article><h2>Review before release</h2><p>This preview uses the current decision. To change the terms, revise the decision before sending.</p>
@@ -28,3 +31,15 @@
 <form action="/" method="post" class="release-actions">{{key()}}
 <a class="revise-button" href="/?case={{row.id}}&amp;revise=1#review-draft">Revise decision</a>
 <button name="op" value="send" class="primary">Send to broker</button></form></article>{% endif %}
+
+{% set history=s.reviews[:-1] if s.stage=='Decision made' else s.reviews %}
+{% if history %}
+<article class="review-history"><h2>Decision history</h2>
+{% for r in history|reverse %}
+<details>
+<summary>{{r.choice}} {{'to '+r.destination if r.destination else '· Superseded'}} <span>{{r.tier}} · {{r.time[:10]}}</span></summary>
+{% include 'review-entry.html' %}
+</details>
+{% endfor %}
+</article>
+{% endif %}

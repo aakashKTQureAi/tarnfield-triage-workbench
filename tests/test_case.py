@@ -37,7 +37,7 @@ def test_handoff(client):
     assert client.post("/",data={**review,"choice":"Refer"}).status_code==200
     login(client,3)
     assert client.post("/",data={**review,"version":7}).status_code==200
-    assert "Premium · $500" in client.get("/?case="+cid).text
+    assert "<dt>Premium</dt><dd>$500</dd>" in client.get("/?case="+cid).text
     login(client,0)
     assert "Your submission outcome is available · "+cid not in client.get("/").text
     screen=client.get("/?case="+cid).text
