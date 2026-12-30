@@ -7,7 +7,7 @@
 {% if request.query_params.get('analytics')=='1' and (u.role in tiers or u.role=='Assistant') %}{% include 'analytics.html' %}
 {% elif not row and u.role!='Broker' %}<h1>Submission workbench</h1><article>No cases awaiting your review.</article>
 {% else %}
-<div class="row lead"><div><small>{{row.id if row else 'Broker portal'}}</small><h1>{{s.name or 'Prepare a submission'}}</h1></div><span class="badge">{{s.stage or 'New draft'}}</span></div>
+<div class="row lead"><div><small>{{row.id if row else 'Broker portal'}}{% if row and s.pre_existing %} · Pre-existing case{% endif %}</small><h1>{{s.name or 'Prepare a submission'}}</h1></div><span class="badge">{{s.stage or 'New draft'}}</span></div>
 {% if not row or s.stage=='Draft' %}{% include 'draft.html' %}
 {% else %}
 <div class="grid"><div>

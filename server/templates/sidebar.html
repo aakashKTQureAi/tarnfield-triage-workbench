@@ -20,11 +20,14 @@
 {% if u.role!='Admin' %}
 <div class="sidebar-section" role="group" aria-labelledby="submission-links">
 <small id="submission-links">Submissions</small>
+{% set seeded=cases|selectattr('body.pre_existing','defined')|selectattr('body.pre_existing')|list %}
+{% set recent=cases|reject('in',seeded)|list %}
 {% set groups=[
- ('In progress',cases|rejectattr('body.stage','in',['Draft','Decision made','Archived'])|list),
- ('Drafts',cases|selectattr('body.stage','equalto','Draft')|list),
- ('Decisions',cases|selectattr('body.stage','equalto','Decision made')|list),
- ('Archived',cases|selectattr('body.stage','equalto','Archived')|list)] %}
+ ('Pre-existing cases',seeded),
+ ('In progress',recent|rejectattr('body.stage','in',['Draft','Decision made','Archived'])|list),
+ ('Drafts',recent|selectattr('body.stage','equalto','Draft')|list),
+ ('Decisions',recent|selectattr('body.stage','equalto','Decision made')|list),
+ ('Archived',recent|selectattr('body.stage','equalto','Archived')|list)] %}
 {% for title,submissions in groups if submissions %}
 <div class="sidebar-group" role="group" aria-label="{{title}}">
 <div class="sidebar-group-heading"><span>{{title}}</span><span class="sidebar-count" aria-label="{{submissions|length}} submissions">{{submissions|length}}</span></div>
@@ -32,7 +35,7 @@
 {% for c in submissions %}
 <a href="/?case={{c.id}}" {% if not analytics and row and row.id==c.id %}class="active" aria-current="page"{% endif %}>
 <span class="sidebar-case-name">{{c.body.name}}</span>
-<span class="sidebar-case-meta"><span class="sidebar-case-id">{{c.id[-5:]}}</span><span class="sidebar-status" data-stage="{{c.body.stage}}">{{c.body.stage}}</span></span></a>
+<span class="sidebar-case-meta"><span class="sidebar-case-id">{{c.id if c.body.pre_existing else c.id[-5:]}}</span><span class="sidebar-status" data-stage="{{c.body.stage}}">{{c.body.stage}}</span></span></a>
 {% endfor %}
 </div></div>
 {% else %}<p class="sidebar-empty">No submissions yet</p>{% endfor %}
