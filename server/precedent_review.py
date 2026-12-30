@@ -4,7 +4,8 @@ from pydantic import BaseModel,Field
 from .advice import next_tier
 from .analysis import generate
 from .db import DB,Row
-from .precedents import keywords,retrieve
+from .precedents import keywords
+from .live_precedents import live_matches
 
 
 class Comparison(BaseModel):
@@ -20,13 +21,17 @@ def compare_precedents(db:DB,row:Row,actor:str) -> None:
     if s["review_needed"] or s.get("fit") is None or next_tier(s)>s["level"]:
         return
     coverage,operations=s.get("coverage",""),s.get("operations","")
-    matches=retrieve(db,row["id"],coverage,operations)
+    matches,search_mode=live_matches(db,row["id"],coverage,operations)
     if not matches:
         return
     current=set(keywords(operations))
     precedents=[{"number":i,"outcome":item["outcome"],
                  "shared_keywords":[word for word in keywords(item["operations"]) if word in current]}
                 for i,item in enumerate(matches,1)]
+    if search_mode=="hybrid":
+        for precedent,match in zip(precedents,matches):
+            if match["search_description"]:
+                precedent["approved_description"]=match["search_description"]
     baseline={"choice":s["advice"],"reason":s["reason"]}
     result=generate(actor,"Reconsider the advisory choice using the current evidence and guide assessment. "
         "Past decisions are context only. Explain what the matches add or where they differ. "
@@ -36,6 +41,6 @@ def compare_precedents(db:DB,row:Row,actor:str) -> None:
          "baseline":baseline,"precedents":precedents},Comparison)
     if not result or not result.get("reason","").strip() or s["level"]==2 and result["choice"]=="Refer":
         return
-    s["precedent_comparison"]={"baseline":baseline,"revised":result,
+    s["precedent_comparison"]={"baseline":baseline,"revised":result,"search_mode":search_mode,
                                "examples":[item["id"] for item in matches]}
     s.update(advice=result["choice"],reason=result["reason"].strip(),summary="")

@@ -31,14 +31,14 @@ def test_reconsider_without_changing_authority(monkeypatch):
 
     def candidates(*args):
         """@helper Return a private comparison record for the test."""
-        return [dict(id="internal-example",outcome="Quote",operations="printing ConfidentialKeyword")]
+        return [dict(id="internal-example",outcome="Quote",operations="printing ConfidentialKeyword")],"keyword"
 
     def compare(*args):
         """@helper Assert unused historical terms stay private and return a revised advisory."""
         assert args[2]["precedents"]==[dict(number=1,outcome="Quote",shared_keywords=["printing"])]
         return dict(choice="Abstain",reason="Verify the current sprinkler details.")
 
-    monkeypatch.setattr(precedent_review,"retrieve",candidates)
+    monkeypatch.setattr(precedent_review,"live_matches",candidates)
     monkeypatch.setattr(precedent_review,"generate",compare)
     s=dict(total=12_000_000,exception=False,level=0,review_needed=False,confidence=.94,fit=.91,
            advice="Refer",reason="Authority required",coverage="Property",operations="printing",reasons=[])
