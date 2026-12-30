@@ -17,7 +17,7 @@
 <fieldset class="fields" data-coverage="General liability">{{currency('limits','Per occurrence limit',s.get('limits',''))}}{{currency('aggregate','Aggregate limit',s.get('aggregate',''))}}{{field('exposure','Sales, payroll or area')}}</fieldset>
 <details><summary>Optional details</summary><div class="fields">{{field('trade','Trading name')}}{{field('carrier','Prior carrier')}}{{field('contact','Alternate contact')}}{{currency('preferred','Preferred deductible',s.get('preferred',''))}}</div></details>
 {{field('notes','Additional notes')}}</article>
-<article><h2>Submission files</h2><div class="stack">{{upload('Add or replace evidence')}}
+<article><h2>Submission files</h2><div class="stack">{{upload('Add or replace evidence','draft-files')}}
 <button class="primary" name="op" value="draft">Save draft and check files</button></div></article>
 </div><div><article><h2>Submission check</h2><div id="draft-check" role="status"></div>
 <p id="draft-autosave" role="status"></p>
@@ -26,7 +26,7 @@
 {% for v in amounts %}<div class="cardline"><strong>{{"${:,}".format(v.amount)}}</strong><p>{{v.file}} · {{v.source}}</p>
 <label class="choice"><input type="radio" name="confirmed" value="{{v.amount}}">Confirm this amount</label></div>{% endfor %}
 {% endif %}
-{% if s.warnings %}<div class="warn">Evidence needs review. Missing or outdated claims history can be supplied later.</div>{% endif %}
+{% if s.warnings %}<div class="warn">Some evidence needs review. Check the document warnings below before submitting.</div>{% endif %}
 <div class="stack"><button name="op" value="submit" class="primary">Submit for review →</button></div>
 {% else %}<p>Save your business name, coverage and start date first. Add files to check for conflicting values.</p>{% endif %}</article>
 {% if row %}{% include 'evidence.html' %}{% endif %}</div></div></form>

@@ -3,6 +3,12 @@
 {% for d in s.files if u.role!='Broker' or d.role=='Broker' %}
 <div class="cardline"><small>v{{d.version}} · {{'Previous' if d.old else d.role}}</small>
 <h3><a target="_blank" rel="noopener" href="/evidence/{{d.id}}">{{d.name}} ↗</a></h3>
+{% if u.role=='Broker' and not d.old and (d.facts.unreadable or d.facts.get('unreadable_pages')) %}
+<div class="warn" role="status"><b>We couldn’t read all of this file</b>
+{% if d.facts.get('unreadable_pages') %}<p>Check pages {{d.facts.unreadable_pages|join(', ')}}.</p>{% endif %}
+<p>Please upload a clearer copy. You can still submit, and the underwriting assistant may ask for a replacement.</p>
+{% if s.stage=='Draft' %}<p><a href="#draft-files">Choose a clearer file</a>. Use the same filename to add a new version.</p>{% endif %}
+</div>{% endif %}
 {% if u.role!='Broker' %}<p>{{d.actor}}</p>
 <details><summary>Evidence details</summary>
 {% for v in d.facts['values'] %}<p><b>Building value</b> · {{v.amount}} USD <small>{{v.source}}</small></p>{% endfor %}
