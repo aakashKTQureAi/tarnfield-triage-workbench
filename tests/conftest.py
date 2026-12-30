@@ -1,7 +1,7 @@
 """Run integrations against a dedicated disposable Postgres database only."""
 import os
 import pytest
-os.environ.update(LOCAL_DEMO="1",ENABLE_AI="0")
+os.environ.update(LOCAL_DEMO="1",ENABLE_AI="0",ENABLE_EMBEDDINGS="0")
 from fastapi.testclient import TestClient
 
 @pytest.fixture(scope="session")

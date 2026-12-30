@@ -13,7 +13,7 @@ export LOCAL_DEMO=1
 if [ "${1:-}" = test ]; then
   export TEST_DATABASE_URL="$(.local-tests/pg/bin/python server/localpg.py testpg)"
   test -n "$TEST_DATABASE_URL"
-  export ENABLE_AI=0
+  export ENABLE_AI=0 ENABLE_EMBEDDINGS=0
   .venv/bin/mypy --ignore-missing-imports server
   exec .venv/bin/python -m pytest -q tests
 fi
