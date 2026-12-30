@@ -33,7 +33,7 @@ def test_admin_can_pause_live_hybrid(client,monkeypatch):
         login(client,6)
         response=client.post("/",data=config)
         assert response.status_code==200 and "Keyword only." in response.text
-        assert "Allow hybrid search" in client.get("/?dataset=1").text
+        assert "Allow hybrid search" in client.get("/?dataset=1&view=search").text
         with connect() as db:
             assert hybrid_disabled(db)
             assert live_precedents.live_matches(db,"new","Property","printing")[1]=="keyword"

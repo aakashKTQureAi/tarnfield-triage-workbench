@@ -19,4 +19,4 @@ def change_live_retrieval(db:DB,user:Row,f:Row) -> str:
         where singleton and hybrid_disabled is distinct from %s returning singleton""",(disabled,disabled)).fetchone()
     if changed:
         event(db,user,"Live precedent search changed",{"mode":mode})
-    return "/?dataset=1#live-retrieval-settings"
+    return "/?dataset=1&view=search#live-retrieval-settings"

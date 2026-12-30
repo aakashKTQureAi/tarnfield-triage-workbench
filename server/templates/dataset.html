@@ -1,51 +1,19 @@
 <h1>Training examples</h1>
+{% set view='search' if q.view=='search' or retrieval else 'runs' if q.view=='runs' else 'examples' %}
+<div class="dataset-tabs" role="navigation" aria-label="Training workspace">
+{% for key,label in [('examples','Review examples'),('search','Case search'),('runs','Run history')] %}
+<a href="/?dataset=1{% if key!='examples' %}&amp;view={{key}}{% endif %}" {% if view==key %}aria-current="page"{% endif %}>{{label}}</a>
+{% endfor %}
+</div>
+{% if view=='search' %}
 {% include 'live-retrieval-settings.html' %}
 {% include 'retrieval-evaluation.html' %}
-<article><details><summary>Optional historical import</summary>
-<form class="stack" action="/" method="post" enctype="multipart/form-data">
-<label>Authorized case documents<input type="file" required multiple name="files"></label>
-<label>Business operations<input name="operations" required></label>
-<label>Coverage for case matching<select name="coverage"><option value="">Unspecified</option>
-{% for coverage in ('Property','General liability','Both') %}<option>{{coverage}}</option>{% endfor %}</select></label>
-<label>Historical outcome<select name="outcome"><option>Quote</option><option>Decline</option><option>Refer</option></select></label>
-<label>Original model advice<select name="prior"><option>Unknown</option><option>Quote</option><option>Decline</option><option>Refer</option></select></label>
-<label>Decision rationale<textarea required name="reason"></textarea></label>
-<label class="choice"><input required type="checkbox" name="authorized">Authorized de-identified examples only</label>
-<button name="op" value="import">Import for review</button></form></details></article>
-<article><h2>Filter by date added and label</h2>
-<form class="fields" method="get"><input type="hidden" name="dataset" value="1">
-<label>From<input type="date" name="start" value="{{q.start}}"></label><label>To<input type="date" name="end" value="{{q.end}}"></label>
-<label>Category<select name="category"><option value="">All</option>
-{% for c in categories %}<option {{'selected' if c==q.category}}>{{c}}</option>{% endfor %}</select></label>
-<footer><button>Apply and clear selection</button><a href="/?dataset=1">Reset</a></footer></form></article>
-<article><h2>Review and approve</h2><p>Saving an example clears the selection. No training runs automatically.</p>
-{% for e in examples %}<div class="cardline"><label class="choice"><input type="checkbox" form="run" name="selected" value="{{e.id}}" data-holdout="{{'yes' if e.holdout else 'no'}}" {{'disabled' if e.status!='Approved'}}>
-{{e.cid or 'Imported'}} · {{e.added}} · {{e.reason}} · {{e.outcome}}{% if e.holdout %} · Evaluation only{% endif %}</label>
-<details><summary>{{e.status}} · Inspect original</summary>
-{% if e.reason=='Staff draft edits' %}
-<dl>{% for field,change in e.data.review.changes.items() %}
-<dt>{{field|capitalize}} · {{change.kind}}</dt>
-<dd class="keep-lines ai-panel ai-callout">AI draft: {{change.before or 'Blank'}}</dd>
-<dd class="keep-lines">Staff submission: {{change.after or 'Blank'}}</dd>
-{% endfor %}</dl>
-{% else %}<p>{{e.data.review.reason}}</p>{% endif %}
-{% for file in e.data.case.files %}<a href="/evidence/{{file.id}}" target="_blank" rel="noopener">{{file.name}}</a> {% endfor %}
-<pre>{{e.data.review|tojson(indent=2)}}</pre></details>
-<form method="post" action="/" class="fields"><input type="hidden" name="example" value="{{e.id}}">
-<label>Labels<input name="tags" value="{{e.tags|join(', ')}}"></label>
-{% if e.outcome in ('Quote','Decline','Refer') and not e.holdout %}
-<label>De-identified search description
-<textarea name="search_description" rows="2" maxlength="1000" placeholder="Describe operations and material risk facts. Omit names, addresses and decision details.">{{e.search_description}}</textarea></label>
-{% if e.status=='Approved' and e.search_description and embedding_states.get(e.id) %}
-<p>Search embedding · {{embedding_states[e.id]}}</p>{% endif %}
+{% elif view=='runs' %}
+<article><h2>Offline runs</h2>
+{% for r in runs %}<details><summary>{{r.created}} · {{r.result.mode}}</summary><pre>{{r.result|tojson(indent=2)}}</pre></details>
+{% else %}<p>No offline evaluation or training runs yet.</p>{% endfor %}
+</article>
+{% else %}
+{% include 'dataset-examples.html' %}
+{% include 'dataset-import.html' %}
 {% endif %}
-{% if e.cid and not e.holdout %}<label class="choice"><input type="checkbox" name="holdout">Reserve this case for evaluation only</label>{% endif %}
-<div class="row"><select name="status">{% for r in ['Approved','Excluded','Unreviewed'] %}<option {{'selected' if e.status==r}}>{{r}}</option>{% endfor %}</select>
-<button name="op" value="moderate">Save review</button></div></form></div>{% else %}<p>No matching examples yet.</p>{% endfor %}
-<form method="post" action="/" id="run">
-{% for key in ['start','end','category'] %}<input type="hidden" name="{{key}}" value="{{q.get(key,'')}}">{% endfor %}
-<footer><button type="button" id="all">Select all eligible</button><button type="button" id="clear">Clear selection</button><strong id="count">0 selected</strong></footer>
-<p>Evaluate approved examples, or prepare training inputs. Staff draft edits supply a curated dataset. The offline word-frequency baseline uses decision examples.</p>
-<footer><button name="op" value="evaluate" disabled>Evaluate only</button><button name="op" value="train" disabled class="primary">Prepare offline training</button></footer>
-</form></article>
-<article><h2>Offline runs</h2>{% for r in runs %}<details><summary>{{r.created}} · {{r.result.mode}}</summary><pre>{{r.result|tojson(indent=2)}}</pre></details>{% endfor %}</article>

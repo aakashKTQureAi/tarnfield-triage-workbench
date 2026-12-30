@@ -33,6 +33,7 @@ def action(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],selected:list[str])
             historical(db,user,f,files)
         else:
             run(db,user,f,selected)
+            return "/?dataset=1&view=runs"
         return "/?dataset=1"
     cid=f.get("cid","")
     if not cid:

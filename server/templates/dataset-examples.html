@@ -1,0 +1,33 @@
+<article class="dataset-worklist">
+<h2>Review examples</h2>
+<form class="dataset-filters" method="get" aria-label="Filter examples"><input type="hidden" name="dataset" value="1">
+<label>From<input type="date" name="start" value="{{q.start}}"></label>
+<label>To<input type="date" name="end" value="{{q.end}}"></label>
+<label>Category<select name="category"><option value="">All categories</option>
+{% for c in categories %}<option {{'selected' if c==q.category}}>{{c}}</option>{% endfor %}</select></label>
+<div class="dataset-filter-actions"><button>Apply filters</button><a href="/?dataset=1">Reset</a></div>
+</form>
+{% if examples %}
+<form class="dataset-selection" method="post" action="/" id="run" aria-label="Run selected examples">
+{% for key in ['start','end','category'] %}<input type="hidden" name="{{key}}" value="{{q.get(key,'')}}">{% endfor %}
+<div class="dataset-action-group"><button type="button" id="all">Select all eligible</button><button type="button" id="clear">Clear selection</button><span id="count" aria-live="polite">0 selected</span></div>
+<div class="dataset-action-group"><button name="op" value="evaluate" disabled>Evaluate only</button><button name="op" value="train" disabled class="primary">Prepare offline training</button></div>
+</form>
+<div class="dataset-list" aria-label="Examples">
+{% for e in examples %}
+<div class="dataset-example">
+<input type="checkbox" form="run" name="selected" value="{{e.id}}" aria-label="Select {{e.cid or 'imported example'}} · {{e.reason}} · {{e.added}}" data-holdout="{{'yes' if e.holdout else 'no'}}" {{'disabled' if e.status!='Approved'}}>
+<details name="dataset-review">
+<summary class="dataset-example-summary">
+<span class="dataset-identity"><b>{{e.cid or 'Imported example'}}</b><time>{{e.added}}</time></span>
+<span class="dataset-example-context"><span>{{e.reason}}</span><span>{{e.outcome}}{% if e.holdout %} · Evaluation only{% endif %}</span></span>
+<span class="dataset-review-status" data-status="{{e.status}}">{{e.status}}</span>
+<span class="dataset-review-label">Review</span>
+</summary>
+{% include 'dataset-review.html' %}
+</details>
+</div>
+{% endfor %}
+</div>
+{% else %}<p>No matching examples yet.</p>{% endif %}
+</article>
