@@ -11,6 +11,8 @@ def test_handoff(client):
     assert submitted.status_code==200
     assert "Underwriting assistant review" in submitted.text
     assert 'aria-label="In progress"' in submitted.text
+    assert 'class="sidebar-status" data-stage="Under review">Under review' in submitted.text
+    assert 'class="sidebar-count"' in submitted.text
     assert f'href="/?case={cid}" class="active" aria-current="page"' in submitted.text
     assert client.post("/",data=draft).status_code==409
     with connect() as db:

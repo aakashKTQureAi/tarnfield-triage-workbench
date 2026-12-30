@@ -4,7 +4,7 @@
 {% set analytics=request.query_params.get('analytics')=='1' and (u.role in tiers or u.role in ('Admin','Assistant')) %}
 {% set dataset='dataset' in request.query_params %}
 {% if u.role!='Auditor' %}
-<div class="sidebar-section" role="group" aria-labelledby="workspace-links">
+<div class="sidebar-section sidebar-workspace" role="group" aria-labelledby="workspace-links">
 <small id="workspace-links">Workspace</small>
 <div class="sidebar-links">
 {% if u.role in tiers or u.role in ('Admin','Assistant') %}
@@ -27,11 +27,12 @@
  ('Archived',cases|selectattr('body.stage','equalto','Archived')|list)] %}
 {% for title,submissions in groups if submissions %}
 <div class="sidebar-group" role="group" aria-label="{{title}}">
-<span class="sidebar-group-title">{{title}}</span>
+<div class="sidebar-group-heading"><span>{{title}}</span><span class="sidebar-count" aria-label="{{submissions|length}} submissions">{{submissions|length}}</span></div>
 <div class="sidebar-links">
 {% for c in submissions %}
-<a href="/?case={{c.id}}" {% if not analytics and row and row.id==c.id %}class="active" aria-current="page"{% endif %}>{{c.body.name}}
-<span class="sidebar-case-meta">{{c.id[-5:]}} · {{c.body.stage}}</span></a>
+<a href="/?case={{c.id}}" {% if not analytics and row and row.id==c.id %}class="active" aria-current="page"{% endif %}>
+<span class="sidebar-case-name">{{c.body.name}}</span>
+<span class="sidebar-case-meta"><span class="sidebar-case-id">{{c.id[-5:]}}</span><span class="sidebar-status" data-stage="{{c.body.stage}}">{{c.body.stage}}</span></span></a>
 {% endfor %}
 </div></div>
 {% else %}<p class="sidebar-empty">No submissions yet</p>{% endfor %}

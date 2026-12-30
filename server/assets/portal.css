@@ -102,15 +102,24 @@ fieldset{padding:0;border:none;margin:0}
 
 .workspace-sidebar>header{margin:0 9px 24px;line-height:1.15}
 .workspace-sidebar>header small{margin:5px 0 0;letter-spacing:.08em}
-.sidebar-section{border-top:1px solid #36495e;padding-top:12px}
-.sidebar-section+.sidebar-section{margin-top:16px}
-.sidebar-section>small{display:block;margin-bottom:4px}
-.sidebar-group+.sidebar-group{margin-top:10px}
-.sidebar-group-title,.sidebar-case-meta{display:block;color:#bbcbdc;font-size:12px;font-weight:500}
-.sidebar-group-title{margin:7px 11px 0}
-.sidebar-case-meta{margin-top:3px}
-.sidebar-nav a{padding:8px 11px;margin:2px 0}
-.sidebar-nav a.active .sidebar-case-meta{color:inherit}
+.sidebar-section+.sidebar-section{margin-top:20px}
+.sidebar-section>small{display:block;margin:0 9px 8px}
+.sidebar-workspace,.sidebar-group{background:#192d44;border:1px solid #354b62;border-radius:10px;padding:7px}
+.sidebar-workspace>small{margin-top:4px}
+.sidebar-group+.sidebar-group{margin-top:8px}
+.sidebar-group-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:2px 5px 6px;color:#d6e2ef;font-size:12px;font-weight:650}
+.sidebar-count{min-width:20px;text-align:center;padding:1px 5px;border-radius:6px;background:#293e55;color:#d6e2ef;font-variant-numeric:tabular-nums}
+.sidebar-nav a{padding:7px 8px;margin:2px 0;border:1px solid transparent;border-radius:7px}
+.sidebar-group a{background:#1e344c;border-color:#354b62}
+.sidebar-nav a:hover{background:#2b4660;text-decoration:none}
+.sidebar-nav a.active{background:#23445b;border-color:#537d8e;box-shadow:inset 3px 0 #84ebd1}
+.sidebar-case-name{display:block;line-height:1.35}
+.sidebar-case-meta{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;margin-top:5px;color:#bdcde0;font-size:11px;font-weight:500}
+.sidebar-case-id{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.sidebar-status{border-radius:4px;padding:1px 5px;background:#30465f;color:#e2eaf4}
+.sidebar-status[data-stage="Under review"]{background:#294a6b;color:#c8e4ff}
+.sidebar-status[data-stage="Action needed"]{background:#624621;color:#ffe4ac}
+.sidebar-status[data-stage="Decision made"]{background:#235148;color:#b9f1dc}
 .sidebar-nav .sidebar-empty{display:block;border:0;margin:3px 0;padding:0 11px}
 @media(max-width:740px){
 .workspace-sidebar>header{margin-bottom:0}
@@ -118,4 +127,5 @@ fieldset{padding:0;border:none;margin:0}
 .sidebar-section+.sidebar-section{margin-top:10px}
 .sidebar-links{display:flex;gap:6px;overflow-x:auto}
 .sidebar-links a{flex:0 0 auto;min-width:0;max-width:240px}
+.sidebar-group a{width: min(240px, 100%)}
 }
