@@ -305,6 +305,8 @@ Reviewers randomly sample files to reconstruct available information and decisio
 
 **Agreed stack.** Next.js with TypeScript and Tailwind, Python FastAPI with pytest, and Supabase Postgres and private storage. Use a managed public link. Render and Supabase Pro are the proposed review configuration. No purchase or deployment is authorized by this plan.
 
+The project owner implements backend changes with file-by-file guidance from Codex. Codex handles frontend changes, documentation and commit preparation.
+
 The project owner requires small runnable increments on `main`. Each increment includes tests, a backend walkthrough and reproducible verification steps. The owner runs it and confirms before the next increment begins. Follow the [project workflow](AGENTS.md) for documentation, commit limits and diagram maintenance.
 
 ### Submission checklist

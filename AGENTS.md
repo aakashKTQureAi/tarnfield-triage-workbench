@@ -8,6 +8,12 @@
 - Check Git status before and after work. Stage only intended paths, preserve unrelated user changes and leave the branch clean of your own uncommitted work. Push only when requested.
 - Use only the configured Git author. Never add co-author attribution or Co-authored-by trailers to commits. Before pushing, check outgoing commits for co-author trailers and flag any found without rewriting history.
 
+## Who makes changes
+
+- Codex owns frontend changes, function and file documentation, the PRD, specs, diagrams, supporting project files and focused local commits with descriptive messages.
+- The project owner writes backend code and corrections, including functional changes to APIs, business logic, database behavior and backend tests. Before the owner edits, identify the files and functions, explain the change, and provide exact edits, tests, commands and expected results. Review the owner's diff and run verification when asked. Apply backend code changes only when the owner explicitly delegates them for that task.
+- Codex may add descriptions to backend files and functions without changing behavior. Commit the owner's completed changes when handed back for review and commit. Preserve unrelated work.
+
 ## Small, runnable steps
 
 - Build the smallest useful behavior first. Keep each step independently runnable and easy to review. A step may take several small commits.
