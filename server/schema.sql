@@ -32,3 +32,5 @@ create table if not exists examples(
 create table if not exists samples(
  id bigserial primary key, author text, choices text[], result jsonb, created timestamptz default now());
 create table if not exists counters(id text primary key, amount int default 0);
+create table if not exists evaluation_holdouts(
+ cid text primary key references cases, actor text references people, created timestamptz default now());

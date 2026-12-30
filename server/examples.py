@@ -32,5 +32,15 @@ def moderate(db:DB,user:Row,f:Row) -> None:
     """@main Save admin approval and category edits for one example. Preserve capture and immutable evidence."""
     require(user["role"]=="Admin" and f["status"] in ("Approved","Excluded","Unreviewed"))
     tags=[item.strip() for item in f["tags"].split(",") if item.strip()]
+    if f.get("holdout"):
+        db.execute("lock table examples in share row exclusive mode")
+        example=db.execute("select cid from examples where id=%s",(f["example"],)).fetchone()
+        require(example and example["cid"],"Choose a case-linked example",422)
+        cid=example["cid"]
+        used=db.execute("""select 1 from samples s join examples e on e.id=any(s.choices)
+                           where s.result->>'mode'='train' and e.cid=%s limit 1""",(cid,)).fetchone()
+        require(not used,"This case was already selected for training.",409)
+        db.execute("insert into evaluation_holdouts(cid,actor) values(%s,%s) on conflict do nothing",(cid,user["email"]))
     db.execute("update examples set status=%s,tags=%s where id=%s",(f["status"],tags,f["example"]))
-    event(db,user,"Example reviewed",{"example":f["example"],"status":f["status"],"tags":tags})
+    event(db,user,"Example reviewed",{"example":f["example"],"status":f["status"],"tags":tags,
+                                      "holdout":bool(f.get("holdout"))})

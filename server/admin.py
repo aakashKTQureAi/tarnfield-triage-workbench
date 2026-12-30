@@ -11,7 +11,7 @@ def admin(request:Request,db:DB,user:Row,q:Row) -> Response:
     staff=db.execute("select * from people where role!='Broker' order by name").fetchall()
     examples=filtered(db,q) if dataset else []
     runs=db.execute("select * from samples order by id desc limit 10").fetchall()
-    categories={"Contested","Override","No recommendation","Historical"}
+    categories={"Contested","Override","No recommendation","Historical","Staff draft edits"}
     for r in db.execute("select tags from examples"):
         categories.update(r["tags"])
     jobs=db.execute("select cid,kind,status,attempts,receipt from jobs order by due desc limit 20").fetchall()
