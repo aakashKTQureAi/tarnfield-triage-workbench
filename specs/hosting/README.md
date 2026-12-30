@@ -14,11 +14,18 @@ Plan for one calendar month from submission, subject to confirmation of dates. M
 
 Proposed monthly baseline in USD before tax, messaging, extra compute or overages.
 
-- [Render](https://render.com/hosting/web-apps) static Next.js export and always-on FastAPI service at $7. Validate static export and memory under load.
-- [Supabase Pro](https://supabase.com/pricing) from $25 for Postgres and private uploads. Avoid inactivity pauses.
+- Host the current FastAPI app, including its server-rendered UI, on one always-on [Render web service](https://render.com/docs/deploy-fastapi). Configure the existing health endpoint and validate memory under load.
+- Use a separate [Supabase Postgres database](https://supabase.com/docs/guides/database/connecting-to-postgres) for the reviewer environment. The current app stores private document versions in Postgres. Use test data only.
 - Start with a proposed $5 AI allowance. Use [Gemma via OpenRouter pay-as-you-go](../ai-provider/README.md#provider-and-cost-decisions). Keep the key server-side. Track usage, limit per account, reserve estimated maximum cost before calls and alert before exhaustion. Require approval for increases. Preserve drafts and report an unavailable assessment if blocked.
 
-The $37 estimate assumes one billing month and adequate quotas. Check billing dates, credentials and remaining AI capacity before submission and regularly during review. Additional billing periods may apply. No automatic cancellation or purchase is scheduled.
+The earlier $37 planning estimate excluded messaging, extra compute and additional billing periods. Confirm current pricing and spending limits before provisioning. Use an always-on paid web service if retaining SMTP. Free Render services can sleep and block SMTP ports. [Render free service limits](https://render.com/docs/free).
+
+## Hosted release prerequisites
+
+- Publish a tested release commit. Reconcile local feature commits and the OpenRouter integration before running GitHub CI and using the Render deployment hook.
+- Configure the HTTPS origin, dedicated test database, initial admin and intended reviewer roles. Use the [reviewer access gate](../reviewer-access/README.md) before sign-in. Verify hosted sign-in using the chosen SMTP and SMS providers and keep deployment secrets in the hosting dashboard.
+- Use a separate capped OpenRouter key and app-level call limits. Decide whether broker alerts and policy handoff use demo simulators or verified test providers. The local simulations are tied to local mode today and need a hosted demo path if selected.
+- Verify the exact hosted build from a separate device, then monitor readiness, provider quotas and reviewer access for one month.
 
 ## Acceptance criteria
 

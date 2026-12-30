@@ -30,6 +30,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Broker clarification reminders](specs/broker-reminders/README.md)
 - [Case archiving](specs/case-archiving/README.md)
 - [Case analytics dashboard](specs/case-analytics/README.md)
+- [Reviewer access gate](specs/reviewer-access/README.md)
 - [Broker outcome release](specs/broker-outcome/README.md)
 - [Broker case status](specs/broker-status/README.md)
 - [Round-robin assignment](specs/assignment/README.md)
@@ -361,6 +362,10 @@ Underwriting assistants and underwriters can see case analytics for their author
 The project owner implements backend changes with file-by-file guidance from Codex. Codex handles frontend changes, automated tests across the stack, documentation and commit preparation.
 
 The project owner requires small runnable increments on `main`. Each increment includes tests, a backend walkthrough and reproducible verification steps. The owner runs it and confirms before the next increment begins. Follow the [project workflow](AGENTS.md) for documentation, commit limits and diagram maintenance.
+
+### Reviewer access before sign-in
+
+The project owner wants reviewers to enter an emailed access code before the hosted sign-in screen. The [proposed access gate](specs/reviewer-access/README.md) applies server-side before protected routes and does not grant a role. The existing role sign-in and paid usage limits apply independently. Individual revocable codes are preferred. Implementation and hosted verification are pending.
 
 ### Submission checklist
 
