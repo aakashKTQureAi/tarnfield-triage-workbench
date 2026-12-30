@@ -14,6 +14,8 @@ Keep each example linked to its [audit record](../audit/README.md). Retain the o
 
 Also capture submitted [staff draft changes](../staff-form-drafts/README.md) as a separate reason, even when model advice is upheld. Preserve original and submitted field values and whether each change was an addition, edit or removal. Assistant examples can be reviewed for assistant tasks without a final underwriting decision. A human decision remains required for a decision example. Review and approve examples for the appropriate task before selection. Keep test holdouts separate from training selections.
 
+Released decisions without an example enter the dataset as unreviewed. Approved examples can qualify for [similar-case advisory review](../precedent-review/README.md). Evaluation holdouts are excluded from case matching.
+
 ## Review and training
 
 An [authorized admin or explicitly permitted stakeholder](../access/README.md) reviews individual examples. Keep unreviewed, selected and excluded examples distinct. Exclusion leaves audit history intact. Reviewers may decline training entirely. An explicit training action uses only the selected examples for that run. Record the selection and initiating reviewer. An empty selection cannot fall back to all cases.

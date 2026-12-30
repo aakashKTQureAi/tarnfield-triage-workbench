@@ -41,6 +41,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Reusable case labels](specs/case-labels/README.md)
 - [AI flags for assistant review](specs/assistant-flags/README.md)
 - [AI review routing](specs/review-routing/README.md)
+- [Similar-case advisory review](specs/precedent-review/README.md)
 - [Document readability before submission](specs/document-readability/README.md)
 - [Agent-led broker clarification](specs/agent-follow-up/README.md)
 - [AI provider, costs and exact prompts](specs/ai-provider/README.md)
@@ -174,9 +175,9 @@ The project owner chose two separate internal model signals, each on a 0–1 sca
 
 **Case panel visibility.** Underwriting assistants, the assigned underwriter and authorized higher-level reviewers must see both signals together throughout escalation. Show unavailable fit explicitly, distinct from a valid zero. Keep both signals out of broker views and alerts.
 
-**Proposed [review order](specs/review-routing/README.md), pending confirmation.** For cases without a review flag, check evidence first. If material evidence is insufficient, send the case to an assistant before human underwriting. When assessment is impossible, mark fit unavailable. Missing evidence never counts as negative fit. The evidence cutoff remains open.
+**Confirmed [review order](specs/review-routing/README.md).** With a valid AI assessment, direct underwriting requires evidence confidence strictly above 0.90, no unresolved flags and an assessable fit. Exactly 0.90 still goes to the assistant. When assessment is impossible, mark fit unavailable. The manual fallback continues to use local checks when AI is unavailable.
 
-With sufficient evidence and no flags, the proposal applies the earlier bands to guideline fit alone.
+For cases meeting the confidence and evidence requirements, apply the fit bands independently.
 
 | Guideline fit | Direction | Review order |
 | --- | --- | --- |
@@ -201,6 +202,10 @@ The [extraction prompt](specs/ai-provider/README.md#extraction-smoke-test) check
 **Proposed for review.** The [property draft](specs/property-guide/README.md) applies the existing assistant workflow to prior fires without repair evidence and material building details or values that remain uncertain after submission. Clarify on the same case. When evidence supports fit, no exception applies and the reviewer has authority, the model may recommend a quote for human review.
 
 **Confirmed by Dana in Q4.** Guide exceptions always require referral. Standard quote authority extends through $10M total insured value, senior authority above $10M through $50M, and higher totals require Chief Underwriting Officer review. Only a human underwriter decides.
+
+### Similar-case advisory review
+
+After the first model assessment, use indexed keyword search to select up to five approved past decisions with matching coverage. Exclude the current case and evaluation holdouts. Use only matching terms and past outcomes as model context. Retain original and revised advice and the selected example references. Skip the second call when there are no matches. The authorized underwriter still records the decision. See the [precedent review spec](specs/precedent-review/README.md).
 
 ### Underwriter decision panel
 
