@@ -1,0 +1,39 @@
+<article id="retrieval-evaluation">
+<h2>Compare case search</h2>
+{% if holdouts %}
+<form class="stack" method="post" action="/">
+<label>Held-out case<select name="holdout_case" required>
+{% for case in holdouts %}<option value="{{case.id}}">{{case.name}} · {{case.coverage}} · {{case.id[-5:]}}</option>{% endfor %}
+</select></label>
+<label>De-identified case description<textarea name="search_query" required maxlength="1000" rows="3"></textarea></label>
+<label class="choice"><input required type="checkbox" name="deidentified">I removed identifying details and the known decision</label>
+<button name="op" value="compare_retrieval" {% if not embedding_enabled %}disabled{% endif %}>Compare keyword and hybrid search</button>
+{% if not embedding_enabled %}<p>Enable embeddings in server settings to run a comparison.</p>{% endif %}
+</form>
+{% else %}<p>Reserve a case for evaluation to start a comparison.</p>{% endif %}
+{% if retrieval_history %}
+<details><summary>Recent comparisons</summary>
+{% for recent in retrieval_history %}<p><a href="/?dataset=1&amp;retrieval={{recent.id}}#retrieval-evaluation">{{recent.created}} · {{recent.case_id[-5:]}}</a></p>{% endfor %}
+</details>{% endif %}
+{% if retrieval %}
+{% set result=retrieval.result %}
+<h3>Comparison for {{result.case[-5:]}}</h3>
+{% if not result.vector_matches %}<p>No indexed vector matches found for this coverage. The hybrid result uses the keyword matches.</p>{% endif %}
+{% if result.candidates %}
+<form class="stack" method="post" action="/">
+<input type="hidden" name="retrieval" value="{{retrieval.id}}">
+{% for match in result.candidates %}
+<label>{{match.alias}} · {{match.description or 'No approved search description'}}
+{% if result.grades %}<span>{{result.grades[match.alias]}}</span>{% else %}
+<select name="{{match.alias}}" required><option value="">Choose relevance</option>
+{% for grade in ('Useful','Partly useful','Misleading') %}<option>{{grade}}</option>{% endfor %}</select>{% endif %}</label>
+{% endfor %}
+{% if not result.grades %}<button name="op" value="grade_retrieval">Save grades and reveal rankings</button>{% endif %}
+</form>
+{% if result.grades %}
+<p>Keyword order: {{result.keywords|join(', ') or 'No matches'}} · {{result.metrics.keywords.useful}} useful · {{result.metrics.keywords.misleading}} misleading</p>
+<p>Hybrid order: {{result.hybrid|join(', ') or 'No matches'}} · {{result.metrics.hybrid.useful}} useful · {{result.metrics.hybrid.misleading}} misleading</p>
+{% endif %}
+{% else %}<p>No eligible cases matched either search.</p>{% endif %}
+{% endif %}
+</article>

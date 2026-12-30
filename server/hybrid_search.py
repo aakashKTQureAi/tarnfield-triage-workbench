@@ -1,5 +1,5 @@
 """Compare indexed keywords with vector similarity in an offline retrieval run."""
-from collections import Counter
+from collections import defaultdict
 from .db import DB,Row
 from .precedents import retrieve
 
@@ -23,7 +23,7 @@ def semantic(db:DB,cid:str,coverage:str,model:str,vector:list[float]) -> list[Ro
 def compare_rankings(db:DB,cid:str,coverage:str,text:str,model:str,vector:list[float]) -> Row:
     """@main Return keyword and fused top-five orders plus a pooled candidate list with stable aliases."""
     ranked=(retrieve(db,cid,coverage,text,20),semantic(db,cid,coverage,model,vector))
-    scores:Counter[str]=Counter()
+    scores:dict[str,float]=defaultdict(float)
     entries:dict[str,Row]={}
     for ranking in ranked:
         for rank,row in enumerate(ranking,1):
