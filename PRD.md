@@ -27,6 +27,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Clarification history](specs/clarification/README.md)
 
 - [Broker notifications](specs/notifications/README.md)
+- [Broker clarification reminders](specs/broker-reminders/README.md)
 - [Broker outcome release](specs/broker-outcome/README.md)
 - [Broker case status](specs/broker-status/README.md)
 - [Round-robin assignment](specs/assignment/README.md)
@@ -271,6 +272,8 @@ The proposed payload includes the case reference, outcome, rationale and applica
 ### Broker notifications
 
 The project owner approved outbound alerts on both email and WhatsApp when the underwriting assistant flags a request for more details. The portal shows **Action needed**. The broker replies on the same case, returning it to **Under review** without reassignment. Neither channel accepts submissions or replies into the workbench. In Version 0, an outstanding warning alone does not send an alert. Planned agent-led contact will extend this workflow as described in the [follow-up spec](specs/agent-follow-up/README.md).
+
+**Broker follow-up reminders.** A clarification request sent by an underwriting assistant or underwriter should be followed up until the broker supplies the requested information. Default to daily reminders as a proposal. Pause while a reply is under review, resume only for outstanding items, and stop on resolution, withdrawal or case closure. Keep the original case and audit trail. Apply the same mechanism to future agent requests. [Reminder behavior and acceptance criteria](specs/broker-reminders/README.md)
 
 The [notification spec](specs/notifications/README.md) proposes a short alert linking to the portal and a consent and preferences step. Real versus simulated delivery and SMS fallback remain open.
 

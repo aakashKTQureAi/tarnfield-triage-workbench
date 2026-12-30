@@ -37,3 +37,5 @@ How should the timeline group repeated exchanges? Export and audit scope selecti
 ## Version 0 status
 
 Integration checks exercised question, reply, reassessment, verification and referral against a single submission ID. See the [backend verification report](../version-zero/README.md).
+
+Follow-up notifications for [outstanding requests](../broker-reminders/README.md) stay on this timeline. Pause once the broker has replied and stop when the request is resolved, withdrawn or the case closes.

@@ -21,3 +21,5 @@ The AI agent should gather documents and required information, tell the broker w
 ## System impact and open decisions
 
 Agent follow-up extends the [existing clarification workflow](../clarification/README.md). The first increment should use the portal and existing scoped notifications. Confirmation remains open on approval for outbound email and WhatsApp, reminder timing and limits, and criteria for escalating to staff.
+
+Agent-issued requests should reuse the same [reminder lifecycle](../broker-reminders/README.md) as staff-issued requests. An unanswered request can be followed up without a new case or duplicate notification.

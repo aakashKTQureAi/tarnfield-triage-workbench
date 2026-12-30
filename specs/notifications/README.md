@@ -38,3 +38,5 @@ Should delivery be simulated or live for the POC? Should SMS be a fallback? How 
 ## Version 0 status
 
 Requests enqueue email and WhatsApp jobs. External delivery requires verified provider configuration. Local receipts are simulated. See the [backend verification report](../version-zero/README.md).
+
+The owner confirmed [follow-up reminders](../broker-reminders/README.md) for outstanding assistant and underwriter requests. Daily is proposed. Version 0 queues the initial alert only.
