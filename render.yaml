@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: tarnfield-reviewer
+    runtime: python
+    plan: starter
+    branch: main
+    autoDeployTrigger: "off"
+    healthCheckPath: /health
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: BASE_URL="${BASE_URL:-$RENDER_EXTERNAL_URL}" exec python -m uvicorn server.main:app --host 0.0.0.0 --port "$PORT" --no-access-log
+    envVars:
+      - key: REVIEWER_DEMO
+        value: "1"
+      - key: REVIEWER_DATABASE_URL
+        sync: false
+      - key: REVIEWER_EMAIL
+        sync: false
+      - key: REVIEWER_PASSWORD_SHA256
+        sync: false
+      - key: REVIEWER_ACCESS_UNTIL
+        sync: false
+      - key: ENABLE_AI
+        value: "1"
+      - key: AI_PROVIDER
+        value: openrouter
+      - key: OPENROUTER_MODEL
+        value: google/gemma-4-26b-a4b-it
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: ENABLE_EMBEDDINGS
+        value: "0"

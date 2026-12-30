@@ -360,6 +360,8 @@ Underwriting assistants and underwriters can see case analytics for their author
 
 **Agreed stack.** Next.js with TypeScript and Tailwind, Python FastAPI with pytest, and Supabase Postgres and private storage. Use a managed public link. Render and Supabase Pro are the proposed review configuration. No purchase or deployment is authorized by this plan.
 
+The reviewer release uses the [current FastAPI deployment and hosting checklist](specs/hosting/README.md#render-release-setup). The Render Blueprint is prepared. Provisioning, secrets, GitHub release and public verification are pending.
+
 The project owner implements backend changes with file-by-file guidance from Codex. Codex handles frontend changes, automated tests across the stack, documentation and commit preparation.
 
 The project owner requires small runnable increments on `main`. Each increment includes tests, a backend walkthrough and reproducible verification steps. The owner runs it and confirms before the next increment begins. Follow the [project workflow](AGENTS.md) for documentation, commit limits and diagram maintenance.
