@@ -156,7 +156,7 @@ Each flag explains the issue, cites the evidence or names what is missing, and s
 
 ### Review routing
 
-The project owner chose two separate internal model signals, each on a 0–1 scale. **Evidence confidence** measures how confident the model is that the material evidence is complete and reliable enough to assess. **Guideline fit** measures how closely the risk matches the underwriting guide. Higher fit is more favorable. It says nothing about certainty. Never average the signals or interpret them as calibrated probabilities. Gemma via OpenRouter is selected for the demo. The current backend still uses its original OpenAI adapter.
+The project owner chose two separate internal model signals, each on a 0–1 scale. **Evidence confidence** measures how confident the model is that the material evidence is complete and reliable enough to assess. **Guideline fit** measures how closely the risk matches the underwriting guide. Higher fit is more favorable. It says nothing about certainty. Never average the signals or interpret them as calibrated probabilities. Gemma via OpenRouter is selected for the demo. The original OpenAI path remains available. The owner’s OpenRouter adapter passed a local synthetic case assessment.
 
 **Case panel visibility.** Underwriting assistants, the assigned underwriter and authorized higher-level reviewers must see both signals together throughout escalation. Show unavailable fit explicitly, distinct from a valid zero. Keep both signals out of broker views and alerts.
 
@@ -178,7 +178,7 @@ Use **Gemma 4 26B A4B through OpenRouter pay-as-you-go** for the hosted demo. It
 
 Prioritize local parsing of spreadsheets and searchable PDFs. Use vision when scans require it. Bound inputs, outputs and calls, track provider usage, and compare models on cost per usable result, evidence accuracy and schema validity. Keep deterministic routing constraints and human underwriting authority.
 
-The [extraction prompt](specs/ai-provider/README.md#extraction-smoke-test) checks a synthetic $3M value and missing claims report. The [corrected assessment prompt](specs/ai-provider/README.md#corrected-case-assessment-prompt) separates confidence from fit, requires evidence-backed flags, and treats incomplete claims history as a warning that allows submission and triggers assistant review. The owner added the corrected prompt in `score()`. Live retest, scan validation and OpenRouter adapter integration remain pending.
+The [extraction prompt](specs/ai-provider/README.md#extraction-smoke-test) checks a synthetic $3M value and missing claims report. The [corrected assessment prompt](specs/ai-provider/README.md#corrected-case-assessment-prompt) separates confidence from fit, requires evidence-backed flags, and treats incomplete claims history as a warning that allows submission and triggers assistant review. The owner added the corrected prompt in `score()`. A live synthetic portal submission verified OpenRouter case assessment and explanation. Provider labeling, test isolation and scan validation remain pending.
 
 ### Property guide for the demo
 

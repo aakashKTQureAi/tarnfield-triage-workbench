@@ -1,6 +1,6 @@
 # AI provider, cost and prompts
 
-**Status** — Gemma 4 26B A4B on OpenRouter selected for the hosted demo. Standalone text tests passed. Backend adapter and scanned-document verification are pending.
+**Status** — Gemma 4 26B A4B on OpenRouter selected for the hosted demo. Standalone text tests passed. The owner’s case-assessment adapter passed a live synthetic submission in an isolated database. Release verification and scanned-document testing remain open.
 
 **Source** — Project owner discussion and live synthetic tests.
 
@@ -85,12 +85,13 @@ The strict schema requires `confidence` from 0 to 1, `fit` from 0 to 1 or null, 
 | Paid Gemma structured extraction | Exact expected result, 154 tokens, $0.000009262 |
 | Paid Gemma triage with the initial prompt | Valid schema, null fit and missing claims history flag, 198 tokens, $0.00002244 |
 | Corrected prompt | The owner added it to `score()`. Live retest pending. The initial test called the claims report mandatory and prompted the correction. |
-| Backend integration, scanned evidence and GLM comparison | Pending |
+| Backend case assessment and explanation | Two successful live calls, $0.000035268549 total. Staff visibility, broker privacy and simulated 429 fallback passed. |
+| Scanned evidence and GLM comparison | Pending |
 
 For the next increment, verify text first through the broker-to-staff workflow, then test a scan. Confirm flags and model reasons stay internal, a provider failure allows manual review, and the model cannot override referral or authority rules.
 
 ## System impact and open decisions
 
-The [editable architecture](../../system.excalidraw) shows Gemma via OpenRouter as the selected demo path. [infer()](../../server/ai.py#L29) still uses the OpenAI Responses API. The owner will change the adapter and credential checks. Verify scan formats, output conformance, provider routing and a dollar ceiling before the hosted review.
+The [editable architecture](../../system.excalidraw) shows Gemma via OpenRouter as the selected demo path. [infer()](../../server/ai.py#L29) still uses the OpenAI Responses API. The owner added an OpenRouter adapter for case assessment and explanation. The existing provider label still says OpenAI when OpenRouter succeeds. Verify scan formats, output conformance, provider routing and a dollar ceiling before the hosted review.
 
-Local verification after the owner updated the prompt. All 32 Python checks and mypy passed.
+Mypy passed. The default regression run selected OpenRouter from the local settings and failed the legacy OpenAI provider test. All 32 tests passed with `AI_PROVIDER=openai` set explicitly. Pin the provider inside the legacy test and add a committed OpenRouter mock test.
