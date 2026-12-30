@@ -1,0 +1,28 @@
+<div class="dataset-review-body">
+<form method="post" action="/" class="dataset-review-form">
+<input type="hidden" name="example" value="{{e.id}}">
+<label>Review status<select name="status">{% for status in ['Approved','Excluded','Unreviewed'] %}<option {{'selected' if e.status==status}}>{{status}}</option>{% endfor %}</select></label>
+<label>Labels<input name="tags" value="{{e.tags|join(', ')}}"></label>
+{% if e.outcome in ('Quote','Decline','Refer') and not e.holdout %}
+<label class="full-field">De-identified search description
+<textarea name="search_description" rows="2" maxlength="1000" placeholder="Operations and material risk facts">{{e.search_description}}</textarea>
+<span class="dataset-help">Omit names, addresses and decision details.</span></label>
+{% if e.status=='Approved' and e.search_description and embedding_states.get(e.id) %}
+<p class="full-field">Search embedding · {{embedding_states[e.id]}}</p>{% endif %}
+{% endif %}
+<div class="dataset-review-actions full-field">
+{% if e.cid and not e.holdout %}<label class="dataset-holdout"><input type="checkbox" name="holdout">Reserve this case for evaluation only</label>{% endif %}
+<button name="op" value="moderate" class="primary">Save review</button>
+</div></form>
+<details class="dataset-source"><summary>Original evidence and rationale</summary>
+{% if e.reason=='Staff draft edits' %}
+<dl>{% for field,change in e.data.review.changes.items() %}
+<dt>{{field|capitalize}} · {{change.kind}}</dt>
+<dd class="keep-lines ai-panel ai-callout">AI draft: {{change.before or 'Blank'}}</dd>
+<dd class="keep-lines">Staff submission: {{change.after or 'Blank'}}</dd>
+{% endfor %}</dl>
+{% else %}<p>{{e.data.review.reason}}</p>{% endif %}
+{% for file in e.data.case.files %}<a href="/evidence/{{file.id}}" target="_blank" rel="noopener">{{file.name}}</a> {% endfor %}
+<details><summary>Recorded fields</summary><pre>{{e.data.review|tojson(indent=2)}}</pre></details>
+</details>
+</div>
