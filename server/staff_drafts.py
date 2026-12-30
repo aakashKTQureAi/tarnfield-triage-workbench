@@ -26,7 +26,7 @@ def prepare_staff_draft(s:Row,actor:str) -> None:
         "Do not invent verified work, send messages, change advice, or suggest prices or terms. "
         "Use this review step: "+("assistant." if s["review_needed"] else "underwriter."),
         inputs,StaffText)
-    if not result:
+    if not result or not all(isinstance(result.get(k),str) for k in ('finding','question','rationale')):
         return
     text={k:result[k].strip()[:2000] for k in ("finding","question","rationale")}
     if s["review_needed"]:

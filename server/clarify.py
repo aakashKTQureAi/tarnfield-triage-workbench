@@ -4,6 +4,7 @@ from .roles import alert
 from .assessment import assess
 from .advice import advise
 from .staff_drafts import prepare_staff_draft
+from .staff_feedback import capture_staff_changes
 from .documents import attach
 from psycopg.types.json import Jsonb
 
@@ -27,6 +28,7 @@ def clarify(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
         save(db,user,row,"Reassessment")
         return
     require(user["role"]=="Assistant" and s["stage"]=="Under review" and s["review_needed"])
+    capture_staff_changes(db,user,row,f)
     if op=="ask":
         s["stage"]="Action needed"
         s["dialog"].append({"kind":"Question","note":f["note"]})

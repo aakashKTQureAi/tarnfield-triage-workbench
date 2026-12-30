@@ -6,6 +6,7 @@ from .records import save
 from .roles import alert
 from .examples import capture
 from .staff_drafts import prepare_staff_draft
+from .staff_feedback import capture_staff_changes
 
 def decide(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
     """@main Enforce authority on a scoped locked case. Append one immutable review and route it without releasing it."""
@@ -34,6 +35,7 @@ def decide(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
         for field in ("premium","limits","deductible"):
             if terms[field][:1].isdigit():
                 terms[field]="$"+terms[field]
+    capture_staff_changes(db,user,row,f)
     attach(db,user,row,files)
     review={"actor":user["email"],"tier":user["role"],"time":datetime.now(timezone.utc).isoformat(),
             "choice":choice,"reason":f["reason"],"terms":terms,"advice":s["advice"],"evidence":f.get("source",""),
