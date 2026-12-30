@@ -3,6 +3,8 @@
 <form class="stack" action="/" method="post" enctype="multipart/form-data">
 <label>Authorized case documents<input type="file" required multiple name="files"></label>
 <label>Business operations<input name="operations" required></label>
+<label>Coverage for case matching<select name="coverage"><option value="">Unspecified</option>
+{% for coverage in ('Property','General liability','Both') %}<option>{{coverage}}</option>{% endfor %}</select></label>
 <label>Historical outcome<select name="outcome"><option>Quote</option><option>Decline</option><option>Refer</option></select></label>
 <label>Original model advice<select name="prior"><option>Unknown</option><option>Quote</option><option>Decline</option><option>Refer</option></select></label>
 <label>Decision rationale<textarea required name="reason"></textarea></label>

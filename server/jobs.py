@@ -5,6 +5,7 @@ from .db import DB,LOCAL,Row,require
 from .messages import mail,mobile
 from .records import save
 from .roles import alert
+from .examples import capture_released
 
 def broker_message(case:Row) -> str:
     """@helper Format the latest approved quote or decline for preview and delivery. Return broker-visible text."""
@@ -25,6 +26,7 @@ def release(db:DB,user:Row,row:Row) -> None:
     decision=s["reviews"][-1]
     require(user["email"]==decision["actor"] and user["role"]==decision["tier"])
     s["sent"]=broker_message(s)
+    capture_released(db,row,decision)
     payload={"case":row["id"],"outcome":decision["choice"],"reason":decision["reason"],"terms":decision["terms"]}
     db.execute("insert into jobs(id,kind,cid,payload) values(%s,'policy',%s,%s)",(row["id"],row["id"],Jsonb(payload)))
     alert(db,row,row["broker"],"Your submission outcome is available")

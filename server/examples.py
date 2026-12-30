@@ -44,3 +44,12 @@ def moderate(db:DB,user:Row,f:Row) -> None:
     db.execute("update examples set status=%s,tags=%s where id=%s",(f["status"],tags,f["example"]))
     event(db,user,"Example reviewed",{"example":f["example"],"status":f["status"],"tags":tags,
                                       "holdout":bool(f.get("holdout"))})
+
+
+def capture_released(db:DB,row:Row,decision:Row) -> None:
+    """@helper Add an unreviewed example for a released decision unless its review is already in the dataset."""
+    s=row["body"]
+    db.execute("""insert into examples(id,cid,reason,outcome,data,tags)
+        select %s,%s,'Released decision',%s,%s,%s
+        where not exists (select 1 from examples where cid=%s and data->'review'->>'time'=%s)""",
+        (uid(),row["id"],decision["choice"],Jsonb({"review":decision,"case":s}),s["labels"],row["id"],decision["time"]))
