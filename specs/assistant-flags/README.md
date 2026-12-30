@@ -14,7 +14,7 @@ Underwriting assistants need to see what requires investigation, where the issue
 
 Check submitted cases for all five categories below. Show each issue in the internal single-case panel with a reason, a source reference or explicit evidence gap, and a suggested verification step or broker question. Surface all applicable flags together. Preserve the assigned underwriter’s immediate access to [submission warnings](../broker-template/README.md).
 
-A flag requires assistant review even when the proposed [fit bands](../review-routing/README.md) would otherwise bypass it. Do not infer low fit from a gap. Neither a flag nor a suggestion sends a message. Only an assistant request triggers [alerts](../notifications/README.md) and Action needed. The broker replies on the existing case. Human underwriting, authority limits and mandatory referrals remain in force.
+A flag requires assistant review even when the proposed [fit bands](../review-routing/README.md) would otherwise bypass it. Do not infer low fit from a gap. Neither a flag nor a suggestion sends a message. In Version 0, only an assistant request triggers [alerts](../notifications/README.md) and Action needed. The broker replies on the existing case. Human underwriting, authority limits and mandatory referrals remain in force.
 
 ## Shared case permissions
 

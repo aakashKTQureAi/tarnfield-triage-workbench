@@ -8,7 +8,7 @@ Brokers need to know when staff require more information and where to respond wi
 
 ## Agreed behavior
 
-At [final submission](../broker-template/README.md), reuse the broker’s [verified profile](../broker-authentication/README.md) email and mobile. Confirm a WhatsApp number including country code. Mobile verification does not establish WhatsApp availability or consent. When an underwriting assistant flags a request for details, set [Action needed](../broker-status/README.md) and alert that case’s broker by both email and WhatsApp. A warning alone does not trigger a request.
+At [final submission](../broker-template/README.md), reuse the broker’s [verified profile](../broker-authentication/README.md) email and mobile. Confirm a WhatsApp number including country code. Mobile verification does not establish WhatsApp availability or consent. When an underwriting assistant flags a request for details, set [Action needed](../broker-status/README.md) and alert that case’s broker by both email and WhatsApp. In Version 0, a warning alone does not send a request. See the planned [agent-led follow-up](../agent-follow-up/README.md) for routine post-submission requests.
 
 Both channels are outbound only. The broker reads the question and replies in the portal on the same case. Restore Under review and preserve the owner, original evidence and reply. No extra rotation turn is consumed. The [retired email intake](../simulated-email/README.md) remains out of scope.
 

@@ -38,6 +38,8 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Reusable case labels](specs/case-labels/README.md)
 - [AI flags for assistant review](specs/assistant-flags/README.md)
 - [AI review routing](specs/review-routing/README.md)
+- [Document readability before submission](specs/document-readability/README.md)
+- [Agent-led broker clarification](specs/agent-follow-up/README.md)
 - [AI provider, costs and exact prompts](specs/ai-provider/README.md)
 - [Underwriter decision panel](specs/decision-panel/README.md)
 - [Property guide for the demo](specs/property-guide/README.md) (draft)
@@ -154,7 +156,13 @@ The project owner approved five [assistant review flags](specs/assistant-flags/R
 
 Each flag explains the issue, cites the evidence or names what is missing, and suggests a verification step or broker question. A flag alone does not contact the broker, change assignment or decide the case. Portal blockers still apply before submission. Claims warnings allow submission and then trigger assistant review.
 
-**Document scope.** Focus this increment on PDFs and PNG or JPEG images. Parse searchable PDFs locally and send eligible image scans to Gemma. Scanned PDFs that cannot be read locally use manual review in the OpenRouter path. Defer Word support. Excel remains available for broker schedules. [Intake formats](specs/intake/README.md#document-formats)
+**Document scope.** Focus this increment on PDFs and PNG or JPEG images. Parse searchable PDFs locally and send eligible image scans to Gemma. Scanned PDFs that cannot be read locally receive a broker-visible replacement warning before submission. Defer Word support. Excel remains available for broker schedules. [Intake formats](specs/intake/README.md#document-formats)
+
+### Document readability and agent follow-up
+
+During upload, flag unclear files with their names and ask the broker for clearer copies before submitting. Readability is a warning. Brokers can still submit, and the assistant can access all attachments of the flagged case and may ask for a replacement. Version 0 shows the warning after Save draft and check files. Checking on file selection and detecting partly unreadable PDFs are pending. [Readability spec](specs/document-readability/README.md)
+
+The owner wants the AI agent to gather evidence, identify missing details and handle routine broker follow-ups, with assistant requests available for exceptions. Keep follow-up on the original case and preserve human underwriting authority. Agent-led contact is planned. Version 0 still sends requests through the assistant action. [Agent follow-up spec](specs/agent-follow-up/README.md)
 
 ### Review routing
 
@@ -262,7 +270,7 @@ The proposed payload includes the case reference, outcome, rationale and applica
 
 ### Broker notifications
 
-The project owner approved outbound alerts on both email and WhatsApp when the underwriting assistant flags a request for more details. The portal shows **Action needed**. The broker replies on the same case, returning it to **Under review** without reassignment. Neither channel accepts submissions or replies into the workbench. An outstanding warning alone does not trigger contact.
+The project owner approved outbound alerts on both email and WhatsApp when the underwriting assistant flags a request for more details. The portal shows **Action needed**. The broker replies on the same case, returning it to **Under review** without reassignment. Neither channel accepts submissions or replies into the workbench. In Version 0, an outstanding warning alone does not send an alert. Planned agent-led contact will extend this workflow as described in the [follow-up spec](specs/agent-follow-up/README.md).
 
 The [notification spec](specs/notifications/README.md) proposes a short alert linking to the portal and a consent and preferences step. Real versus simulated delivery and SMS fallback remain open.
 

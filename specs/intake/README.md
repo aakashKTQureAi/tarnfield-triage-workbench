@@ -12,7 +12,7 @@ In the portal, a broker can [upload, correct and recheck a draft](../broker-uplo
 
 Under the [provisional MVP decision](../../PRD.md#provisional-mvp-decision), one panel shows one submission at a time. Agents prepare every file. Any [AI review flag](../assistant-flags/README.md) requires assistant review after submission. For unflagged cases, the [proposed routing](../review-routing/README.md) adds assistant review for material evidence gaps or middle-band guideline fit. Human underwriters retain the decision to quote, decline or refer.
 
-Agents prepare an application and broker schedule for review. Flag [building value conflicts](../building-value-conflicts/README.md) side by side with both sources so the underwriting assistant can request clarification on flagged cases. Check the requested claims period and issue date. Only an assistant flagging a request for details triggers [broker alerts](../notifications/README.md).
+Agents prepare an application and broker schedule for review. Flag [building value conflicts](../building-value-conflicts/README.md) side by side with both sources so the underwriting assistant can request clarification on flagged cases. Check the requested claims period and issue date. Version 0 sends [broker alerts](../notifications/README.md) when the assistant requests details. [Agent-led follow-up](../agent-follow-up/README.md) is planned.
 
 ## Acceptance criteria
 
@@ -42,4 +42,4 @@ Evidence details show extracted findings and source references first. The raw te
 
 ## Document formats
 
-The project owner chose PDF and PNG or JPEG images for the current document increment. Searchable PDFs are read locally. Unreadable scanned PDFs remain attached for manual review on the OpenRouter path. Eligible PNG and JPEG scans can be sent to Gemma. Word formats are deferred. Existing Excel broker schedules remain supported.
+The project owner chose PDF and PNG or JPEG images for the current document increment. Searchable PDFs are read locally. Unreadable scanned PDFs receive a [pre-submission replacement warning](../document-readability/README.md) and remain attached if the broker submits. Eligible PNG and JPEG scans can be sent to Gemma. Word formats are deferred. Existing Excel broker schedules remain supported.
