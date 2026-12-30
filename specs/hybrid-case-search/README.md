@@ -25,7 +25,8 @@ Use the existing OpenRouter key and opt in with `ENABLE_EMBEDDINGS=1`. Override 
 
 - Run both searches automatically when the configured embedding model has eligible vectors for the submission’s coverage. Live embedding sends up to 1,000 characters from the business operations field. Approved historical descriptions are entered separately and de-identified by the reviewer.
 - Merge the two ranked sets and pass at most five cases to the existing second advisory call. The model selects relevant candidates and uses current evidence to reconsider its advice. Invalid selections or no useful cases preserve the baseline. Record which strategy ran and which examples were shortlisted and retained.
-- If embeddings are disabled, the provider call fails, or no vectors match, use the existing keyword search. There is no added relevance-only model call or administrator mode switch. Routing and the final human decision are independent.
+- In **Training examples → Live precedent search**, System Admin can choose **Use keywords only** or **Allow hybrid search**. The saved policy applies to subsequent live searches and records the acting admin in the audit log. Keyword-only mode makes no live embedding request and skips vector lookup. Background indexing and offline comparisons continue if embeddings are configured.
+- Automatic hybrid is the default. If embeddings are disabled, the provider call fails, or no vectors match, use keyword search. Routing and the final human decision are independent.
 
 ## Evaluation
 
@@ -36,4 +37,4 @@ Use the existing OpenRouter key and opt in with `ENABLE_EMBEDDINGS=1`. Override 
 
 ## Verification and system impact
 
-Provider tests cover model defaults and overrides, API parameters, normalization, malformed vectors and the daily call cap. Integration tests cover retries, description changes and immediate exclusion, model and coverage isolation, semantic matches without keyword overlap, authorization and blind grading. Live tests cover automatic fusion, provider fallback, rejection of unsuitable precedents and preservation of the baseline for empty or invalid model selections. A bounded synthetic request validated the current default OpenRouter model. See the [editable system diagram](../../system.excalidraw). Retrieval quality on a representative batch of insurer-approved cases remains unmeasured.
+Provider tests cover model defaults and overrides, API parameters, normalization, malformed vectors and the daily call cap. Integration tests cover retries, description changes and immediate exclusion, model and coverage isolation, semantic matches without keyword overlap, authorization and blind grading. Live tests cover automatic fusion, provider fallback, rejection of unsuitable precedents and preservation of the baseline for empty or invalid model selections. Admin tests cover authorization, a persisted setting, and zero vector calls while keyword-only mode is active. A bounded synthetic request validated the current default OpenRouter model. See the [editable system diagram](../../system.excalidraw). Retrieval quality on a representative batch of insurer-approved cases remains unmeasured.
