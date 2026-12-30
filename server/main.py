@@ -9,6 +9,7 @@ from .worker import worker
 from .embedding_queue import embedding_worker
 from .reviewer_session import current_user,get_reviewer_access
 from .reviewer_credentials import reviewer_config
+from .reviewer_cases import seed_reviewer_cases
 from .views import workspace,page
 from .download import document
 
@@ -20,6 +21,7 @@ async def lifespan(app:FastAPI) -> AsyncIterator[None]:
     if reviewer_mode():
         reviewer_config()
     initialize()
+    seed_reviewer_cases()
     tasks=[asyncio.create_task(worker()),asyncio.create_task(embedding_worker())]
     try:
         yield
