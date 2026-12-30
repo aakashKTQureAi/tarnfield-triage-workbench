@@ -57,3 +57,7 @@ create index if not exists pending_precedent_embeddings
  on precedent_embeddings(model,due) where vector is null;
 create table if not exists embedding_reconciliation(
  model text primary key, next_due timestamptz not null);
+
+create table if not exists precedent_search_settings(
+ singleton boolean primary key default true check(singleton), model text not null default '');
+insert into precedent_search_settings(singleton) values(true) on conflict do nothing;

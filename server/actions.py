@@ -8,6 +8,7 @@ from .examples import add_label,moderate
 from .training import run
 from .jobs import release
 from .retrieval_eval import evaluate_retrieval,grade_retrieval
+from .precedent_settings import change_search
 
 def action(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],selected:list[str]) -> str:
     """@main Dispatch a validated session form inside its transaction. Return the destination after enforcing access."""
@@ -18,6 +19,8 @@ def action(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],selected:list[str])
     if op in ("invite","staff"):
         staff_change(db,user,f)
         return "/"
+    if op=="change_precedent_search":
+        return change_search(db,user,f)
     if op=="compare_retrieval":
         return evaluate_retrieval(db,user,f)
     if op=="grade_retrieval":
