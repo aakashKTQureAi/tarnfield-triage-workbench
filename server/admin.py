@@ -4,6 +4,7 @@ from .db import DB,Row,require
 from .training import filtered
 from .analytics import summarize
 from .embedding_provider import configured_model
+from .live_retrieval_settings import hybrid_disabled
 
 def admin(request:Request,db:DB,user:Row,q:Row) -> Response:
     """@helper Load staff, policy delivery and optional dataset information for a verified administrator."""
@@ -38,4 +39,5 @@ def admin(request:Request,db:DB,user:Row,q:Row) -> Response:
     jobs=db.execute("select cid,kind,status,attempts,receipt from jobs order by due desc limit 20").fetchall()
     return page(request,"admin",u=user,staff=staff,dataset=dataset,examples=examples,
                 runs=runs,categories=sorted(categories),q=q,jobs=jobs,alerts=[],holdouts=holdouts,
-                retrieval_history=history,retrieval=retrieval,embedding_enabled=bool(model),embedding_states=embedding_states)
+                retrieval_history=history,retrieval=retrieval,embedding_enabled=bool(model),embedding_states=embedding_states,
+                live_hybrid_disabled=hybrid_disabled(db) if dataset else False)

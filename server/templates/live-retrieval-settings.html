@@ -1,0 +1,15 @@
+<article id="live-retrieval-settings">
+<h2>Live precedent search</h2>
+{% if live_hybrid_disabled %}
+<p><b>Keyword only.</b> New case reviews skip embedding requests and vector search.</p>
+{% elif embedding_enabled %}
+<p><b>Automatic hybrid.</b> Combine keyword and vector results when eligible embeddings are available.</p>
+{% else %}
+<p><b>Automatic hybrid.</b> Keyword search is active while embeddings are disabled in server settings.</p>
+{% endif %}
+<form method="post" action="/" class="release-actions">
+<input type="hidden" name="search_mode" value="{{'automatic' if live_hybrid_disabled else 'keyword'}}">
+<button name="op" value="change_live_retrieval">{{'Allow hybrid search' if live_hybrid_disabled else 'Use keywords only'}}</button>
+</form>
+<p>This setting applies to new live searches. Background indexing and offline comparisons can still run.</p>
+</article>
