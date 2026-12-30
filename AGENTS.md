@@ -11,7 +11,8 @@
 ## Who makes changes
 
 - Codex owns frontend changes, function and file documentation, the PRD, specs, diagrams, supporting project files and focused local commits with descriptive messages.
-- The project owner writes backend code and corrections, including functional changes to APIs, business logic, database behavior and backend tests. Before the owner edits, identify the files and functions, explain the change, and provide exact edits, tests, commands and expected results. Review the owner's diff and run verification when asked. Apply backend code changes only when the owner explicitly delegates them for that task.
+- The project owner writes backend code and corrections, including functional changes to APIs, business logic and database behavior. Before the owner edits, identify the files and functions, explain the change, and provide exact edits, commands and expected results. Review the owner's diff and run verification when asked. Apply backend code changes only when the owner explicitly delegates them for that task.
+- Codex owns automated tests, including backend, frontend, integration and end-to-end tests. Write, maintain and run tests and fixtures, and report any backend defects with exact correction steps.
 - Codex may add descriptions to backend files and functions without changing behavior. Commit the owner's completed changes when handed back for review and commit. Preserve unrelated work.
 
 ## Small, runnable steps

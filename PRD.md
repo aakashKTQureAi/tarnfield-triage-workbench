@@ -178,7 +178,7 @@ Use **Gemma 4 26B A4B through OpenRouter pay-as-you-go** for the hosted demo. It
 
 Prioritize local parsing of spreadsheets and searchable PDFs. Use vision when scans require it. Bound inputs, outputs and calls, track provider usage, and compare models on cost per usable result, evidence accuracy and schema validity. Keep deterministic routing constraints and human underwriting authority.
 
-The [extraction prompt](specs/ai-provider/README.md#extraction-smoke-test) checks a synthetic $3M value and missing claims report. The [corrected assessment prompt](specs/ai-provider/README.md#corrected-case-assessment-prompt) separates confidence from fit, requires evidence-backed flags, and treats incomplete claims history as a warning that allows submission and triggers assistant review. The owner added the corrected prompt in `score()`. A live synthetic portal submission verified OpenRouter case assessment and explanation. Provider labeling, test isolation and scan validation remain pending.
+The [extraction prompt](specs/ai-provider/README.md#extraction-smoke-test) checks a synthetic $3M value and missing claims report. The [corrected assessment prompt](specs/ai-provider/README.md#corrected-case-assessment-prompt) separates confidence from fit, requires evidence-backed flags, and treats incomplete claims history as a warning that allows submission and triggers assistant review. The owner added the corrected prompt in `score()`. A live synthetic portal submission verified OpenRouter case assessment and explanation. Provider labeling and scan validation remain pending. The local regression suite covers both providers with mocks.
 
 ### Property guide for the demo
 
@@ -314,7 +314,7 @@ Reviewers randomly sample files to reconstruct available information and decisio
 
 **Agreed stack.** Next.js with TypeScript and Tailwind, Python FastAPI with pytest, and Supabase Postgres and private storage. Use a managed public link. Render and Supabase Pro are the proposed review configuration. No purchase or deployment is authorized by this plan.
 
-The project owner implements backend changes with file-by-file guidance from Codex. Codex handles frontend changes, documentation and commit preparation.
+The project owner implements backend changes with file-by-file guidance from Codex. Codex handles frontend changes, automated tests across the stack, documentation and commit preparation.
 
 The project owner requires small runnable increments on `main`. Each increment includes tests, a backend walkthrough and reproducible verification steps. The owner runs it and confirms before the next increment begins. Follow the [project workflow](AGENTS.md) for documentation, commit limits and diagram maintenance.
 

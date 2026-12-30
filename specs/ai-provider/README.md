@@ -94,4 +94,4 @@ For the next increment, verify text first through the broker-to-staff workflow, 
 
 The [editable architecture](../../system.excalidraw) shows Gemma via OpenRouter as the selected demo path. [infer()](../../server/ai.py#L29) still uses the OpenAI Responses API. The owner added an OpenRouter adapter for case assessment and explanation. The existing provider label still says OpenAI when OpenRouter succeeds. Verify scan formats, output conformance, provider routing and a dollar ceiling before the hosted review.
 
-Mypy passed. The default regression run selected OpenRouter from the local settings and failed the legacy OpenAI provider test. All 32 tests passed with `AI_PROVIDER=openai` set explicitly. Pin the provider inside the legacy test and add a committed OpenRouter mock test.
+The legacy mock selects OpenAI explicitly. With the local configuration still selecting OpenRouter, mypy and all 36 tests passed. The new OpenRouter mock verifies strict schema requests, a valid structured response, and fallback for rate limits, invalid responses and truncated output.

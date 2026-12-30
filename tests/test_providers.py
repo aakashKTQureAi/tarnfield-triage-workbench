@@ -9,6 +9,7 @@ def test_ai(client,monkeypatch):
     from server.analysis import explain,Signals,score,Explanation
     from server.vision import enrich
     from server.facts import facts
+    monkeypatch.setenv("AI_PROVIDER","openai")
     monkeypatch.setenv("ENABLE_AI","1")
     monkeypatch.setenv("OPENAI_API_KEY","local-test")
     monkeypatch.setenv("AI_MAX_CALLS","100000")
