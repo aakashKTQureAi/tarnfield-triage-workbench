@@ -3,6 +3,7 @@ import json,os
 from pydantic import BaseModel,Field
 from .db import Row
 from .underwriting_guide import guide_context
+from .ai_prompt import configured_prompt
 from .ai import infer, infer_openrouter
 
 
@@ -47,7 +48,7 @@ def score(s:Row,docs:list[Row]) -> Row:
     inputs={k:s.get(k) for k in ["coverage","building","operations","limits","aggregate","exposure","dialog","confirmed"]}
     return generate(
         docs[0]["actor"],
-        """Assess the submission using only the supplied evidence and the Tarnfield demo rules.
+        configured_prompt("""Assess the submission using only the supplied evidence and the Tarnfield demo rules.
 
 Only apply required fields and rules for the requested coverage. Property-only
 cases do not require general liability limits, aggregate or exposure. Liability-only
@@ -67,13 +68,14 @@ that remain. A documented guide exception requires referral.
 Confidence measures evidence completeness and reliability. Fit measures
 guideline alignment separately. Cite the file and page or row when available.
 For missing evidence, state what is missing and suggest the next check.
-Do not invent facts, prices, or exclusions, or make a coverage decision."""+guide_context(s.get("underwriting_guide",{})),
+Do not invent facts, prices, or exclusions, or make a coverage decision."""+guide_context(s.get("underwriting_guide",{})),"assessment",s.get("ai_configuration_version",0)),
         {**inputs, "documents": evidence},
         Signals,
     )
 
 def explain(s:Row,actor:str) -> None:
     """@helper Store separate advisory prose from already fixed advice, reasons and evidence. Never mutate the decision."""
-    result=generate(actor,"Summarize this exact advisory result in two sentences. Use only cited reasons, no new facts.",
+    task="Summarize this exact advisory result in two sentences. Use only cited reasons, no new facts."
+    result=generate(actor,configured_prompt(task,"explanation",s.get("ai_configuration_version",0)),
                     {k:s.get(k) for k in ["advice","reason","warnings","reasons"]},Explanation)
     s["summary"]=result.get("summary","")

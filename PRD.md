@@ -45,6 +45,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [AI flags for assistant review](specs/assistant-flags/README.md)
 - [AI review routing](specs/review-routing/README.md)
 - [Editable insurer underwriting rules](specs/underwriting-guide/README.md)
+- [Admin AI configuration](specs/ai-configuration/README.md)
 - [Similar-case advisory review](specs/precedent-review/README.md)
 - [Hybrid case search evaluation](specs/hybrid-case-search/README.md)
 - [Document readability before submission](specs/document-readability/README.md)
@@ -177,6 +178,11 @@ The owner wants the AI agent to gather evidence, identify missing details and ha
 ### Company underwriting rules
 
 System Admin can publish [company underwriting rules](specs/underwriting-guide/README.md) describing acceptable risks, exclusions, referral conditions, and evidence requirements. New AI verification calls use the latest published version, and case records keep the version used. The insurer guide informs advice while application authority checks and human decisions continue independently.
+
+### AI configuration
+
+System Admin can view the built-in system prompt, publish edits, restore the default, and add, edit or disable reusable written skills for selected AI steps. New AI work uses the published revision and records its identifier. Application checks and human approval remain authoritative. [Admin AI configuration spec](specs/ai-configuration/README.md)
+
 
 ### Review routing
 

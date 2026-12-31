@@ -7,6 +7,7 @@ from .db import DB,Row
 from .precedents import keywords
 from .live_precedents import live_matches
 from .underwriting_guide import guide_context
+from .ai_prompt import configured_prompt
 
 
 class Comparison(BaseModel):
@@ -43,11 +44,11 @@ def compare_precedents(db:DB,row:Row,actor:str) -> None:
     instruction=("First select the numbered cases whose operations and material risk facts are comparable. "
                  "Discard distracting or weak matches. Return an empty selection when none are useful. "
                  "Then reconsider the advisory using only those cases. ") if hybrid else ""
-    result=generate(actor,instruction+"Reconsider the advisory choice using the current evidence and guide assessment. "
+    result=generate(actor,configured_prompt(instruction+"Reconsider the advisory choice using the current evidence and guide assessment. "
         "Past decisions are context only. Explain what the matches add or where they differ. "
         "Change advice only for a reason supported by current evidence. Do not invent terms or pricing. "
         "Keep the original choice when matches add nothing. If evidence is insufficient, abstain."
-        +guide_context(s.get("underwriting_guide",{})),
+        +guide_context(s.get("underwriting_guide",{})),"comparison",s.get("ai_configuration_version",0)),
         {"coverage":coverage,"operations":operations,"case_reasons":s["reasons"],"assistant_finding":s.get("finding"),
          "baseline":baseline,"precedents":precedents},HybridComparison if hybrid else Comparison)
     if not result or not result.get("reason","").strip() or s["level"]==2 and result["choice"]=="Refer":
@@ -61,6 +62,6 @@ def compare_precedents(db:DB,row:Row,actor:str) -> None:
         relevant=[shortlisted[n-1] for n in dict.fromkeys(numbers)]
     applied=result if relevant or not hybrid else baseline
     s["precedent_comparison"]={"baseline":baseline,"revised":applied,"search_mode":search_mode,
-                               "examples":shortlisted,"relevant_examples":relevant}
+                               "examples":shortlisted,"relevant_examples":relevant,"ai_configuration_version":s.get("ai_configuration_version",0)}
     if applied is result:
         s.update(advice=result["choice"],reason=result["reason"].strip(),summary="")

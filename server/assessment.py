@@ -25,6 +25,7 @@ def assess(s:Row,*,allow_ai:bool=True) -> None:
     provider="OpenRouter" if getenv("AI_PROVIDER") == "openrouter" else "OpenAI"
     s["mode"]=f"{provider} + checks" if ai else "Local checks"
     s["confidence"]=ai.get("confidence")
+    s["assessment_ai_configuration_version"]=s.get("ai_configuration_version",0) if ai else None
     s["assessment_guide_version"]=s.get("underwriting_guide",{}).get("id") if ai else None
     fit=ai.get("fit")
     s["reasons"]=ai.get("reasons",[])

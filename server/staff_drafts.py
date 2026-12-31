@@ -6,6 +6,7 @@ from .analysis import generate
 from .db import DB,Row,require,uid
 from .records import save
 from .underwriting_guide import guide_context
+from .ai_prompt import configured_prompt,snapshot_configuration
 
 
 class StaffText(BaseModel):
@@ -21,12 +22,12 @@ def prepare_staff_draft(s:Row,actor:str) -> None:
     document_keys=("id","name","version")
     documents=[{k:d[k] for k in document_keys} for d in s["files"] if not d.get("old")]
     inputs={k:s.get(k) for k in ("coverage","warnings","reasons","advice","reason","finding","dialog")}
-    result=generate(actor,
+    result=generate(actor,configured_prompt(
         "Draft internal finding and one broker question for assistant review, or a rationale for underwriting review. "
         "Use only supplied facts, label gaps, and use empty strings when unsupported. "
         "Do not invent verified work, send messages, change advice, or suggest prices or terms. "
         "Use this review step: "+("assistant." if s["review_needed"] else "underwriter.")
-        +guide_context(s.get("underwriting_guide",{})),
+        +guide_context(s.get("underwriting_guide",{})),"staff",s.get("ai_configuration_version",0)),
         inputs,StaffText)
     if not result or not all(isinstance(result.get(k),str) for k in ('finding','question','rationale')):
         return
@@ -43,7 +44,7 @@ def prepare_staff_draft(s:Row,actor:str) -> None:
     model=(os.getenv("OPENROUTER_MODEL","google/gemma-4-26b-a4b-it") if provider=="openrouter"
            else os.getenv("OPENAI_MODEL","gpt-5.4-mini"))
     s["staff_draft"]={"id":uid(),"fields":fields,"evidence":documents,"provider":provider,
-                      "model":model,"prompt_version":"staff-draft-v1"}
+                      "model":model,"prompt_version":"staff-draft-v1","ai_configuration_version":s.get("ai_configuration_version",0)}
 
 
 def retry_staff_draft(db:DB,user:Row,row:Row) -> bool:
@@ -52,6 +53,7 @@ def retry_staff_draft(db:DB,user:Row,row:Row) -> bool:
     role="Assistant" if s["review_needed"] else TIERS[s["level"]]
     require(user["role"]==role and s["stage"]=="Under review")
     require(not s.get("staff_draft"),"A draft already exists. Refresh to review it.",409)
+    snapshot_configuration(db,s)
     prepare_staff_draft(s,user["email"])
     if s.get("staff_draft"):
         save(db,user,row,"Staff draft prepared")
