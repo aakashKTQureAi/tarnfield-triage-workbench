@@ -48,3 +48,15 @@ Use a labeled **AI draft** callout and shade only fields populated from the draf
 ## Open questions and decisions
 
 Confirmed by the project owner. Both staff roles get editable drafts, and saved changes become review candidates. The exact quote-rating source and which fields are eligible for automatic drafting beyond those listed remain open.
+
+## Reviewer correction · 31 December 2026
+
+**Status** — Implemented locally at the project owner’s request. Hosted verification pending.
+
+After assistant verification, give the next draft the confirmed value and finding. Exclude earlier warning and reason lists from that draft input only. Keep them on the case and preserve the original evidence for human review.
+
+Offline suite passed. See [live workflow results](../review-routing/README.md#local-verification). Deployment is unverified.
+
+During live verification, one $51M rationale named Senior even though the authority check required CUO. For mandatory referrals derive the editable rationale from the same server tier as the decision menu. Use the model rationale for within-authority drafts. Preserve existing decisions and reviewer edits.
+
+The tier wording check on saved live assessment snapshots produced Senior at $12M and CUO at $51M. No new model call was used for this deterministic correction.
