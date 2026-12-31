@@ -1,6 +1,6 @@
 # Reviewer test account
 
-**Status** — Owner selected a test account on the existing sign-in page instead of a separate access-code page. Implemented locally. Hosted deployment and reviewer credentials are still pending.
+**Status** — The hosted test account uses the existing sign-in page. The page loads on Render, and successful sign-in with the reviewer credential still needs verification.
 
 **PRD** — [Reviewer test account](../../PRD.md#reviewer-test-account)
 

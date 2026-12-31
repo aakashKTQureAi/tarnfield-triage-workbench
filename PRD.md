@@ -365,7 +365,7 @@ Underwriting assistants and underwriters can see case analytics for their author
 
 **Reviewer hosting decision.** The owner approved Render Hobby with one Starter FastAPI web service and a dedicated paid Render Postgres instance sized at 5 GB for the one-month review. The service keeps its server-rendered UI and connects privately to Postgres for case records and document versions. The managed public link uses the existing reviewer test account.
 
-The reviewer release uses the [current FastAPI deployment and hosting checklist](specs/hosting/README.md#render-release-setup). The Render Blueprint declares both resources and wires the private database connection. Provisioning, secrets, GitHub release and public verification are pending.
+The reviewer release uses the [FastAPI deployment and hosting checklist](specs/hosting/README.md#render-release-setup). Render deployed `59726e2` using the Blueprint and its private database connection. Public readiness and the reviewer sign-in page are verified. Successful sign-in and the live synthetic workflow still need verification.
 
 The project owner implements backend changes with file-by-file guidance from Codex. Codex handles frontend changes, automated tests across the stack, documentation and commit preparation.
 

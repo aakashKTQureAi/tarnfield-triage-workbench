@@ -47,7 +47,7 @@ See the [architecture](../../system.excalidraw). Keep any background processing 
 
 ## Verification
 
-Design only. Check health and run periodic end-to-end smoke tests through the final day. Record actual costs and failures here after deployment.
+GitHub backend CI and prototype CI passed for `59726e2`. Render built that commit, and the first startup rejected an invalid reviewer password digest. The service went live after the digest was corrected and the same commit was redeployed. Public `/health` returned `{"status":"ready"}` and the HTTPS reviewer sign-in page loaded. Successful sign-in, live inference and the hosted synthetic workflow still need verification. [Render deploy](https://dashboard.render.com/web/srv-dcqumbjl550s73d2rv8g/deploys/dep-dcquppijnfac738obvgg)
 
 ## Open questions and decisions
 
@@ -55,4 +55,4 @@ Confirm the review start and end dates and check the workspace credit balance be
 
 ## Version 0 status
 
-The local launcher and manual deployment workflow are available. No hosted app, paid plan or provider readiness has been verified. See the [backend verification report](../version-zero/README.md).
+The local launcher and manual deployment workflow are available. The hosted Starter web service and dedicated Postgres database are in use for the reviewer demo. Provider readiness still needs a live synthetic request. See the [backend verification report](../version-zero/README.md).
