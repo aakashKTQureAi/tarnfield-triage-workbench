@@ -1,5 +1,5 @@
-{% macro currency(name,title,value='') %}
+{% macro currency(name,title,value='',description='') %}
 <label>{{title}}<span class="currency-control">
-<span class="currency-prefix">$</span><input name="{{name}}" inputmode="decimal" value="{{(value|string).lstrip('$').lstrip()}}">
+<span class="currency-prefix">$</span><input name="{{name}}" inputmode="decimal"{% if description %} aria-describedby="{{description}}"{% endif %} value="{{(value|string).lstrip('$').lstrip()}}">
 </span></label>
 {% endmacro %}

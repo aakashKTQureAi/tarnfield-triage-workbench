@@ -30,7 +30,7 @@ How should the portal present multiple warnings for the same document?
 
 File bytes and versions are stored in PostgreSQL. Tests verified Excel upload and replacement, image and PDF detection and malformed file rejection. See the [backend verification report](../version-zero/README.md).
 
-The draft checklist updates as the broker types or changes coverage. Each additional building has its own editable row for address, use, insured value and optional contents. Live feedback identifies missing or invalid entries in that row. Brokers can add or remove rows before saving. Saving an incomplete draft is still available when its draft fields and entered building rows are valid. Verified in Chrome.
+The draft checklist updates as the broker types or changes coverage. A blank building value can be filled by an unambiguous amount found in the uploaded evidence. See the [autofill spec](../broker-autofill/README.md). Each additional building has its own editable row for address, use, insured value and optional contents. Live feedback identifies missing or invalid entries in that row. Brokers can add or remove rows before saving. Saving an incomplete draft is still available when its draft fields and entered building rows are valid. Verified in Chrome.
 
 ## Draft recovery
 
