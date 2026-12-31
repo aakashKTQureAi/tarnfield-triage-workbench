@@ -3,6 +3,7 @@ from .advice import advise
 from .db import Row
 from .facts import recent
 from .intake import values
+from os import getenv
 
 def assess(s:Row,*,allow_ai:bool=True) -> None:
     """@main Recompute warnings and independent signals from active evidence. Optionally skip model calls for fixture setup."""
@@ -21,7 +22,8 @@ def assess(s:Row,*,allow_ai:bool=True) -> None:
         warnings.extend(d["name"]+" · "+flag for flag in f.get("flags",[]))
     s["exception"]=s.get("exception_requested",False) or any(d["facts"]["exception"] for d in docs)
     ai=score(s,docs) if allow_ai and docs and s.get("contact_info") else {}
-    s["mode"]="OpenAI + checks" if ai else "Local checks"
+    provider="OpenRouter" if getenv("AI_PROVIDER") == "openrouter" else "OpenAI"
+    s["mode"]=f"{provider} + checks" if ai else "Local checks"
     s["confidence"]=ai.get("confidence")
     s["assessment_guide_version"]=s.get("underwriting_guide",{}).get("id") if ai else None
     fit=ai.get("fit")
