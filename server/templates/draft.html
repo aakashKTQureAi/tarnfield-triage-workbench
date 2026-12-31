@@ -3,6 +3,17 @@
 <button name="sample" value="{{name}}">{{name}}</button>{% endfor %}</footer></form></article>{% endif %}
 <form id="broker-draft" data-broker="{{u.email}}" method="post" action="/" enctype="multipart/form-data">{{key()}}
 <div class="grid"><div>
+<article><h2>Submission files</h2><div class="stack">
+{% if evidence_first %}<p>Upload your documents to fill the draft. Review the values below before submitting.</p>{% endif %}
+{{upload('Add or replace evidence','draft-files')}}
+<p id="upload-progress" role="status" hidden></p>
+<button class="primary" id="check-draft-files" name="op" value="draft"{% if evidence_first %} formnovalidate data-upload-first{% endif %}>Save draft and check files</button>
+{% if evidence_first and s.autofilled %}
+<details><summary>Fields filled from documents</summary><dl>
+{% for item in s.autofilled %}<dt>{{item.label}}</dt><dd>{{item.file}}{% if item.source %} · {{item.source}}{% endif %}</dd>{% endfor %}
+</dl></details>
+{% endif %}
+</div></article>
 <article><h2>Business details</h2><div class="fields">
 <label>Legal business name<input required name="name" value="{{s.name}}"></label>
 <label>Coverage<select name="coverage">{% for v in ['Property','General liability','Both'] %}<option {{'selected' if s.coverage==v}}>{{v}}</option>{% endfor %}</select></label>
@@ -20,8 +31,6 @@
 <fieldset class="fields" data-coverage="General liability">{{currency('limits','Per occurrence limit',s.get('limits',''))}}{{currency('aggregate','Aggregate limit',s.get('aggregate',''))}}{{field('exposure','Sales, payroll or area')}}</fieldset>
 <details><summary>Optional details</summary><div class="fields">{{field('trade','Trading name')}}{{field('carrier','Prior carrier')}}{{field('contact','Alternate contact')}}{{currency('preferred','Preferred deductible',s.get('preferred',''))}}</div></details>
 {{field('notes','Additional notes')}}</article>
-<article><h2>Submission files</h2><div class="stack">{{upload('Add or replace evidence','draft-files')}}
-<button class="primary" name="op" value="draft">Save draft and check files</button></div></article>
 </div><div><article><h2>Submission check</h2><div id="draft-check" role="status"></div>
 <p id="draft-autosave" role="status"></p>
 {% if row %}{% if amounts and s.coverage!='General liability' %}
@@ -31,5 +40,5 @@
 {% endif %}
 {% if s.warnings %}<div class="warn">Some evidence needs review. Check the document warnings below before submitting.</div>{% endif %}
 <div class="stack"><button name="op" value="submit" class="primary">Submit for review →</button></div>
-{% else %}<p>Save your business name, coverage and start date first. Add files to check for conflicting values.</p>{% endif %}</article>
+{% else %}<p>{{'Choose files to start a draft, or enter the details manually.' if evidence_first else 'Save your business name, coverage and start date to start the draft.'}}</p>{% endif %}</article>
 {% if row %}{% include 'evidence.html' %}{% endif %}</div></div></form>

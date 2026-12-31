@@ -139,7 +139,7 @@ Reuse the verified profile contacts at submission. A verified mobile number alon
 
 Additional buildings use [separate editable rows](specs/broker-upload/README.md) with live validation and optional contents value. Unsaved broker fields and building rows recover after refresh in the same browser tab.
 
-The project owner approved these [POC template rules](specs/broker-template/README.md). Tarnfield supplied no fixed required-field checklist. Broker-confirmed extracted data satisfies the corresponding field without retyping. After document upload, prefill blank broker draft fields from explicit, unambiguous evidence and show the source. Keep entries editable and preserve broker-entered values. The first slice fills a single building value; broader field extraction and evidence-first intake remain pending. [Autofill spec](specs/broker-autofill/README.md)
+The project owner approved these [POC template rules](specs/broker-template/README.md). Tarnfield supplied no fixed required-field checklist. Broker-confirmed extracted data satisfies the corresponding field without retyping. After document upload, prefill blank broker draft fields from explicit, unambiguous evidence and show the source. Keep entries editable and preserve broker-entered values. Choosing documents should start reading them immediately and populate relevant fields before broker review. The first slice fills a single building value. Structured extraction and evidence-first draft creation are pending. [Autofill spec](specs/broker-autofill/README.md)
 
 | Stage | Broker information |
 | --- | --- |

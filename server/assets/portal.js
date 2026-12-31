@@ -73,6 +73,16 @@ document.querySelector('#broker-draft')?.addEventListener('input',updateDraftChe
 document.querySelector('#broker-draft')?.addEventListener('change',updateDraftCheck)
 updateDraftCheck()
 
+// @helper Start an evidence upload when files are selected. Keep the draft save as the form action.
+document.querySelector('#draft-files')?.addEventListener('change',({target})=>{
+  const upload=target.form.querySelector('[data-upload-first]')
+  if(!upload||!target.files.length) return
+  const progress=target.form.querySelector('#upload-progress')
+  progress.hidden=false
+  progress.textContent='Reading your documents…'
+  target.form.requestSubmit(upload)
+})
+
 // @helper Validate each building's labeled inputs and update inline messages. Returns whether a row needs changes.
 function checkBuildingRows(enabled){
   let incomplete=false

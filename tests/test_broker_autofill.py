@@ -42,3 +42,20 @@ def test_building_autofill_from_pdf(client, manual, second_amount, expected):
     assert ("Building value filled from Application.pdf." in response.text) == (not manual and second_amount is None)
     if second_amount:
         assert "$920,000" in response.text and "$1,100,000" in response.text
+
+
+@pytest.mark.parametrize("enabled", [False, True])
+def test_evidence_upload_is_first_and_auto_upload_is_gated(client, monkeypatch, enabled):
+    """@main Verify the upload appears first and auto-upload only activates with backend support."""
+    import re
+    from server.views import templates
+
+    monkeypatch.setitem(templates.env.globals, "evidence_first", enabled)
+    login(client, 0)
+    response = client.get("/?new")
+    assert response.status_code == 200
+    assert response.text.index('id="draft-files"') < response.text.index("Business details")
+    button = re.search(r'<button[^>]+id="check-draft-files"[^>]*>', response.text)
+    assert button is not None
+    assert ("data-upload-first" in button.group()) == enabled
+    assert ("formnovalidate" in button.group()) == enabled
