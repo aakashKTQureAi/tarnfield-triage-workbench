@@ -1,0 +1,51 @@
+{# Manage enrolled staff or rehearse access changes without modifying shared reviewer identities. #}
+<noscript>Enable JavaScript to confirm staff access changes.</noscript>
+<article>
+{% if reviewer_sandbox %}
+<div class="row"><h2>Staff access</h2><span class="badge">Reviewer demo</span></div>
+<p>Shared roles stay available to everyone. Only a standard workspace can invite staff, change roles or revoke access.</p>
+<div class="cardline">
+<h3>Practice revoking access</h3>
+<p>This fictional account resets when you reload. No one will be signed out.</p>
+<div class="access-row" data-practice>
+<div><b>Robin Patel</b> · Underwriter</div>
+<span class="badge" role="status">Active</span>
+<button type="button" disabled>Revoke access</button>
+</div></div>
+<div class="row"><h3>Shared roles</h3><a href="/?choose_role=1">Switch demo role</a></div>
+{% for person in staff %}<div class="cardline row"><span>{{person.name}}</span><span>{{person.role}}</span></div>{% endfor %}
+{% else %}
+<div class="row"><h2>Staff access</h2><span class="badge">{{staff|length}} staff</span></div>
+<p>Role changes and revocations sign the staff member out and cancel pending sign-in codes.</p>
+<details class="cardline"><summary>Invite staff</summary>
+<p>{{'Local invitation links are displayed below. No messages sent.' if local else 'A signup link will be emailed to the recipient.'}}</p>
+<form method="post" action="/" class="fields"><label>Staff name<input name="name" required></label><label>Work email<input type="email" name="email" required></label>
+<label>Role<select name="role">{% for r in roles[1:] %}<option>{{r}}</option>{% endfor %}</select></label>
+<footer><button class="primary" name="op" value="invite">Invite staff</button></footer></form></details>
+{% for person in staff %}
+<div class="cardline" data-staff>
+<div class="access-row"><div><b>{{person.name}}</b> · {{person.role}}<p>{{person.email}}</p></div>
+{% if person.invite %}<span class="chip">Invited · Awaiting signup</span>
+{% if local %}<a href="/?join={{person.invite}}">Open signup link</a>{% endif %}
+{% elif person.email==u.email %}<span class="badge">Your account</span>
+{% else %}
+<span class="{{'badge' if person.active else 'chip'}}">{{'Active' if person.active else 'No access'}}</span>
+<form method="post" action="/" data-access="{{'revoke' if person.active else 'grant'}}">
+<input type="hidden" name="email" value="{{person.email}}"><input type="hidden" name="role" value="{{person.role}}">
+{% if not person.active %}<input type="hidden" name="active" value="yes">{% endif %}
+<button type="submit" disabled name="op" value="staff">{{'Revoke access' if person.active else 'Grant access'}}</button>
+</form>
+{% endif %}</div>
+{% if not person.invite and person.email!=u.email %}
+<details><summary>Change role</summary>
+<form method="post" action="/" class="fields" data-access="role">
+<input type="hidden" name="email" value="{{person.email}}">
+{% if person.active %}<input type="hidden" name="active" value="yes">{% endif %}
+<label>Role for {{person.name}}<select name="role">{% for r in roles[1:] %}<option {{'selected' if r==person.role}}>{{r}}</option>{% endfor %}</select></label>
+<footer><button disabled name="op" value="staff">Save role</button></footer></form>
+</details>
+{% endif %}
+</div>
+{% endfor %}
+{% endif %}
+</article>
