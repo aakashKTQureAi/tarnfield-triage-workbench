@@ -18,7 +18,7 @@ Proposed monthly baseline in USD before tax, messaging, extra compute or overage
 - Use a separate [Supabase Postgres database](https://supabase.com/docs/guides/database/connecting-to-postgres) for the reviewer environment. The current app stores private document versions in Postgres. Use test data only.
 - Start with a proposed $5 AI allowance. Use [Gemma via OpenRouter pay-as-you-go](../ai-provider/README.md#provider-and-cost-decisions). Keep the key server-side. Track usage, limit per account, reserve estimated maximum cost before calls and alert before exhaustion. Require approval for increases. Preserve drafts and report an unavailable assessment if blocked.
 
-The earlier $37 planning estimate excluded messaging, extra compute and additional billing periods. Confirm current pricing and spending limits before provisioning. Use an always-on web service for the review window. Free Render services can sleep. [Render free service limits](https://render.com/docs/free).
+For one always-on reviewer environment, the proposed setup is Render Hobby with Starter web compute ($7/month) and Supabase Pro (from $25/month). The $32/month hosting baseline plus a proposed $5 OpenRouter cap gives an approximate $37/month before tax or overages. Supabase Free is suitable for initial testing but can pause after one week of inactivity. [Render Python hosting](https://render.com/hosting/python) · [Supabase plans](https://supabase.com/pricing). Confirm current pricing and spending limits before provisioning. Use an always-on web service for the review window. Free Render services can sleep. [Render free service limits](https://render.com/docs/free).
 
 ## Hosted release prerequisites
 

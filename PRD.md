@@ -43,6 +43,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Reusable case labels](specs/case-labels/README.md)
 - [AI flags for assistant review](specs/assistant-flags/README.md)
 - [AI review routing](specs/review-routing/README.md)
+- [Editable insurer underwriting rules](specs/underwriting-guide/README.md)
 - [Similar-case advisory review](specs/precedent-review/README.md)
 - [Hybrid case search evaluation](specs/hybrid-case-search/README.md)
 - [Document readability before submission](specs/document-readability/README.md)
@@ -171,6 +172,10 @@ Each flag explains the issue, cites the evidence or names what is missing, and s
 During upload, flag unclear files with their names and ask the broker for clearer copies before submitting. Readability is a warning. Brokers can still submit, and the assistant can access all attachments of the flagged case and may ask for a replacement. Version 0 shows the warning after Save draft and check files. Checking on file selection and detecting partly unreadable PDFs are pending. [Readability spec](specs/document-readability/README.md)
 
 The owner wants the AI agent to gather evidence, identify missing details and handle routine broker follow-ups, with assistant requests available for exceptions. Keep follow-up on the original case and preserve human underwriting authority. Agent-led contact is planned. Version 0 still sends requests through the assistant action. [Agent follow-up spec](specs/agent-follow-up/README.md)
+
+### Company underwriting rules
+
+System Admin can publish [company underwriting rules](specs/underwriting-guide/README.md) describing acceptable risks, exclusions, referral conditions, and evidence requirements. New AI verification calls use the latest published version, and case records keep the version used. The insurer guide informs advice while application authority checks and human decisions continue independently.
 
 ### Review routing
 
