@@ -4,6 +4,8 @@ Draft · Client brief reviewed · Five client questions answered
 
 Source — Lyzr client brief, “Commercial insurance submission intake and underwriting triage,” opened December 28, 2026. The discovery notes below summarize the fictional client’s replies.
 
+[Investor pitch deck (PDF)](Tarnfield-investor-deck.pdf) — A visual introduction to Tarnfield’s underwriting workflow for investors.
+
 ## Problem statement
 
 Tarnfield Commercial Insurance is a fictional insurer selling property and general liability coverage to mid-sized US businesses through independent brokers. Its underwriting assistants and underwriters need to turn broker submissions into information an underwriter can act on. Regulators and internal auditors must be able to reconstruct each decision.
