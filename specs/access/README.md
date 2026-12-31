@@ -66,3 +66,13 @@ Staff join via a [work email invitation](../staff-invitations/README.md). The pr
 ## Version 0 status
 
 Server sessions, staff approval, cross-role write restrictions and blocked prior-reviewer release passed integration checks. Admin assigns one role per account. Auditor scope is the single demo insurer. See the [backend verification report](../version-zero/README.md).
+
+## Staff access controls · 31 December 2026
+
+**Status** — Implemented and verified locally at the owner’s request after the reviewer portal hid revocation controls. Hosted deployment remains unverified.
+
+In standard mode distinguish invited, inactive, active and current-user accounts. Separate role changes from access changes. Confirm the named person and impact before revocation and show when a role update will end sessions. Prevent unchanged role saves in the UI. Keep original server-side staff checks, audit events and session invalidation. Do not manage broker accounts from this list.
+
+In the reviewer workspace explain fixed roles, allow role switching and provide an explicitly labeled page-only practice example. No server request may change shared roles. Test both modes in isolated Chrome profiles, including cancel, revoke, blocked login, restoration and role changes.
+
+**Verification** — Run `UV_NATIVE_TLS=true ./run-local.sh test` with a disposable test database. All 111 tests passed and type checks passed across 57 files. In local Chrome, sign in as Admin, open Staff access, cancel a revocation, then confirm it for a synthetic Auditor with an active session. The session ended, login was blocked, Grant access restored login, and switching to Assistant and back worked. Unchanged role saves were disabled. In reviewer mode practice revocation and restoration on Robin Patel, then reload to see the initial state. Both layouts fit a 390-pixel viewport. No shared account changed. The unchanged-save guard applies to the UI. Direct requests retain existing server behavior.

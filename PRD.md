@@ -86,6 +86,7 @@ The project owner approved [five portal roles](specs/access/README.md) for the P
 - **Underwriting Assistant** reviews exceptions, verifies evidence and requests clarification.
 - **Underwriter** makes human quote, decline and referral decisions within the applicable authority level. Senior and Chief Underwriting Officer (CUO) are levels within this role.
 - **System Admin** has portal-wide administrative access to create and approve accounts and manage role permissions and authorizations. Administrative access alone grants no underwriting authority.
+- On 31 December 2026 the owner requested clearer [staff access controls](specs/access/README.md#staff-access-controls--31-december-2026). Standard staff changes affect real sessions. Shared reviewer identities remain fixed. A labeled example lets reviewers practice without affecting anyone else.
 - **Auditor** reconstructs case history for audit review.
 
 Once both email and mobile are verified, the broker immediately receives Broker access without administrator approval. Brokers cannot grant themselves staff roles or permissions. System Admins control staff access. They [invite staff by work email](specs/staff-invitations/README.md) so each recipient gets a signup link for their assigned role. The project owner chose immediate access because delays on time-sensitive submissions could send brokers to competitors.

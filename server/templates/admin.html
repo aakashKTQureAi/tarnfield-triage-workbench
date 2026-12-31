@@ -1,21 +1,12 @@
 {% extends 'base.html' %}
+{# Route administrators to staff access, delivery history and configuration panels. #}
 {% block content %}
 {% if request.query_params.get('analytics')=='1' %}{% include 'analytics.html' %}{% elif request.query_params.get('guide')=='1' %}{% include 'underwriting-guide.html' %}
 {% elif ai_config is defined %}{% include 'ai-configuration.html' %}{% elif dataset %}{% include 'dataset.html' %}{% else %}
 <h1>Administration</h1>
-{% if reviewer_sandbox %}<article><h2>Staff access</h2><p>Reviewer roles are available through Switch demo role.</p>
-{% for person in staff %}<div class="cardline">{{person.name}} · {{person.role}}</div>{% endfor %}</article>
-{% else %}<article><h2>Invite staff</h2><p>{{'Local invitation links are displayed below. No messages sent.' if local else 'A signup link will be emailed to the recipient.'}}</p>
-<form method="post" action="/" class="fields"><label>Staff name<input name="name" required></label><label>Work email<input type="email" name="email" required></label>
-<label>Role<select name="role">{% for r in roles[1:] %}<option>{{r}}</option>{% endfor %}</select></label>
-<footer><button class="primary" name="op" value="invite">Invite staff</button></footer></form></article>
-<article><h2>Staff access</h2>
-{% for person in staff %}<form method="post" action="/" class="cardline">{{person.name}} · {{person.email}}
-{% if person.invite %}<span class="chip">Invited · {{person.role}}</span>{% if local %}<a href="/?join={{person.invite}}">Open signup link</a>{% endif %}
-{% else %}<div class="fields"><input type="hidden" name="email" value="{{person.email}}">
-<select aria-label="Role" name="role">{% for r in roles[1:] %}<option {{'selected' if r==person.role}}>{{r}}</option>{% endfor %}</select>
-<div class="row"><label class="choice"><input type="checkbox" name="active" value="yes" {{'checked' if person.active}}>Active</label>
-<button name="op" value="staff" {{'disabled' if person.email==u.email}}>Save access</button></div></div>{% endif %}</form>{% endfor %}</article>
-{% endif %}<article><h2>Delivery history</h2>
+<link rel="stylesheet" href="/assets/staff-access.css">
+<script src="/assets/staff-access.js" defer></script>
+{% include 'staff-access.html' %}
+<article><h2>Delivery history</h2>
 {% for job in jobs %}<div class="cardline">{{job.cid}} · {{job.kind}} · {{job.status}} · {{job.attempts}} attempts<p>{{job.receipt or ''}}</p></div>{% else %}<p>No alerts or handoffs yet.</p>{% endfor %}</article>
 {% endif %}{% endblock %}
