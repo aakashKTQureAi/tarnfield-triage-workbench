@@ -5,6 +5,7 @@ from .advice import TIERS,next_tier
 from .analysis import generate
 from .db import DB,Row,require,uid
 from .records import save
+from .underwriting_guide import guide_context
 
 
 class StaffText(BaseModel):
@@ -24,7 +25,8 @@ def prepare_staff_draft(s:Row,actor:str) -> None:
         "Draft internal finding and one broker question for assistant review, or a rationale for underwriting review. "
         "Use only supplied facts, label gaps, and use empty strings when unsupported. "
         "Do not invent verified work, send messages, change advice, or suggest prices or terms. "
-        "Use this review step: "+("assistant." if s["review_needed"] else "underwriter."),
+        "Use this review step: "+("assistant." if s["review_needed"] else "underwriter.")
+        +guide_context(s.get("underwriting_guide",{})),
         inputs,StaffText)
     if not result or not all(isinstance(result.get(k),str) for k in ('finding','question','rationale')):
         return

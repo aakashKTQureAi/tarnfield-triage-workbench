@@ -19,7 +19,7 @@ def draft(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],row:Row|None=None,*,
     s=row["body"]
     require(s["stage"]=="Draft" and row["broker"]==user["email"])
     details(s,f)
-    attach(db,user,row,files,allow_ai=allow_ai)
+    attach(db,user,row,files,allow_ai=allow_ai,refresh_guide=True)
     assess(s,allow_ai=allow_ai)
     if f["op"]=="submit":
         require(not files,"Save new documents for review before submitting",409)

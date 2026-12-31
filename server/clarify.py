@@ -16,7 +16,7 @@ def clarify(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
     require(f.get("note"),"Enter a question, reply or finding",422)
     if op=="reply":
         require(user["email"]==row["broker"] and s["stage"]=="Action needed")
-        attach(db,user,row,files)
+        attach(db,user,row,files,refresh_guide=True)
         s["replies"]=s.get("replies",[])+[name for name,_ in files]
         s["stage"]="Under review"
         s["dialog"].append({"kind":"Reply","note":f["note"]})
@@ -41,7 +41,7 @@ def clarify(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
         save(db,user,row,"Clarification requested")
     else:
         require(op=="verify")
-        attach(db,user,row,files)
+        attach(db,user,row,files,refresh_guide=True)
         s["finding"]=f["note"]
         s["review_needed"]=False
         advise(s)

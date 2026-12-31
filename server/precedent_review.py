@@ -6,6 +6,7 @@ from .analysis import generate
 from .db import DB,Row
 from .precedents import keywords
 from .live_precedents import live_matches
+from .underwriting_guide import guide_context
 
 
 class Comparison(BaseModel):
@@ -45,7 +46,8 @@ def compare_precedents(db:DB,row:Row,actor:str) -> None:
     result=generate(actor,instruction+"Reconsider the advisory choice using the current evidence and guide assessment. "
         "Past decisions are context only. Explain what the matches add or where they differ. "
         "Change advice only for a reason supported by current evidence. Do not invent terms or pricing. "
-        "Keep the original choice when matches add nothing. If evidence is insufficient, abstain.",
+        "Keep the original choice when matches add nothing. If evidence is insufficient, abstain."
+        +guide_context(s.get("underwriting_guide",{})),
         {"coverage":coverage,"operations":operations,"case_reasons":s["reasons"],"assistant_finding":s.get("finding"),
          "baseline":baseline,"precedents":precedents},HybridComparison if hybrid else Comparison)
     if not result or not result.get("reason","").strip() or s["level"]==2 and result["choice"]=="Refer":
