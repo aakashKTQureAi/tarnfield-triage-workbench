@@ -1,10 +1,11 @@
 """Case-level structured outputs. Free text never updates a decision or referral rule."""
 import json,os
 import logging
+import re
 from datetime import date
 from fastapi import HTTPException
 import httpx
-from .facts import recent
+from .facts import facts, recent
 from pydantic import BaseModel,Field
 from .db import Row
 from .underwriting_guide import guide_context
@@ -55,9 +56,28 @@ def generate(actor:str,instruction:str,inputs:Row,schema:type[BaseModel]) -> Row
     except Exception:
         return {}
 
+def scoring_notes(case:Row, document:Row) -> str:
+    """@helper Build a scoring excerpt from one broker document and case confirmation.
+    Preserve new replies and ambiguous rows. Leave the original document and case untouched.
+    """
+    notes=document["facts"]["notes"]
+    confirmed=case.get("confirmed")
+    if not confirmed or case.get("additional_buildings") or document["name"] in case.get("replies",[]):
+        return notes[:900]
+    known={v["amount"] for v in document["facts"].get("values",[])}
+    rows=notes.splitlines()
+    for index,line in enumerate(rows):
+        if not re.fullmatch(r"[^:]+ row [0-9]+: building value[ $:=]*[0-9,]+",line,re.I):
+            continue
+        amounts={v["amount"] for v in facts([line])["values"]}
+        if len(amounts)==1 and amounts<=known and confirmed not in amounts:
+            rows[index]=line.split(":",1)[0]+": prior building value superseded by broker confirmation"
+    return "\n".join(rows)[:900]
+
+
 def score(s:Row,docs:list[Row]) -> Row:
     """@helper Assess the entire submission using active evidence and coverage. Return validated signals or abstain."""
-    evidence=[{"file":d["name"],"version":d["version"],"notes":d["facts"]["notes"][:900],
+    evidence=[{"file":d["name"],"version":d["version"],"notes":scoring_notes(s,d),
                "issued":d["facts"].get("issued"),"years":d["facts"].get("years")} for d in docs]
     inputs={k:s.get(k) for k in ["coverage","building","operations","limits","aggregate","exposure","dialog","confirmed"]}
     checks = {"as_of":date.today().isoformat(),"current_claims_history":any(recent(d["facts"]) for d in docs)}
@@ -81,8 +101,8 @@ evidence does not imply poor guideline fit or justify a decline.
 
 Flag unreadable documents, uncertain extraction, unresolved discrepancies,
 unexplained risk details such as a prior fire, and unclear guideline
-applicability. Honor the broker-confirmed building value and flag conflicts
-that remain. A documented guide exception requires referral.
+applicability. The confirmed amount resolves prior values. Only flag a new
+conflict when citing new evidence. A documented guide exception requires referral.
 
 Confidence measures evidence completeness and reliability. Fit measures
 guideline alignment separately. Cite the file and page or row when available.

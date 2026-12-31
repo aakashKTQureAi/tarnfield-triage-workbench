@@ -33,3 +33,7 @@ How should the assistant draft the clarification request? Is approval required, 
 ## Version 0 status
 
 Tests covered provisional values, confirmation, conflicting entered values and replacement. Match documents manually for complex multi-location schedules. See the [backend verification report](../version-zero/README.md).
+
+## Confirmed amounts in assessment · 31 December 2026
+
+**Status** — Implemented locally following the owner's request to repair the hosted findings. The initial live regression run completed the workflow but the model still disputed a confirmed amount. Keep every original file and sourced amount available in the record. For a single-building confirmation, identify superseded standalone building-value rows as resolved in scoring excerpts. Preserve revised documents and mixed-content rows. A new discrepancy must remain visible. Validate with the [live review workflows](../review-routing/README.md).

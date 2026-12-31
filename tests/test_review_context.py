@@ -28,3 +28,18 @@ def test_allowance(monkeypatch,caplog):
     with patch.object(analysis,"infer_openrouter",side_effect=HTTPException(429,"private")):
         assert analysis.generate("demo","",{},analysis.Signals)=={}
     assert "app_allowance" in caplog.text and "private" not in caplog.text
+
+
+@pytest.mark.parametrize("case,hide", [
+    ({},False), ({"confirmed":3000000},True), ({"confirmed":2000000},False),
+    ({"confirmed":3000000,"replies":["old.xlsx"]},False),
+    ({"confirmed":3000000,"additional_buildings":[{}]},False),
+])
+def test_scoring_notes(case,hide):
+    """@main Compare original, revised and ambiguous evidence excerpts without changing stored facts."""
+    lines=["Sheet row 1: Building value 2000000","Sheet row 2: Building value 4000000 prior fire"]
+    document=dict(name="old.xlsx",facts=facts(lines))
+    excerpt=analysis.scoring_notes(case,document)
+    assert ("2000000" not in excerpt) is hide
+    assert "4000000 prior fire" in excerpt
+    assert "2000000" in document["facts"]["notes"]
