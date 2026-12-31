@@ -102,3 +102,11 @@ The [editable architecture](../../system.excalidraw) shows Gemma via OpenRouter 
 The legacy mock selects OpenAI explicitly. With the local configuration still selecting OpenRouter, mypy and all 36 tests passed. The new OpenRouter mock verifies strict schema requests, a valid structured response, and fallback for rate limits, invalid responses and truncated output.
 
 For the first scan increment, send one bounded PNG or JPEG as a Chat Completions image content part. Require the existing Reading schema and retain local facts on failure. Preserve original file identity and version. Live portal upload and page-specific citations remain to be verified. Show a [nonblocking replacement warning](../document-readability/README.md) for unreadable scans, including PDFs, during the draft upload check. Word support is deferred.
+
+## Reviewer correction · 31 December 2026
+
+**Status** — Implemented locally at the project owner’s request. Hosted verification pending.
+
+The OpenRouter structured generation path logs a response schema name and a failure category for application allowance, provider HTTP status, timeout or other failure. Never include payloads, keys or exception text. Existing manual fallback and spending limits remain unchanged. Missing credentials and disabled AI still skip generation.
+
+Offline suite passed. See [live workflow results](../review-routing/README.md#local-verification). Deployment is unverified.

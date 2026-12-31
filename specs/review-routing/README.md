@@ -64,3 +64,11 @@ See the [workflow](../../workflow.excalidraw). Which evidence is material for ea
 ## Version 0 status
 
 The local build uses a strict confidence threshold above 0.98 and tests the inclusive fit boundaries. Without an AI result the workbench abstains from a fit-based disposition and keeps authority checks active. See the [backend verification report](../version-zero/README.md).
+
+## Reviewer correction · 31 December 2026
+
+**Status** — Implemented locally at the project owner’s request. Hosted verification pending.
+
+Scoring uses the assessment date, active report dates and years, and the same five-year and 0–90 day check as local routing. Treat the broker’s confirmed amount as resolving the original choice. Keep new discrepancies reviewable. No warning or authority gate is bypassed.
+
+The local date boundary tests passed. Deployment is unverified.

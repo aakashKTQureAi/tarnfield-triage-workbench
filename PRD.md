@@ -186,6 +186,8 @@ System Admin can view the built-in system prompt, publish edits, restore the def
 
 ### Review routing
 
+On 31 December 2026 the project owner requested corrections after five synthetic hosted cases. Supply [server freshness checks and broker confirmations](specs/review-routing/README.md) to scoring, prioritize [verified findings in staff drafts](specs/staff-form-drafts/README.md) and distinguish [provider fallback causes](specs/ai-provider/README.md) without logging case data. Keep [source evidence](specs/building-value-conflicts/README.md) intact and derive mandatory referral wording from the enforced tier. Existing decision authority, call limits and referral paths remain unchanged.
+
 The project owner chose two separate internal model signals, each on a 0–1 scale. **Evidence confidence** measures how confident the model is that the material evidence is complete and reliable enough to assess. **Guideline fit** measures how closely the risk matches the underwriting guide. Higher fit is more favorable. It says nothing about certainty. Never average the signals or interpret them as calibrated probabilities. Gemma via OpenRouter is selected for the demo. The original OpenAI path remains available. The owner’s OpenRouter adapter passed a local synthetic case assessment.
 
 **Case panel visibility.** Underwriting assistants, the assigned underwriter and authorized higher-level reviewers must see both signals together throughout escalation. Show unavailable fit explicitly, distinct from a valid zero. Keep both signals out of broker views and alerts.
