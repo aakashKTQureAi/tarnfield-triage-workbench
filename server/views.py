@@ -2,6 +2,7 @@ from .jobs import broker_message
 from .progress import case_progress
 from .admin import admin
 from .analytics import summarize
+from .staff_queue import case_queue
 from typing import Any
 from fastapi import Request
 from fastapi.responses import Response
@@ -28,7 +29,10 @@ def workspace(request:Request,db:DB,user:Row) -> Response:
     alerts=db.execute("select * from alerts where email=%s and not seen order by id desc",(user["email"],)).fetchall()
     if q.get("analytics")=="1" and user["role"] in [*TIERS,"Assistant"]:
         summary=summarize(db,cases,q.get("case_filter",""))
-        return page(request,"case",analytics_summary=summary,u=user,cases=cases,row=None,alerts=alerts)
+        queue={}
+        if user["role"] in ("Assistant","Underwriter"):
+            queue["staff_queue"]=case_queue(db,user,cases,q.get("queue","mine"),q.get("queue_stage",""))
+        return page(request,"case",analytics_summary=summary,u=user,cases=cases,row=None,alerts=alerts,**queue)
     row=None
     if q.get("case"):
         row=get_case(db,user,q["case"])
