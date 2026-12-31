@@ -1,0 +1,18 @@
+/* Align identity, status and account controls on the staff administration page. */
+.access-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(140px,auto);align-items:center;gap:16px}
+.access-row>div{overflow-wrap:anywhere}
+.access-row p{margin:2px 0}
+.access-row form,.access-row>button,.access-row>a{justify-self:end}
+.access-row button{min-width:135px}
+.access-row .badge,.access-row .chip{justify-self:start}
+.access-row [data-access="revoke"] button,[data-practice]:not([data-revoked]) button{color:#9b302c;border-color:#ebccc8}
+.access-row [data-access="revoke"] button:hover,[data-practice]:not([data-revoked]) button:hover{background:#fff4f2}
+[data-practice]{padding:16px;background:#f5f7fa;border-radius:10px;margin:16px 0 4px}
+[data-staff] summary{display:inline-block;padding:6px 0}
+[data-staff] summary::after{content:" ＋"}
+[data-staff] details[open] summary::after{content:" −"}
+@media(max-width:850px){
+  .access-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .access-row>div{grid-column:1/-1}
+  .access-row button{min-width:0}
+}
