@@ -11,7 +11,7 @@ def test_published_rules_reach_new_checks(client,monkeypatch):
     second="Verify covered occupancy and request a product safety data sheet."
     checked=[]
 
-    def extract(actor,content,mime,lines,base,guide):
+    def extract(actor,content,mime,lines,base,guide,**configuration):
         """@helper Capture the guide used by document verification without calling the provider."""
         checked.append(guide)
         return {**base,"ai":True}
