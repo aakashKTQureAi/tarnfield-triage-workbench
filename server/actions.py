@@ -9,6 +9,7 @@ from .training import run
 from .jobs import release
 from .retrieval_eval import evaluate_retrieval,grade_retrieval
 from .live_retrieval_settings import change_live_retrieval
+from .underwriting_guide import publish_guide
 
 def action(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],selected:list[str]) -> str:
     """@main Dispatch a validated session form inside its transaction. Return the destination after enforcing access."""
@@ -19,6 +20,8 @@ def action(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],selected:list[str])
     if op in ("invite","staff"):
         staff_change(db,user,f)
         return "/"
+    if op=="publish_underwriting_guide":
+        return publish_guide(db,user,f)
     if op=="change_live_retrieval":
         return change_live_retrieval(db,user,f)
     if op=="compare_retrieval":

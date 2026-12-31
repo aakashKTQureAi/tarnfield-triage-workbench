@@ -67,3 +67,8 @@ create table if not exists reviewer_access(
 alter table sessions add column if not exists reviewer_access_token text references reviewer_access(token) on delete cascade;
 create table if not exists reviewer_login_attempts(
  client text primary key, attempts integer not null, resets timestamptz not null);
+
+create table if not exists underwriting_guides(
+ id bigserial primary key, actor text not null, rules text not null, created timestamptz not null default now());
+create or replace trigger guide_history before update or delete or truncate on underwriting_guides
+ for each statement execute function deny_changes();
