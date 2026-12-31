@@ -363,9 +363,9 @@ Underwriting assistants and underwriters can see case analytics for their author
 
 **Project owner requirement.** Keep the [public demo](specs/hosting/README.md) functional for a full month, including test access, document storage and live AI. Plan from submission day pending confirmation. The form’s 14-day minimum remains in the checklist.
 
-**Agreed stack.** Next.js with TypeScript and Tailwind, Python FastAPI with pytest, and Supabase Postgres and private storage. Use a managed public link. Render and Supabase Pro are the proposed review configuration. No purchase or deployment is authorized by this plan.
+**Reviewer hosting decision.** The owner approved Render Hobby with one Starter FastAPI web service and a dedicated paid Render Postgres instance sized at 5 GB for the one-month review. The service keeps its server-rendered UI and connects privately to Postgres for case records and document versions. The managed public link uses the existing reviewer test account.
 
-The reviewer release uses the [current FastAPI deployment and hosting checklist](specs/hosting/README.md#render-release-setup). The Render Blueprint is prepared. Provisioning, secrets, GitHub release and public verification are pending.
+The reviewer release uses the [current FastAPI deployment and hosting checklist](specs/hosting/README.md#render-release-setup). The Render Blueprint declares both resources and wires the private database connection. Provisioning, secrets, GitHub release and public verification are pending.
 
 The project owner implements backend changes with file-by-file guidance from Codex. Codex handles frontend changes, automated tests across the stack, documentation and commit preparation.
 

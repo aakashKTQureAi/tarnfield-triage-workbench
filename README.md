@@ -45,7 +45,7 @@ In **Training examples**, save eligible approved examples with de-identified sea
 
 ### Hosted reviewer test account
 
-On the dedicated Render reviewer service, keep `LOCAL_DEMO` unset and set `REVIEWER_DEMO=1`, `REVIEWER_DATABASE_URL`, `REVIEWER_EMAIL`, `REVIEWER_PASSWORD_SHA256`, `REVIEWER_ACCESS_UNTIL` and the HTTPS `BASE_URL`. Use a timezone-qualified deadline that covers a month. There is no administrator bootstrap in reviewer mode.
+Use the [reviewer Blueprint](render.yaml) to create the Render Starter service and its private paid Postgres database. The Blueprint sets `REVIEWER_DEMO=1` and wires `REVIEWER_DATABASE_URL`. It uses Render’s HTTPS service URL by default. Keep `LOCAL_DEMO` unset. Supply `REVIEWER_EMAIL`, `REVIEWER_PASSWORD_SHA256`, `REVIEWER_ACCESS_UNTIL` and `OPENROUTER_API_KEY` in Render. Use a timezone-qualified deadline that covers a month. There is no administrator bootstrap in reviewer mode.
 
 Generate the credential privately:
 

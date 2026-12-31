@@ -12,7 +12,9 @@ services:
       - key: REVIEWER_DEMO
         value: "1"
       - key: REVIEWER_DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: tarnfield-reviewer-db
+          property: connectionString
       - key: REVIEWER_EMAIL
         sync: false
       - key: REVIEWER_PASSWORD_SHA256
@@ -29,3 +31,9 @@ services:
         sync: false
       - key: ENABLE_EMBEDDINGS
         value: "0"
+
+databases:
+  - name: tarnfield-reviewer-db
+    plan: 0.1c-256mb
+    diskSizeGB: 5
+    ipAllowList: []
