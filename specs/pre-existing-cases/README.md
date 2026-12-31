@@ -17,6 +17,8 @@ Give reviewers six realistic starting points while preserving the option to uplo
 
 Each case has a synthetic broker application PDF, risk schedule XLSX and five-year loss-run XLSX. Westhaven also has a synthetic incident notice PNG. All are original fixtures with fictional details. Claims dates are set when the workspace is seeded so the designated current reports remain within the 90-day window during the review month.
 
+The [reviewer test documents](../../reviewers-test-preferences/README.md) export each case to its own upload-ready folder.
+
 ## Behavior
 
 Seed the cases once on reviewer startup through the existing intake, evidence and assignment paths, with model calls disabled for seeding. Case IDs are fixed and startup leaves later reviewer edits intact. The portal labels the cases in navigation and the case header. The same visibility rules apply by role. Recorded submissions contribute to dashboard totals. New submissions remain available.

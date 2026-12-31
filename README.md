@@ -53,7 +53,7 @@ Generate the credential privately:
 python -c 'import hashlib, secrets; p = secrets.token_urlsafe(24); print("Reviewer password:", p); print("REVIEWER_PASSWORD_SHA256=" + hashlib.sha256(p.encode()).hexdigest())'
 ```
 
-Store only the digest in Render. Provide the email and original password through **Add a test account**. Sign in from a fresh browser and verify role switching, synthetic case upload, human approval and simulated release. The **Pre-existing cases** sidebar group contains [six starter cases and their documents](specs/pre-existing-cases/README.md). See the [reviewer access spec](specs/reviewer-access/README.md).
+Store only the digest in Render. Provide the email and original password through **Add a test account**. Sign in from a fresh browser and verify role switching, synthetic case upload, human approval and simulated release. The **Pre-existing cases** sidebar group contains [six starter cases and their documents](specs/pre-existing-cases/README.md). Download the [reviewer test documents](reviewers-test-preferences/README.md) to try fresh uploads. See the [reviewer access spec](specs/reviewer-access/README.md).
 
 ### Hosted integration checklist
 

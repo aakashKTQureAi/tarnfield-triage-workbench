@@ -385,7 +385,7 @@ The project owner requires small runnable increments on `main`. Each increment i
 
 ### Reviewer test account
 
-The project owner chose a dedicated [reviewer test account](specs/reviewer-access/README.md) in the submission form instead of a separate access-code page. Reviewers enter the supplied credentials on the existing sign-in page and switch among the fixed demo roles in the isolated reviewer workspace. No personal verification is needed. The app separates test data and simulates outbound communications and policy handoff. Keep access working for a month. Local implementation is complete and hosted verification is pending. The workspace includes [six pre-existing cases](specs/pre-existing-cases/README.md) with original synthetic broker documents. Reviewers can also create new submissions.
+The project owner chose a dedicated [reviewer test account](specs/reviewer-access/README.md) in the submission form instead of a separate access-code page. Reviewers enter the supplied credentials on the existing sign-in page and switch among the fixed demo roles in the isolated reviewer workspace. No personal verification is needed. The app separates test data and simulates outbound communications and policy handoff. Keep access working for a month. Local implementation is complete and hosted verification is pending. The workspace includes [six pre-existing cases](specs/pre-existing-cases/README.md) with original synthetic broker documents. Reviewers can also create new submissions using the [upload-ready reviewer test documents](reviewers-test-preferences/README.md) or their own synthetic evidence.
 
 ### Submission checklist
 
