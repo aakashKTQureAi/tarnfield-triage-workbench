@@ -1,0 +1,13 @@
+<h1>Underwriting rules</h1>
+<article>
+<div class="row"><h2>Insurer guide</h2>{% if guide %}<span class="badge">Version {{guide.id}}</span>{% endif %}</div>
+{% if guide %}<p>Published {{guide.created.strftime('%d %b %Y, %H:%M %Z')}}.{{' Default guidance is active.' if not guide.rules}}</p>
+{% else %}<p>Default guidance is active.</p>{% endif %}
+<form method="post" action="/" class="stack">
+<label>Risk appetite and policy rules
+<textarea name="rules" rows="10" maxlength="6000" aria-describedby="guide-hint"
+placeholder="Acceptable risks&#10;Risks outside appetite&#10;When to refer&#10;Evidence required for verification">{{guide.rules if guide}}</textarea></label>
+<p id="guide-hint">New AI verifications use the latest published version. Clear the field and publish to use default guidance.</p>
+<div class="release-actions"><button class="primary" name="op" value="publish_underwriting_guide">Publish rules</button></div>
+</form>
+</article>

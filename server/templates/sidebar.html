@@ -3,6 +3,7 @@
 <nav class="sidebar-nav" aria-label="Workspace">
 {% set analytics=request.query_params.get('analytics')=='1' and (u.role in tiers or u.role in ('Admin','Assistant')) %}
 {% set dataset='dataset' in request.query_params %}
+{% set guide=request.query_params.get('guide')=='1' %}
 {% if u.role!='Auditor' %}
 <div class="sidebar-section sidebar-workspace" role="group" aria-labelledby="workspace-links">
 <small id="workspace-links">Workspace</small>
@@ -11,8 +12,9 @@
 <a href="/?analytics=1" {% if analytics %}class="active" aria-current="page"{% endif %}>Case analytics</a>
 {% endif %}
 {% if u.role=='Admin' %}
-<a href="/" {% if not analytics and not dataset %}class="active" aria-current="page"{% endif %}>Staff access</a>
-<a href="/?dataset=1" {% if dataset and not analytics %}class="active" aria-current="page"{% endif %}>Training examples</a>
+<a href="/" {% if not analytics and not dataset and not guide %}class="active" aria-current="page"{% endif %}>Staff access</a>
+<a href="/?guide=1" {% if guide and not analytics %}class="active" aria-current="page"{% endif %}>Underwriting rules</a>
+<a href="/?dataset=1" {% if dataset and not analytics and not guide %}class="active" aria-current="page"{% endif %}>Training examples</a>
 {% elif u.role=='Broker' %}
 <a href="/?new" {% if not row %}class="active" aria-current="page"{% endif %}>＋ New submission</a>
 {% endif %}

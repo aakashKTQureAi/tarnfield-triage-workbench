@@ -13,7 +13,7 @@
 </dl>
 <details class="assessment-details">
 <summary>Assessment details</summary>
-<small>{{s.mode}}</small>
+<small>{{s.mode}}{% if s.assessment_guide_version %} · Underwriting guide v{{s.assessment_guide_version}}{% endif %}</small>
 {% if s.precedent_comparison %}
 {% if s.precedent_comparison.search_mode=='hybrid' %}
 <p>Hybrid search shortlisted {{s.precedent_comparison.examples|length}} prior decisions. The model found {{s.precedent_comparison.relevant_examples|length}} relevant.</p>
