@@ -23,6 +23,7 @@ def assess(s:Row,*,allow_ai:bool=True) -> None:
     ai=score(s,docs) if allow_ai and docs and s.get("contact_info") else {}
     s["mode"]="OpenAI + checks" if ai else "Local checks"
     s["confidence"]=ai.get("confidence")
+    s["assessment_guide_version"]=s.get("underwriting_guide",{}).get("id") if ai else None
     fit=ai.get("fit")
     s["reasons"]=ai.get("reasons",[])
     if ai:

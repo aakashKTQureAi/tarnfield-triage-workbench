@@ -2,6 +2,7 @@
 import json,os
 from pydantic import BaseModel,Field
 from .db import Row
+from .underwriting_guide import guide_context
 from .ai import infer
 
 class Signals(BaseModel):
@@ -31,7 +32,7 @@ def score(s:Row,docs:list[Row]) -> Row:
     return generate(docs[0]["actor"],"""Assess only cited evidence under the demo guide. No invented exclusions or pricing.
     Flag missing five-year history, unclear documents, residual conflicts, unexplained fire or unclear guideline applicability.
     Honor confirmed building value. Confidence is evidence reliability. Fit is guideline alignment, null if unassessable.
-    A documented exception mandates referral. Cite file names and locations in reasons. Provide checks with flags.""",
+    A documented exception mandates referral. Cite file names and locations in reasons. Provide checks with flags."""+guide_context(s.get("underwriting_guide",{})),
     {**inputs,"documents":evidence},Signals)
 
 def explain(s:Row,actor:str) -> None:
