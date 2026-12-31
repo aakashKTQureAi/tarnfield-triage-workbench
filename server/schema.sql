@@ -9,6 +9,7 @@ create table if not exists challenges(
 create table if not exists cases(
  id text primary key, broker text references people, owner_email text references people,
  body jsonb not null, version int default 0, created timestamptz default now());
+alter table cases add column if not exists assistant_email text references people;
 create table if not exists documents(
  id text primary key, cid text references cases, actor text references people,
  filename text, mime text, content bytea, facts jsonb, created timestamptz default now());

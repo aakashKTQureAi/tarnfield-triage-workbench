@@ -6,7 +6,7 @@ from .documents import attach
 from .records import event,save
 from .assessment import assess
 from .precedent_review import compare_precedents
-from .roles import assign,alert
+from .roles import assign,alert,notify_assistant
 
 def draft(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],row:Row|None=None,*,allow_ai:bool=True) -> str:
     """@main Save or submit an owned draft. Optionally skip AI for fixture setup. Return its stable case identifier."""
@@ -40,7 +40,7 @@ def draft(db:DB,user:Row,f:Row,files:list[tuple[str,bytes]],row:Row|None=None,*,
         event(db,user,"Submitted",{"case":s},row["id"])
         alert(db,row,row["owner_email"],"New submission assigned")
         if s["review_needed"]:
-            alert(db,row,"Assistant","Evidence review required")
+            notify_assistant(db,row,"Evidence review required")
         save(db,user,row,"Assigned")
     else:
         save(db,user,row,"Draft saved")

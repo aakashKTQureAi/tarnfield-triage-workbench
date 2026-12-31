@@ -6,6 +6,9 @@ def case_progress(db:DB,row:Row) -> Row:
     """@helper Derive owner name and next action from a submitted case. Return display context without changing state."""
     state=row["body"]
     owner=db.execute("select name from people where email=%s",(row["owner_email"],)).fetchone()
+    assistant=None
+    if row.get("assistant_email"):
+        assistant=db.execute("select name from people where email=%s",(row["assistant_email"],)).fetchone()
     name=owner["name"] if owner else "Unassigned"
     if state.get("sent"):
         pending="Complete · Outcome released"
@@ -20,4 +23,4 @@ def case_progress(db:DB,row:Row) -> Row:
         pending=TIERS[state["level"]]+" review"
     else:
         pending="Underwriter review"
-    return {"owner":name,"pending":pending}
+    return {"owner":name,"pending":pending,"assistant":assistant["name"] if assistant else None}

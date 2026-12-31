@@ -19,6 +19,7 @@ def test_handoff(client):
         row=db.execute("select * from cases where id=%s",(cid,)).fetchone()
         doc=row['body']['files'][0]['id']
         owner=int(row['owner_email'][4])
+        assert row['assistant_email']=='user1@example.test'
     login(client,8)
     assert client.get("/?case="+cid).status_code==404
     assert client.get("/evidence/"+doc).status_code==404
@@ -32,6 +33,9 @@ def test_handoff(client):
     opened=client.get("/?case="+cid).text
     assert "Underwriting requested details · "+cid not in opened and "Broker reply" in opened
     assert client.post("/",data=dict(cid=cid,version=3,op="reply",note="Report unavailable")).status_code==200
+    with connect() as db:
+        row=db.execute("select assistant_email from cases where id=%s",(cid,)).fetchone()
+        assert row and row["assistant_email"]=="user1@example.test"
     login(client,1)
     assert client.post("/",data=dict(cid=cid,version=5,op="verify",note="Verified with broker")).status_code==200
     login(client,owner)

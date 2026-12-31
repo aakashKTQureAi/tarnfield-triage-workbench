@@ -1,6 +1,6 @@
 from .db import DB,Row,require,uid
 from .records import save
-from .roles import alert
+from .roles import alert,notify_assistant
 from .assessment import assess
 from .advice import advise
 from .staff_drafts import prepare_staff_draft
@@ -22,11 +22,11 @@ def clarify(db:DB,user:Row,row:Row,f:Row,files:list[tuple[str,bytes]]) -> None:
         s["dialog"].append({"kind":"Reply","note":f["note"]})
         save(db,user,row,"Broker reply")
         assess(s)
-        s["review_needed"]=True
+        s["review_needed"]=s["flagged"]=True
         s.pop("precedent_comparison",None)
         advise(s)
         prepare_staff_draft(s,user["email"])
-        alert(db,row,"Assistant","Broker replied. Recheck evidence.")
+        notify_assistant(db,row,"Broker replied. Recheck evidence.")
         save(db,user,row,"Reassessment")
         return
     require(user["role"]=="Assistant" and s["stage"]=="Under review" and s["review_needed"])

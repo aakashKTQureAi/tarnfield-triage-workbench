@@ -31,6 +31,7 @@ def get_case(db:DB,user:Row,cid:str,lock:bool=False) -> Row:
 
 def save(db:DB,user:Row,row:Row,kind:str) -> None:
     """@helper Save a locked case, increment its version and append a point-in-time event. No separate commit."""
-    db.execute("update cases set body=%s, owner_email=%s,version=version+1 where id=%s",
-               (Jsonb(row["body"]),row["owner_email"],row["id"]))
-    event(db,user,kind,{"case":row["body"],"assigned":row["owner_email"]},row["id"])
+    db.execute("update cases set body=%s, owner_email=%s, assistant_email=%s,version=version+1 where id=%s",
+               (Jsonb(row["body"]),row["owner_email"],row.get("assistant_email"),row["id"]))
+    event(db,user,kind,{"case":row["body"],"assigned":row["owner_email"],
+                        "assigned_assistant":row.get("assistant_email")},row["id"])
