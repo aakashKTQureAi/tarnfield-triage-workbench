@@ -1,4 +1,5 @@
-"""Run three submission checks with isolated PostgreSQL and live OpenRouter assessments."""
+"""Run three broker-to-audit workflows with isolated PostgreSQL and live OpenRouter assessments."""
+from datetime import date
 import os
 import re
 import pytest
@@ -12,7 +13,7 @@ from server.samples import workbook
     ("Complete evidence", 51_000_000, "CUO"),
 ])
 def test_composite_review(client, monkeypatch, sample, total, tier):
-    """@main Run a synthetic sample through live scoring. Reject missing AI results."""
+    """@main Run a synthetic sample through live scoring, role handoffs and release. Reject missing AI results."""
     assert os.getenv("OPENROUTER_API_KEY"), "A local OpenRouter key is required for live review."
     monkeypatch.setenv("AI_PROVIDER","openrouter")
     monkeypatch.setenv("ENABLE_AI","1")
@@ -58,4 +59,43 @@ def test_composite_review(client, monkeypatch, sample, total, tier):
         print(sample,case["mode"],case["confidence"],case["fit"],case["warnings"],case["reasons"])
 
     require_ai(row["body"])
+    if not tier:
+        assert row["body"]["review_needed"]
+        login(client,1)
+        post("ask",note="Please supply claims history")
+        login(client,broker_id)
+        report=workbook([["Claims history","5 years"],["Issued",date.today().isoformat()],["Losses","None"]])
+        post("reply",note="Report attached",files={"files":("history.xlsx",report)})
+        require_ai(snapshot()["body"])
+        assert snapshot()["body"]["review_needed"]
+    if snapshot()["body"]["review_needed"]:
+        login(client,1)
+        post("verify",note="Report checked")
+        assert snapshot()["owner_email"]==row["owner_email"]
+    owner=int(row["owner_email"][4])
+    login(client,owner)
+    page=client.get(url).text
+    if tier:
+        assert f"Refer to {tier}" in page and "Mandatory referral" in page
+        decision=snapshot()["body"].get("staff_draft",{}).get("fields",{}).get("decision")
+        if decision:
+            assert decision["reason"].endswith(f"Refer to {tier}.")
+        assert "Mandatory referral required" in post("decision",409,choice="Decline",reason="Outside authority")
+        post("decision",choice="Refer",reason="Exceeds authority")
+        login(client,3 if tier=="Senior" else 4)
+    result=post("decision",choice="Quote",reason="Private finding",coverage="Property",
+                premium="12000",limits=str(total),deductible="5000",conditions="Synthetic")
+    assert "Review before release" in result
+    login(client,broker_id)
+    assert "Awaiting release" in client.get(url).text
+    login(client,{"Senior":3,"CUO":4}.get(tier,owner))
+    post("send")
+    login(client,broker_id)
+    broker=client.get(url).text
+    assert "Premium: $12000" in broker and "Private finding" not in broker
+    login(client,5)
+    audit=client.get(url).text
+    assert all(label in audit for label in ("Submitted","Released to broker","Private finding"))
+    if not tier:
+        assert all(label in audit for label in ("Clarification requested","Reassessment","Evidence verified","history.xlsx"))
     assert not issues, issues

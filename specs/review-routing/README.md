@@ -71,4 +71,16 @@ The local build uses a strict confidence threshold above 0.98 and tests the incl
 
 Scoring uses the assessment date, active report dates and years, and the same five-year and 0–90 day check as local routing. Treat the broker’s confirmed amount as resolving the original choice. Keep new discrepancies reviewable. No warning or authority gate is bypassed.
 
-The local date boundary tests passed. Deployment is unverified.
+See [local verification](#local-verification). Deployment is unverified.
+
+### Composite checks requested by the owner · 31 December 2026
+
+Exercise three isolated portal flows with real workbooks and PostgreSQL. Confirm a conflicting building value, request and upload missing history, then verify it. Refer a current $12M submission to Senior. Require CUO for $51M with a live assessment. Each path must protect the unreleased decision, deliver the final outcome to the broker and preserve the Auditor timeline. Run `tests/live_review.py` explicitly with a dedicated local database. Require real OpenRouter assessments on each submission and the broker reply. Local fallback fails the check. Inspect model reasons for false freshness or repeat conflict warnings. These paid checks are excluded from the offline suite.
+
+Use `./run-local.sh test` to prepare dependencies and verify offline behavior. For the separate live checks, configure a test-only OpenRouter key in the ignored local environment and run `./run-live-review.sh`. This sends synthetic data to OpenRouter and consumes provider credits. The live test database keeps its own allowance counters. No credentials or provider responses belong in Git.
+
+## Local verification
+
+On 31 December 2026, three live OpenRouter workflows on isolated PostgreSQL completed release and audit. The first run exposed a repeated value conflict. The revised run accepted the $3M confirmation, moved confidence from 0.4 to 1.0 after the report, and recognized the current $12M case report. It routed $12M to Senior and $51M to CUO. The second run used 17 calls. Results can vary. A separate draft wording correction was checked against saved live snapshots and offline tests after that run. No further provider run or hosted deployment was performed.
+
+The [system design](../../system.excalidraw) and [preview](../../system.png) show the assessment inputs, local fallback and staff draft context. The broker workflow itself did not change.
