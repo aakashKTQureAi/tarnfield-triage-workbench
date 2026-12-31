@@ -30,6 +30,7 @@ The [editable system diagram](system.excalidraw) shows these responsibilities. T
 - [Broker clarification reminders](specs/broker-reminders/README.md)
 - [Case archiving](specs/case-archiving/README.md)
 - [Case analytics dashboard](specs/case-analytics/README.md)
+- [Staff case queue](specs/staff-case-queue/README.md)
 - [Reviewer test account](specs/reviewer-access/README.md)
 - [Pre-existing reviewer cases](specs/pre-existing-cases/README.md)
 - [Broker outcome release](specs/broker-outcome/README.md)
@@ -358,6 +359,8 @@ Reviewers randomly sample files to reconstruct available information and decisio
 ### Case analytics
 
 Underwriting assistants and underwriters can see case analytics for their authorized scope. System Admin can see portal-wide counts. The dashboard shows submitted, active and archived cases, distinct submitting brokers, and stage counts by assigned underwriter. Select a stage bar or case total to list matching submissions with their assigned underwriter. Drafts are excluded. The dashboard reads current case records for totals, stages, assignees and drill-downs. Archived counts reflect stored records. Archive controls are pending. [Analytics spec and backend contract](specs/case-analytics/README.md)
+
+The owner requested **Assigned to me** and **All** tabs for underwriting staff. How assistants get personal assignments and whether regular underwriters can see a wider team list are open. [Staff case queue spec](specs/staff-case-queue/README.md)
 
 ## Delivery and assessment
 
