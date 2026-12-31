@@ -360,7 +360,7 @@ Reviewers randomly sample files to reconstruct available information and decisio
 
 Underwriting assistants and underwriters can see case analytics for their authorized scope. System Admin can see portal-wide counts. The dashboard shows submitted, active and archived cases, distinct submitting brokers, and stage counts by assigned underwriter. Select a stage bar or case total to list matching submissions with their assigned underwriter. Drafts are excluded. The dashboard reads current case records for totals, stages, assignees and drill-downs. Archived counts reflect stored records. Archive controls are pending. [Analytics spec and backend contract](specs/case-analytics/README.md)
 
-The owner requested **Assigned to me** and **All** tabs for underwriting staff. How assistants get personal assignments and whether regular underwriters can see a wider team list are open. [Staff case queue spec](specs/staff-case-queue/README.md)
+Underwriting staff get **Assigned to me** and **All** case queue tabs. New flagged work is assigned round-robin to active assistants. **All** for regular underwriters shows a limited team-wide list, with full case access governed by existing permissions. [Staff case queue spec](specs/staff-case-queue/README.md)
 
 ## Delivery and assessment
 
