@@ -73,3 +73,8 @@ create table if not exists underwriting_guides(
  id bigserial primary key, actor text not null, rules text not null, created timestamptz not null default now());
 create or replace trigger guide_history before update or delete or truncate on underwriting_guides
  for each statement execute function deny_changes();
+
+create table if not exists ai_configurations(
+ id bigserial primary key, actor text not null, settings jsonb not null, created timestamptz not null default now());
+create or replace trigger ai_configuration_history before update or delete or truncate on ai_configurations
+ for each statement execute function deny_changes();
