@@ -13,9 +13,9 @@ def test_staff_queue_links_and_limited_rows():
         {"id": "TF-MINE", "stage": stage, "underwriter": "Kim Wells", "assistant": None, "can_open": True},
         {"id": "TF-TEAM", "stage": stage, "underwriter": "A. Patel", "assistant": "T. Wu", "can_open": False},
     ]
-    html = template.render(staff_queue=SimpleNamespace(tab="all", stage="under-review", stage_label=stage, rows=rows))
-    assert "queue=mine&amp;case_filter=under-review" in html
-    assert "queue=all&amp;case_filter=under-review" in html
+    html = template.render(staff_queue=SimpleNamespace(tab="all", stage="under-review", filters={"under-review": stage}, rows=rows))
+    assert "queue=mine&amp;queue_stage=under-review" in html
+    assert "queue=all&amp;queue_stage=under-review" in html
     assert 'aria-current="page">All' in html
     assert 'href="/?case=TF-MINE"' in html
     assert "TF-TEAM" in html and "?case=TF-TEAM" not in html
@@ -25,8 +25,8 @@ def test_staff_queue_links_and_limited_rows():
 def test_staff_queue_empty_mine():
     """Render an unfiltered empty personal queue with a way back to All."""
     template = templates.get_template("staff-case-queue.html")
-    html = template.render(staff_queue=SimpleNamespace(tab="mine", stage="", rows=[]))
+    html = template.render(staff_queue=SimpleNamespace(tab="mine", stage="", filters={}, rows=[]))
     assert "No cases assigned to you in this view." in html
     assert 'aria-current="page">Assigned to me' in html
-    assert "queue=all#analytics-cases" in html
-    assert "case_filter" not in html
+    assert "queue=all#staff-case-queue" in html
+    assert '<option value="">All stages</option>' in html
