@@ -1,0 +1,31 @@
+<h1>AI configuration</h1>
+<article>
+<div class="row"><h2>System prompt</h2><span class="badge">{{'Version ' ~ ai_config.id if ai_config.id else 'Built-in default'}}</span></div>
+<form method="post" action="/" class="stack">
+<input type="hidden" name="version" value="{{ai_config.id}}">
+<label for="ai-system-prompt">System prompt</label><textarea id="ai-system-prompt" name="prompt" rows="9" maxlength="6000" aria-describedby="prompt-hint">{{ai_config.settings.prompt or default_prompt}}</textarea>
+<p id="prompt-hint">Applies to new AI work. Clear the field and publish to restore the default.</p>
+<div class="release-actions"><button class="primary" name="op" value="publish_ai_prompt">Publish prompt</button></div>
+</form>
+{% if ai_config.settings.prompt %}
+<details><summary>View default prompt</summary><p class="keep-lines">{{default_prompt}}</p></details>
+{% endif %}
+</article>
+<article>
+<div class="row"><h2>Skills</h2>{% if skill %}<a href="/?ai_config=1#skill-editor">Add a skill</a>{% endif %}</div>
+<p>Reusable written instructions for an AI workflow step.</p>
+{% for item in ai_config.settings.skills %}
+<div class="cardline row"><div><strong>{{item.name}}</strong><p>{{scopes[item.scope]}} · {{'Enabled' if item.enabled else 'Disabled'}}</p></div>
+<a href="/?ai_config=1&amp;skill={{item.id|urlencode}}#skill-editor" aria-label="Edit {{item.name}}">Edit</a></div>
+{% else %}<p>No skills added.</p>{% endfor %}
+<form id="skill-editor" method="post" action="/" class="stack">
+<h3>{{'Edit skill' if skill else 'Add skill'}}</h3>
+<input type="hidden" name="version" value="{{ai_config.id}}">
+<input type="hidden" name="skill_id" value="{{skill.id if skill else ''}}">
+<div class="fields"><label>Skill name<input name="name" maxlength="100" required value="{{skill.name if skill else ''}}"></label>
+<label>Applies to<select name="scope">{% for key,label in scopes.items() %}<option value="{{key}}"{% if skill and skill.scope==key %} selected{% endif %}>{{label}}</option>{% endfor %}</select></label></div>
+<label>Instructions<textarea name="instructions" rows="5" maxlength="2000" required>{{skill.instructions if skill else ''}}</textarea></label>
+<label class="choice"><input type="checkbox" name="enabled" value="yes"{% if not skill or skill.enabled %} checked{% endif %}>Enable skill</label>
+<div class="release-actions"><button class="primary" name="op" value="publish_ai_skill">Save skill</button></div>
+</form>
+</article>

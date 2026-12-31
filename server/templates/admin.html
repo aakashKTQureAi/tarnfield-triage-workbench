@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
 {% if request.query_params.get('analytics')=='1' %}{% include 'analytics.html' %}{% elif request.query_params.get('guide')=='1' %}{% include 'underwriting-guide.html' %}
-{% elif dataset %}{% include 'dataset.html' %}{% else %}
+{% elif ai_config is defined %}{% include 'ai-configuration.html' %}{% elif dataset %}{% include 'dataset.html' %}{% else %}
 <h1>Administration</h1>
 {% if reviewer_sandbox %}<article><h2>Staff access</h2><p>Reviewer roles are available through Switch demo role.</p>
 {% for person in staff %}<div class="cardline">{{person.name}} · {{person.role}}</div>{% endfor %}</article>
