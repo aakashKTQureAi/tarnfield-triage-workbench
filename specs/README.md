@@ -1,6 +1,6 @@
 # Tarnfield specifications
 
-This index links the project’s topic specifications and [editable system architecture](../system.excalidraw). The [rendered preview](../system.png) shows the same design.
+See the [system design (HTML)](../system-design.html) for the hosted architecture and case lifecycle. This index links the project’s topic specifications and [editable system architecture](../system.excalidraw). The [rendered preview](../system.png) shows the same design.
 
 - [Portal roles and access](access/README.md)
 - [Agent-led broker clarification](agent-follow-up/README.md)

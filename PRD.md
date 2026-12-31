@@ -17,7 +17,7 @@ Tarnfield wants agents to prepare submissions while people retain decision autho
 - A person makes every decision to quote, decline or refer.
 - For any submission, a reviewer can identify the information used, the recommendation, who decided and why.
 
-The [editable system diagram](system.excalidraw) shows these responsibilities. The following draft specs propose how to meet them. Their acceptance criteria remain open for discussion.
+The [system design (HTML)](system-design.html) documents the hosted reviewer release. The [editable system diagram](system.excalidraw) shows these responsibilities. The following draft specs propose how to meet them. Their acceptance criteria remain open for discussion.
 
 - [Auditor case review](specs/auditor/README.md)
 - [Portal roles and access](specs/access/README.md)

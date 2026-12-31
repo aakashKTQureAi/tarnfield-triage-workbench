@@ -2,7 +2,7 @@
 
 ## Version 0
 
-[Open the connected portal](http://127.0.0.1:8766/) · [Backend walkthrough](specs/version-zero/README.md) · [Function guide](specs/version-zero/functions.md) · [Architecture](system.excalidraw)
+[Open the connected portal](http://127.0.0.1:8766/) · [Backend walkthrough](specs/version-zero/README.md) · [Function guide](specs/version-zero/functions.md) · [System design (HTML)](system-design.html) · [Editable architecture](system.excalidraw)
 
 From this checkout on macOS with uv installed, use two separate commands.
 
