@@ -39,7 +39,7 @@ def test_building_autofill_from_pdf(client, manual, second_amount, expected):
     controls.feed(response.text)
     assert controls.building["value"] == expected
     assert ("aria-describedby" in controls.building) == (not manual and second_amount is None)
-    assert ("Building value filled from Application.pdf." in response.text) == (not manual and second_amount is None)
+    assert ("Building value found in Application.pdf." in response.text) == (not manual and second_amount is None)
     if second_amount:
         assert "$920,000" in response.text and "$1,100,000" in response.text
 

@@ -11,6 +11,7 @@ function enableDraftAutosave(form){
   const status=form.querySelector('[data-autosave-status]')||document.querySelector('#draft-autosave')
   const rows=form.querySelector('#building-rows')
   const round=form.dataset.reviewRound
+  const buildingSuggestion=form.querySelector('[name=building][aria-describedby="building-autofill"]')
   const initial=Array.from(draftControls(form),field=>({value:field.value,checked:field.checked}))
   const url=new URL(location.href)
   try {
@@ -48,6 +49,7 @@ function enableDraftAutosave(form){
       }
       for(const [i,field] of draftControls(form).entries()){
         if(field.name!==saved.fields[i]?.name) continue
+        if(field===buildingSuggestion&&!saved.fields[i].value&&!saved.hadBuildingSuggestion) continue
         if(field.type==='radio'||field.type==='checkbox') field.checked=saved.fields[i].checked
         else field.value=saved.fields[i].value
       }
@@ -62,7 +64,7 @@ function enableDraftAutosave(form){
     const fields=Array.from(draftControls(form),({name,value,checked},i)=>({name,value,checked,
       edited:!!round&&(value!==initial[i]?.value||checked!==initial[i]?.checked)}))
     try{
-      sessionStorage.setItem(key,JSON.stringify({version,round,fields,rows:rows?.children.length}))
+      sessionStorage.setItem(key,JSON.stringify({version,round,fields,rows:rows?.children.length,hadBuildingSuggestion:!!buildingSuggestion}))
       status.textContent='Edits saved in this tab.'
     }catch{ status.textContent='Auto-save unavailable. Edits may be lost on refresh.' }
   }

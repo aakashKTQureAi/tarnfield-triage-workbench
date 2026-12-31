@@ -25,7 +25,7 @@
 <article><h2>Requested coverage</h2>
 {% set building_amounts = amounts|map(attribute='amount')|unique|list %}
 {% set fill_building = row and not s.get('building') and not s.get('additional_buildings') and not s.get('additional') and s.coverage in ['Property','Both'] and building_amounts|length == 1 %}
-{% if fill_building %}<p id="building-autofill">Building value filled from {{amounts|map(attribute='file')|unique|join(', ')}}. Review it before submitting.</p>{% endif %}
+{% if fill_building %}<p id="building-autofill">Building value found in {{amounts|map(attribute='file')|unique|join(', ')}}. Review it before submitting.</p>{% endif %}
 <fieldset class="fields" data-coverage="Property">{{currency('building','Building value',building_amounts[0] if fill_building else s.get('building',''), 'building-autofill' if fill_building else '')}}{{currency('contents','Contents if covered',s.get('contents',''))}}
 {% include "building-rows.html" %}</fieldset>
 <fieldset class="fields" data-coverage="General liability">{{currency('limits','Per occurrence limit',s.get('limits',''))}}{{currency('aggregate','Aggregate limit',s.get('aggregate',''))}}{{field('exposure','Sales, payroll or area')}}</fieldset>

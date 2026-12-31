@@ -69,6 +69,14 @@ function updateDraftCheck(){
   const check=document.querySelector('#draft-check')
   check.textContent=missing.length?'Before submitting, complete: '+missing.join(', ')+'.':'Submission fields complete. Check any document warnings below.'
 }
+// @helper Copy the explicitly confirmed source amount into the editable Building value field.
+for(const option of document.querySelectorAll('#broker-draft [name=confirmed]')){
+  option.addEventListener('click',()=>{
+    const building=option.form.elements.namedItem('building')
+    building.value=option.value
+    building.dispatchEvent(new Event('input',{bubbles:true}))
+  })
+}
 document.querySelector('#broker-draft')?.addEventListener('input',updateDraftCheck)
 document.querySelector('#broker-draft')?.addEventListener('change',updateDraftCheck)
 updateDraftCheck()

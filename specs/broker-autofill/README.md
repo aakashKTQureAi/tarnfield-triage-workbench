@@ -12,7 +12,7 @@ A broker who already has an application and supporting evidence should be able t
 
 - Selecting files starts processing using the draft-save action before the broker reviews any values. Show that the documents are being read. Keep a manual save button.
 - In the initial slice, after Save draft and check files, fill an empty primary property building value when active evidence gives exactly one distinct amount and the draft has no additional building rows. Show source filenames next to the field. The broker can edit the value and review it before submission.
-- Preserve any existing entry and show competing sources through Submission check. Do not auto-confirm a conflict. Only active evidence can supply values.
+- Preserve any existing entry and show competing sources through Submission check. Do not auto-confirm a conflict. Only active evidence can supply values. Selecting a source copies its amount into Building value. A legacy blank autosave yields to a newly available suggestion. An intentional clear after the suggestion is visible is preserved on refresh.
 - Extend extraction to legal business name, address, locations, operations, explicitly stated coverage and start date, and line-specific fields such as contents value, liability limits and applicable exposure. Only fill a value when it can be linked to relevant source evidence. Preserve separate building records. Keep unknown data blank and apply existing unreadable-file warnings.
 - Target evidence-first intake: accept files for an owned draft before requiring legal name and start date, then resolve missing fields prior to submission. Keep profile and WhatsApp consent under broker control.
 
@@ -30,7 +30,7 @@ A broker who already has an application and supporting evidence should be able t
 
 ## System impact and verification
 
-See the [editable system diagram](../../system.excalidraw) and [broker upload spec](../broker-upload/README.md). The real PDF upload route was tested with an empty field, a manual amount and competing PDF/XLSX evidence. The upload-first control tests cover both backend opt-in modes. All 93 tests and type checks passed.
+See the [editable system diagram](../../system.excalidraw) and [broker upload spec](../broker-upload/README.md). The real PDF upload route was tested with an empty field, a manual amount and competing PDF/XLSX evidence. The upload-first control tests cover both backend opt-in modes. All 93 tests and type checks passed. Chrome also verified legacy blank recovery, intentional clears, and reselecting the source amount.
 
 ## Open questions
 
