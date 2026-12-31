@@ -25,16 +25,21 @@ main { padding:12px 0 50px; }
 section { margin:36px 0; scroll-margin-top:12px; }
 section>p { max-width:79ch; color:var(--muted); }
 .grid,.topology { display:grid; gap:14px; grid-template-columns:repeat(3,minmax(0,1fr)); }
-.card,.flow li,.table { background:white; border:1px solid var(--line); border-radius:12px; }
+.card,.table { background:white; border:1px solid var(--line); border-radius:12px; }
 .card { padding:17px 19px; min-width:0; }
-.card p,.flow p,dd { color:var(--muted); margin-bottom:0; }
+.card p,dd { color:var(--muted); margin-bottom:0; }
 .topology .app { background:#e8f5f0; border-color:#9dcfc0; }
 .edge { display:block; color:var(--teal); font-size:.85rem; font-weight:650; margin-bottom:5px; }
-.flow { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:0; list-style-position:inside; }
-.flow li { padding:16px 20px; }
-.flow li::marker { color:var(--teal); font-weight:750; }
-.flow h3 { display:inline; }
-.flow p { margin-top:5px; }
+.diagram-viewport { overflow:auto; background:white; border:1px solid var(--line); border-radius:12px; }
+.case-flow { display:block; width:100%; min-width:720px; height:auto; }
+.flow-scroll { display:none; font-size:.875rem; }
+.flow-links path { fill:none; stroke:#516b79; stroke-width:2; stroke-linejoin:round; marker-end:url(#case-arrow); }
+.flow-step { fill:#eff4fa; stroke:#5b7893; stroke-width:1.5; }
+.flow-step.broker { fill:#e8f5f0; stroke:#438774; }
+.flow-step.system { fill:#edf4f4; stroke:#6c8991; }
+.flow-step.decision { fill:#fff5df; stroke:#9b712d; }
+.flow-step text,.flow-conditions { fill:var(--ink); stroke:none; text-anchor:middle; font:650 15px system-ui,sans-serif; }
+.flow-step .flow-role,.flow-conditions { fill:#486578; font-size:11px; letter-spacing:.045em; }
 .table { overflow:auto; }
 table { width:100%; border-collapse:collapse; text-align:left; }
 th,td { padding:12px 16px; vertical-align:top; border-bottom:1px solid var(--line); }
@@ -46,8 +51,9 @@ summary { cursor:pointer; font-weight:700; }
 details p { margin:.5rem 0 0; color:var(--muted); }
 code { overflow-wrap:anywhere; font-size:.88em; }
 footer { padding:18px 0 28px; border-top:1px solid var(--line); color:var(--muted); }
-@media(max-width:680px) { .grid,.topology,.flow { grid-template-columns:1fr; } th,td { padding:8px 10px; } }
-@media print { .hero { background:white; color:var(--ink); padding:0 0 16px; } .hero p,.hero a,.brand { color:var(--ink); } body { background:white; font-size:11pt; } nav { display:none; } section { break-inside:auto; } .card,tr,.flow li { break-inside:avoid; } }
+@media(max-width:680px) { .grid,.topology { grid-template-columns:1fr; } th,td { padding:8px 10px; } }
+@media(max-width:760px) { .flow-scroll { display:block; } }
+@media print { .hero { background:white; color:var(--ink); padding:0 0 16px; } .hero p,.hero a,.brand { color:var(--ink); } body { background:white; font-size:11pt; } nav { display:none; } section { break-inside:auto; } .card,tr,.diagram-viewport { break-inside:avoid; } .case-flow { min-width:0; } }
 </style>
 </head>
 <body>
@@ -78,14 +84,57 @@ footer { padding:18px 0 28px; border-top:1px solid var(--line); color:var(--mute
 </section>
 <section id="lifecycle" aria-labelledby="lifecycle-title">
   <h2 id="lifecycle-title">Case lifecycle</h2>
-  <ol class="flow">
-    <li><h3>Draft and check evidence</h3><p>The broker saves a draft and uploads PDF, XLSX, PNG or JPEG evidence. Files keep versioned originals. An unambiguous building value can fill a blank field. A conflict requires broker confirmation, and readability warnings allow submission.</p></li>
-    <li><h3>Submit and assign</h3><p>The server validates required fields and assigns a standard underwriter once by round robin. Flagged review work rotates separately among active assistants.</p></li>
-    <li><h3>Clarify on the same case</h3><p>The assistant can review suggested findings and send a question. The broker replies with text or new evidence. The existing case and assignment are reused and the reassessment is recorded.</p></li>
-    <li><h3>Record a human decision</h3><p>An authorized underwriter records quote, decline or refer with evidence-based rationale and applicable terms. Escalation adds a reviewer entry to the same case. Standard authority extends through $10M and senior through $50M, subject to mandatory referrals.</p></li>
-    <li><h3>Release the outcome</h3><p>The deciding underwriter reviews the broker message and selects Send. The released terms come from the recorded decision. Release records the outcome, raises a broker alert and queues policy handoff.</p></li>
-    <li><h3>Review the record</h3><p>The auditor can inspect the evidence versions, clarification rounds, advisory, decision and release in one case history. Authorized staff can review eligible examples for later evaluation.</p></li>
-  </ol>
+  <p class="flow-scroll">Scroll horizontally to see all branches.</p>
+  <div class="diagram-viewport" tabindex="0" role="region" aria-label="Case flow diagram. Scroll to view the full diagram.">
+    <svg class="case-flow" viewBox="0 0 1000 945" role="img" aria-labelledby="case-flow-title case-flow-desc">
+      <title id="case-flow-title">Tarnfield flow from broker upload to released outcome</title>
+      <desc id="case-flow-desc">The broker checks evidence and confirms conflicting building values before submitting. The system assigns the case and assesses the evidence. Flagged cases go to an assistant who can ask the broker for more information and recheck the same case. The assigned underwriter refers cases that require higher authority. The final authorized underwriter records a quote or decline and explicitly sends it. The broker sees the released outcome, while a separate job handles the policy handoff. Events remain on the original case audit timeline.</desc>
+      <defs>
+        <marker id="case-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5L0 9Z" fill="#516b79"/></marker>
+      </defs>
+      <g class="flow-links">
+        <path d="M500 76V93"/><path d="M358 134H278"/><path d="M153 109V50H358"/>
+        <path d="M500 175V197"/><path d="M500 251V274"/><path d="M500 328V351"/>
+        <path d="M500 433V470"/><path d="M642 392H720"/><path d="M846 417V440"/>
+        <path d="M720 472H674V497H642"/><path d="M846 504V529"/><path d="M846 575V595"/><path d="M972 618H988V301H642"/>
+        <path d="M500 524V559"/><path d="M358 600H278"/><path d="M153 575V497H358"/>
+        <path d="M500 641V670"/><path d="M500 724V745"/><path d="M642 772H720"/>
+        <path d="M500 799V825"/>
+      </g>
+      <g class="flow-step broker">
+        <rect x="358" y="24" width="284" height="52" rx="10"/><text x="500" y="44" class="flow-role">BROKER</text><text x="500" y="64">Upload documents and check draft</text>
+        <rect x="28" y="109" width="250" height="50" rx="10"/><text x="153" y="130" class="flow-role">BROKER</text><text x="153" y="149">Confirm sourced building value</text>
+        <rect x="720" y="595" width="252" height="46" rx="10"/><text x="846" y="613" class="flow-role">BROKER</text><text x="846" y="632">Reply or add evidence</text>
+        <rect x="358" y="825" width="284" height="54" rx="10"/><text x="500" y="846" class="flow-role">BROKER</text><text x="500" y="865">View released outcome</text>
+      </g>
+      <g class="flow-step system">
+        <rect x="358" y="197" width="284" height="54" rx="10"/><text x="500" y="218" class="flow-role">WORKBENCH</text><text x="500" y="237">Submit and assign underwriter</text>
+        <rect x="358" y="274" width="284" height="54" rx="10"/><text x="500" y="295" class="flow-role">AI + LOCAL CHECKS</text><text x="500" y="314">Assess evidence and guide fit</text>
+        <rect x="720" y="745" width="252" height="54" rx="10"/><text x="846" y="766" class="flow-role">BACKGROUND JOB</text><text x="846" y="785">Queue policy handoff</text>
+        <rect x="28" y="901" width="944" height="32" rx="8"/><text x="500" y="922">Every stage records events on one append-only case timeline</text>
+      </g>
+      <g class="flow-step review">
+        <rect x="720" y="367" width="252" height="50" rx="10"/><text x="846" y="388" class="flow-role">ASSISTANT</text><text x="846" y="407">Check flagged evidence</text>
+        <rect x="720" y="529" width="252" height="46" rx="10"/><text x="846" y="547" class="flow-role">ASSISTANT</text><text x="846" y="566">Request clarification</text>
+        <rect x="358" y="470" width="284" height="54" rx="10"/><text x="500" y="491" class="flow-role">UNDERWRITER</text><text x="500" y="510">Review evidence and advisory</text>
+        <rect x="28" y="575" width="250" height="50" rx="10"/><text x="153" y="596" class="flow-role">UNDERWRITER</text><text x="153" y="615">Refer to senior or CUO</text>
+        <rect x="358" y="670" width="284" height="54" rx="10"/><text x="500" y="691" class="flow-role">AUTHORIZED UNDERWRITER</text><text x="500" y="710">Record quote or decline</text>
+        <rect x="358" y="745" width="284" height="54" rx="10"/><text x="500" y="766" class="flow-role">DECIDING UNDERWRITER</text><text x="500" y="785">Review message and select Send</text>
+      </g>
+      <g class="flow-step decision">
+        <polygon points="500,93 642,134 500,175 358,134"/><text x="500" y="139">Unresolved building conflict?</text>
+        <polygon points="500,351 642,392 500,433 358,392"/><text x="500" y="397">Assistant review needed?</text>
+        <polygon points="846,440 972,472 846,504 720,472"/><text x="846" y="477">Broker input needed?</text>
+        <polygon points="500,559 642,600 500,641 358,600"/><text x="500" y="605">Referral required?</text>
+      </g>
+      <g class="flow-conditions">
+        <text x="318" y="124">Yes</text><text x="513" y="190">No</text><text x="239" y="40">Recheck</text>
+        <text x="681" y="382">Yes</text><text x="513" y="454">No</text>
+        <text x="678" y="462">No</text><text x="860" y="521">Yes</text><text x="804" y="289">Reassess same case</text>
+        <text x="318" y="590">Yes</text><text x="513" y="660">No</text><text x="231" y="487">Next authority</text>
+      </g>
+    </svg>
+  </div>
 </section>
 <section id="ai" aria-labelledby="ai-title">
   <h2 id="ai-title">AI advisory and precedent retrieval</h2>
