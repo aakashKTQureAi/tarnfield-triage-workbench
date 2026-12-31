@@ -3,6 +3,7 @@ from typing import Any
 from openai import OpenAI
 from pydantic import BaseModel,Field
 from .db import connect,require
+import httpx
 
 class Reading(BaseModel):
     amount:int|None=Field(ge=0,le=10**13)
@@ -35,3 +36,41 @@ def infer(email:str,items:list[Any],schema:type[BaseModel]) -> Any:
     if response.output_parsed is None:
         raise ValueError("No result")
     return response.output_parsed
+
+def infer_openrouter(
+    email: str, instruction: str, case_data: str | list[dict[str, Any]], schema: type[BaseModel]
+) -> BaseModel:
+    """@helper Return a validated text assessment for one case using OpenRouter.
+
+    Takes the account for usage limits, the assessment instruction, case
+    data, and the expected response schema. Reserves one call. Raises on
+    provider failure, incomplete output, or invalid fields.
+    """
+    reserve(email)
+    response = httpx.post(
+        "https://openrouter.ai/api/v1/chat/completions",
+        headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"},
+        json={
+            "model": os.getenv("OPENROUTER_MODEL", "google/gemma-4-26b-a4b-it"),
+            "provider": {"require_parameters": True},
+            "max_tokens": 600,
+            "messages": [
+                {"role": "system", "content": instruction},
+                {"role": "user", "content": case_data},
+            ],
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": schema.__name__,
+                    "strict": True,
+                    "schema": {**schema.model_json_schema(), "additionalProperties": False},
+                },
+            },
+        },
+        timeout=45,
+    )
+    response.raise_for_status()
+    choice = response.json()["choices"][0]
+    if choice["finish_reason"] != "stop":
+        raise ValueError("Incomplete OpenRouter response")
+    return schema.model_validate_json(choice["message"]["content"], strict=True)
