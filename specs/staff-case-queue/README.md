@@ -1,6 +1,6 @@
 # Staff case queue
 
-**Status** — Routing and visibility agreed. Frontend template prepared. Backend connection pending.
+**Status** — Implemented and verified locally. Hosted release pending.
 **Source** — Project owner requested Assigned to me and All tabs for underwriting staff.
 **PRD** — [Case analytics](../../PRD.md#case-analytics)
 
@@ -15,8 +15,8 @@ Add Assigned to me and All to the staff case list. Preserve stage filtering and 
 ## Behavior
 
 - Assigned to me uses the signed-in account identifier and the recorded owner for that role. Use the existing underwriter owner for regular underwriters and a separate assistant owner for assistant review.
-- All shows the flagged queue for assistants and a limited team-wide list for regular underwriters. The proposed fields are case reference, stage, and assignee display names. Omit drafts and send only these fields for cases the viewer cannot open.
-- Assign newly flagged cases round-robin among active assistants. Keep the same assignment when broker replies on the same case. Proposed fallback when nobody is active is to leave the case unassigned and visible in the shared queue.
+- All shows the flagged queue for assistants and a limited team-wide list for regular underwriters. The team list shows case reference, stage, and assignee display names. Cases the reviewer can open also show the business name. Omit drafts and send only these fields for cases the viewer cannot open.
+- Assign newly flagged cases round-robin among active assistants. Keep the same assignment when broker replies on the same case. If nobody is active, the case stays unassigned and visible in the shared queue. Existing unassigned cases remain in All. A legacy case receives an assignment when a broker reply sends it back for assistant review.
 - Keep the assigned underwriter and any future assistant assignment distinct. Underwriter assignment continues to govern human decision authority.
 
 ## Acceptance criteria
@@ -31,15 +31,14 @@ Add Assigned to me and All to the staff case list. Preserve stage filtering and 
 
 ## Verification
 
-The template tests verify selected tabs, retained stage filters, empty cases, and non-clickable limited rows. `./run-local.sh test` passed 85 tests and mypy. Once the backend is connected, test distinct staff accounts, round-robin ownership and direct-link access, then verify both tabs in the browser.
+`./run-local.sh test` passed 88 tests and mypy. Tests cover rotation, assignment persistence on broker reply, missing active assistants, audit ownership, empty queues, stage filtering, limited team rows, and denied direct access. Chrome verified both staff roles, stage persistence when switching tabs, and case links.
 
-## Backend connection
+## Backend implementation
 
-- In [schema.sql](../../server/schema.sql), add a nullable assistant owner alongside the current underwriter owner. Existing cases can keep a null assistant owner until a backfill policy is agreed.
-- In [roles.py](../../server/roles.py), add assistant selection using an atomic rotation counter separate from the underwriter counter. In [cases.py](../../server/cases.py) and any [clarification reassessment](../../server/clarify.py) where work newly needs an assistant, assign only if there is no recorded assistant. Persist assignment and its audit event in the same transaction. If assigned, send the in-app notification to that assistant.
-- In [views.py](../../server/views.py) and [analytics.py](../../server/analytics.py), validate tab and stage and supply a `staff_queue` view model to the analytics page for assistants and regular underwriters. Default the tab to `mine`. Include `tab` (`mine` or `all`), `stage` (filter key or empty), `stage_label`, and `rows`. Each row contains only `id`, `stage`, `underwriter`, `assistant`, and `can_open`. Derive `can_open` from existing case visibility. Query only the needed metadata for team rows. Review whether a staff team boundary must be introduced before broadening list visibility beyond the single-organization demo.
-- Keep the existing detail, evidence, and mutation authorization in place. Never use the team list query as the source for those checks.
+- [Schema](../../server/schema.sql) stores nullable assistant ownership alongside underwriter ownership. [Staff routing](../../server/roles.py) rotates active assistants using a dedicated atomic counter. [Intake](../../server/cases.py) and [clarification](../../server/clarify.py) assign flagged work and notify the assistant in the same transaction as the case and audit event.
+- [Queue builder](../../server/staff_queue.py) selects and filters the rows. It uses a metadata-only query for the regular underwriter’s All view and derives detailed case links from existing visibility. The staff queue has its own stage filter. Existing analytics totals retain their original access scope.
+- The team list uses the single-organization boundary of this release. Detailed case, attachment and action authorization continue through the existing case permissions.
 
 ## Open questions and decisions
 
-- Confirm metadata fields, treatment of existing flagged cases, and handling when an assigned assistant becomes inactive.
+- Existing assistant assignments persist if a staff account becomes inactive. Automatic reassignment remains open.

@@ -2,11 +2,10 @@
 <div class="row lead"><div><small>Case workbench</small><h1>Case analytics</h1></div></div>
 <p>{{'Across the portal' if u.role=='Admin' else 'Cases in your review scope'}}</p>
 {% if staff_queue is defined %}{% include 'staff-case-queue.html' %}{% endif %}
-{% set queue_query = ("&queue=" ~ staff_queue.tab) if staff_queue is defined else "" %}
 <div class="analytics-metrics">
 {% for label,count,key in [('Submissions',stats.submitted,'all'),('Active cases',stats.active,'active'),('Archived',stats.archived,'archived'),('Submitting brokers',stats.brokers,'')] %}
 <article>
-{% if key %}<a class="analytics-metric-link" href="/?analytics=1{{queue_query}}&amp;case_filter={{key}}#analytics-cases"
+{% if key %}<a class="analytics-metric-link" href="/?analytics=1&amp;case_filter={{key}}#analytics-cases"
 {% if stats.drilldown and stats.drilldown.key==key %}aria-current="page"{% endif %}>{% endif %}
 <h2>{{label}}</h2><strong>{{count}}</strong>
 {% if key %}<span>View cases</span></a>{% endif %}
@@ -16,12 +15,12 @@
 <article><h2>Submissions by stage</h2>
 <ul class="analytics-stages">
 {% for stage in stats.stages %}
-<li><a class="analytics-stage" href="/?analytics=1{{queue_query}}&amp;case_filter={{stage.key|urlencode}}#analytics-cases"
+<li><a class="analytics-stage" href="/?analytics=1&amp;case_filter={{stage.key|urlencode}}#analytics-cases"
 {% if stats.drilldown and stats.drilldown.key==stage.key %}aria-current="page"{% endif %}>
 <span>{{stage.label}}</span><meter min="0" max="{{[stats.submitted,1]|max}}" value="{{stage.count}}" aria-label="{{stage.label}}"></meter><b>{{stage.count}}</b></a></li>
 {% else %}<li>No submissions in scope.</li>{% endfor %}
 </ul></article>
-{% if stats.drilldown and staff_queue is not defined %}{% include 'analytics-cases.html' %}{% endif %}
+{% if stats.drilldown %}{% include 'analytics-cases.html' %}{% endif %}
 <article><h2>Assignment by stage</h2><p>Counts are grouped by assigned underwriter.</p>
 {% if stats.assignments %}
 <div class="analytics-table"><table>

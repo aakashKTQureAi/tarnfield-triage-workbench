@@ -74,3 +74,33 @@ def test_case_analytics_hidden(client,role):
     login(client,role)
     page=client.get("/?analytics=1&case_filter=all").text
     assert "Case analytics" not in page and 'id="analytics-cases"' not in page
+
+
+def test_staff_queue_all_only_exposes_team_metadata(client,recorded_cases):
+    """@main Verify a second underwriter's case appears only as metadata and stays inaccessible."""
+    login(client,2)
+    foreign=recorded_cases[1]
+    mine=client.get("/?analytics=1").text
+    assert 'aria-current="page">Assigned to me' in mine and foreign not in mine
+    team=client.get("/?analytics=1&queue=all&queue_stage=under-review").text
+    queue=team.split('id="staff-case-queue"',1)[1].split("</article>",1)[0]
+    assert 'aria-current="page">All' in queue
+    assert foreign in queue and f"?case={foreign}" not in queue
+    assert "Review case" not in queue and "Kim Wells" in queue
+    assert recorded_cases[0] not in queue and recorded_cases[5] not in queue
+    assert client.get(f"/?case={foreign}").status_code==404
+
+
+def test_assistant_queue_separates_owned_and_unassigned(client,recorded_cases):
+    """@main Verify a personally assigned case is in Mine while unassigned flags stay in All."""
+    from server.db import connect
+    owned,unassigned=recorded_cases[0],recorded_cases[2]
+    with connect() as db:
+        db.execute("update cases set assistant_email=%s where id=%s",("user1@example.test",owned))
+    login(client,1)
+    mine=client.get("/?analytics=1").text
+    queue=mine.split('id="staff-case-queue"',1)[1].split("</article>",1)[0]
+    assert owned in queue and unassigned not in queue
+    team=client.get("/?analytics=1&queue=all").text
+    queue=team.split('id="staff-case-queue"',1)[1].split("</article>",1)[0]
+    assert owned in queue and unassigned in queue

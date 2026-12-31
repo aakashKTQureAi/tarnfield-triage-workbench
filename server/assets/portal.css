@@ -137,6 +137,7 @@ fieldset{padding:0;border:none;margin:0}
 .dataset-tabs a{padding:8px 10px;border-bottom:2px solid transparent;color:var(--mute)}
 .dataset-tabs a[aria-current=page]{border-color:var(--teal);color:var(--teal);font-weight:700}
 .dataset-filters{display:grid;grid-template-columns:repeat(2,minmax(110px,1fr)) minmax(150px,1.2fr) auto;align-items:end;gap:12px;margin-top:14px}
+#staff-case-queue form{margin-top:12px;align-items:end}
 .dataset-selection{justify-content:space-between;margin-top:16px;padding:10px 0;border-block:1px solid var(--line)}
 .dataset-action-group{gap:7px}
 #count,.dataset-help{color:var(--mute);font-size:12px}
